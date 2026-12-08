@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&amp;family=DotGothic16&amp;family=Jersey+10&amp;family=Tiny5&amp;family=Micro+5&amp;family=Handjet:wght@500&amp;family=Bytesized&amp;family=Jacquard+12&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#2A2236}a{color:#FFE38A}a:hover{color:#FFF2C8}img{image-rendering:pixelated}</style>
+</helmet>
+<section style="padding:40px;display:flex;flex-direction:column;gap:20px;background:#2A2236;min-height:100vh;box-sizing:border-box">
+  <div style="font:400 14px 'Space Mono',monospace;color:#CBB8D8">font options for the buttons, tip text and dialogs. each card shows the same 4 pieces in the game's colors</div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px">
+    <sc-for list="{{ fonts }}" as="f" hint-placeholder-count="8">
+      <div id="{{ f.id }}" style="position:relative;width:360px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font:700 12px 'Space Mono',monospace;color:#2A2236;background:#FFE38A;padding:3px 8px;border-radius:4px">{{ f.id }}</div>
+          <div style="font:400 13px 'Space Mono',monospace;color:#FFF2C8;white-space:nowrap">{{ f.name }}</div>
+        </div>
+        <div style="position:relative;width:360px;height:300px;overflow:hidden;background:#3A2E3E">
+          <img src="assets/room.png" style="position:absolute;inset:0;width:360px;height:360px;filter:brightness(.55)">
+          <div style="position:absolute;left:0;right:0;top:34px;display:flex;justify-content:center">
+            <div style="padding:4px;background:#3A2418;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 22px 16px;background:#FBEFD0;box-shadow:inset 0 4px 0 #FFF8E6,inset 0 -5px 0 #E2C892;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)">
+                <div style="font-family:{{ f.fam }};font-size:{{ f.big }};line-height:1;color:#5B3A29;white-space:nowrap">end the party?</div>
+                <div style="display:flex;gap:10px">
+                  <div style="padding:3px;background:#3A2418;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)"><div style="font-family:{{ f.fam }};font-size:{{ f.btn }};line-height:1;padding:7px 14px 9px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;white-space:nowrap">not yet</div></div>
+                  <div style="padding:3px;background:#3A2418;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)"><div style="font-family:{{ f.fam }};font-size:{{ f.btn }};line-height:1;padding:7px 14px 9px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0573E;box-shadow:inset 0 3px 0 #E07F68,inset 0 -4px 0 #8E3A2A;white-space:nowrap">end it ♥</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:16px;top:200px;padding:3px;background:#3A2418;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)"><div style="font-family:{{ f.fam }};font-size:{{ f.btn }};line-height:1;padding:7px 14px 9px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;white-space:nowrap">↺ relight</div></div>
+          <div style="position:absolute;left:0;right:0;bottom:16px;text-align:center;white-space:nowrap;font-family:{{ f.fam }};font-size:{{ f.tip }};line-height:1.1;color:#FFE4B8;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">click the cake to start the party....</div>
+        </div>
+        <div style="font:400 12px 'Space Mono',monospace;color:#CBB8D8;text-wrap:pretty">{{ f.note }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const F = (id, name, fam, big, btn, tip, note) => ({ id, name, fam, big, btn, tip, note });
+    return { fonts: [
+      F('1a', 'Silkscreen', "'Silkscreen',monospace", '18px', '12px', '12px', 'chunky and very readable, a classic game UI look. wide letters, so lines run long.'),
+      F('1b', 'DotGothic16', "'DotGothic16',sans-serif", '24px', '15px', '19px', 'soft rounded dots, a japanese RPG feel (close to omori). cozy and friendly.'),
+      F('1c', 'Jersey 10', "'Jersey 10',sans-serif", '34px', '22px', '26px', 'tall and narrow with a sporty edge. fits a lot of text, reads well big.'),
+      F('1d', 'Tiny5', "'Tiny5',sans-serif", '22px', '14px', '17px', 'small, neat 5px-grid font. clean and modern, less retro.'),
+      F('1e', 'Micro 5', "'Micro 5',sans-serif", '36px', '24px', '28px', 'tiny bitmap look, very crisp. cute at large sizes, the most "handheld console".'),
+      F('1f', 'Handjet', "'Handjet',sans-serif", '30px', '20px', '24px', 'pixel shapes with a hand-drawn rhythm. the closest to a handwritten pixel font.'),
+      F('1g', 'Bytesized', "'Bytesized',sans-serif", '26px', '18px', '17px', 'very small and rounded, toy-like. playful, a bit quirky.'),
+      F('1h', 'Jacquard 12', "'Jacquard 12',serif", '30px', '20px', '24px', 'pixel blackletter, like an old storybook. the most stardew/fantasy feel, decorative.')
+    ] };
+  }
+}
+</script>
+</body>
+</html>

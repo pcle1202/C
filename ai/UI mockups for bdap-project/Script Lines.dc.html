@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#2A2236}a{color:#FFE38A}a:hover{color:#F7A8BC}</style>
+</helmet>
+<div style="max-width:900px;margin:0 auto;padding:48px 24px;display:flex;flex-direction:column;gap:32px;font-family:'DotGothic16',sans-serif;color:#FFE4B8">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:28px">bdap script</div>
+    <div style="font-size:15px;line-height:1.5;color:#C9B6D6;text-wrap:pretty">every line the player can read, grouped by chapter and scene. "name" means the recipient's name prop (default cyrus). tell me which line to change and what it should say.</div>
+  </div>
+  <sc-for list="{{ chapters }}" as="ch" hint-placeholder-count="2">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #4A3660;padding-bottom:8px">
+        <div style="font-size:24px;color:#FFE38A">{{ ch.title }}</div>
+        <div style="font-size:14px;color:#C9B6D6">{{ ch.file }}</div>
+      </div>
+      <sc-for list="{{ ch.groups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:17px;color:#F7A8BC">{{ g.name }}</div>
+          <sc-for list="{{ g.lines }}" as="l" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:16px;padding:6px 10px;background:#3A2A48">
+              <div style="font-size:16px;line-height:1.4;color:#FFF2C8;white-space:pre-line;text-wrap:pretty">{{ l.t }}</div>
+              <div style="font-size:13px;line-height:1.4;color:#C9B6D6;text-wrap:pretty">{{ l.w }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const G = (name, lines) => ({ name, lines: lines.map(([t, w]) => ({ t, w: w || '' })) });
+    return { chapters: [
+      { title: 'ch.2 christmas', file: 'bdap Christmas.dc.html', groups: [
+        G('boot terminal', [
+          ['> initializing...\n> hello name!\n> pick a chapter:', 'typed on start'],
+          ['[1] birthday\n[2] christmas', 'chapter options'],
+          ['> loading chapter 2...\n> prim is out of town right now...\n> prepare the cabin before\n  she comes back!', 'story intro (december)'],
+          ["> loading chapter 2...\n> it's not december yet...\n> come back in december :)", 'story intro (before december)'],
+        ]),
+        G('cabin tips', [
+          ['get the cabin ready!', 'tip at the start, until the first item is opened'],
+          ['click done to welcome prim home', 'tip once all 5 items pass'],
+          ['ready to welcome prim home?', 'done button confirm (yes / not yet)'],
+          ['go outside', 'door hover'],
+          ["not yet... let's wait for prim to get back", 'clicking the door before prim is home'],
+          ['...is that the door?', 'caption after confirming'],
+          ['prim is home', 'caption when prim arrives'],
+          ['show prim your christmas spirits!', 'tip the first time after prim arrives'],
+          ['prim feels all the christmas spirit!', 'clicking the 5 full hearts'],
+          ['hang around, build a snowman, or end the party', 'tip after all hearts (snowman not built)'],
+          ['hang around, or end the party', 'tip after all hearts (snowman built)'],
+          ['end the party', 'button'],
+          ['end the party?', 'confirm (yes / not yet)'],
+        ]),
+        G('prim checks each item (after she is home)', [
+          ['prim loves the cocoa!', 'cocoa ok'],
+          ['the mug is empty... prim could drink some hot cocoa...', 'cocoa empty'],
+          ["it's all lumpy... go stir the cocoa!", 'not stirred'],
+          ['not enough chocolate... go remake the cocoa!', 'too little chocolate'],
+          ['too bitter... go remake the cocoa!', 'too much chocolate'],
+          ['needs more whipped cream... go add some!', 'too little cream'],
+          ['too much cream... go remake the cocoa!', 'too much cream'],
+          ['prim feels warm!', 'fire ok'],
+          ['prim is cold... go add more fire!', 'fire under 40%'],
+          ['prim loves the tree!', 'tree ok'],
+          ['so empty... go hang more ornaments!', 'fewer than 5 ornaments'],
+          ['catto is festive!', 'cat ok'],
+          ['catto looks cold... go give it a hat!', 'no hat'],
+          ['the succulent looks healthy', 'succulent ok'],
+          ['the succulent is dead... go revive it!', 'not repotted or not watered'],
+          ['the best snowman ever!', 'after building the snowman'],
+        ]),
+        G('fix reminders (cabin tip after a failed check)', [
+          ['remake the cocoa', ''], ['add more fire to the fireplace', ''], ['hang more ornaments on the tree', ''],
+          ['put a hat on the cat', ''], ['water the succulent', ''], ['put the succulent in a christmas pot', ''],
+        ]),
+        G('hot cocoa', [
+          ['hot cocoa', 'recipe card title'],
+          ['milk, chocolate,\nwhipped cream', 'recipe ingredients'],
+          ['add milk\nadd chocolate\nstir\nadd whipped cream on top', 'recipe steps'],
+          ["prim's notes", 'recipe notes header'],
+          ['perfect / lumpy / not enough chocolate / too bitter / needs more cream / too much cream', 'notes written after prim tastes (with %; nothing is written for an empty mug)'],
+          ['follow the recipe', 'bottom tip'],
+          ["that's enough milk!", 'tip at the milk cap'],
+          ['↺ empty   done ▶', 'buttons'],
+          ['delicious hot cocoa!', 'completion big text'],
+        ]),
+        G('fireplace', [
+          ['click the fireplace to add more fire', 'bottom tip until 100%'],
+          ['all warmed up!', 'completion big text at 100%'],
+        ]),
+        G('christmas tree', [
+          ['hold and drag to aim', 'first tip'],
+          ['release to shoot', 'while aiming (first time)'],
+          ['select another present', 'if idle for a few seconds'],
+          ['add more ornaments?', 'when a batch runs out (yes! / done!)'],
+          ['↺ reset', 'button'],
+          ['spectacular christmas tree!', 'completion big text'],
+        ]),
+        G('succulent', [
+          ['revive the succulent', 'first tip'],
+          ['drag the succulent into the christmas pot', 'second tip'],
+          ['click and hold the succulent to add water', 'after repotting'],
+          ['succulent revived!', 'completion big text'],
+        ]),
+        G('catto', [
+          ['put the hat on catto', 'tip'],
+          ['festive catto!', 'completion big text'],
+        ]),
+        G('outside / snowman', [
+          ["let's wait for prim...", 'clicking the snow pile before prim is home'],
+          ['build a snowman with prim!', 'tip outside'],
+          ['click the cabin to go inside', 'tip outside'],
+          ['build a snowman', 'popup title'],
+          ['snowballs / face / hats / extras', 'picker group labels'],
+        ]),
+        G('ending terminal', [
+          ["> ...and that's the end!\n> merry christmas, name\n> replay? y/n", ''],
+        ]),
+      ] },
+      { title: 'ch.1 birthday (done, read only)', file: 'bdap Game.dc.html', groups: [
+        G('boot terminal', [
+          ["> initializing...\n> hello name!\n> welcome to my super duper secret project\n> checking today's date...\n> today is [date]...", 'typed on start'],
+          ['> today is your birthday!!', 'on nov 12'],
+          ["> it's not your birthday yet.\n> come back on november 12 :)", 'before'],
+          ["> it's not your birthday anymore...\n> but you can still look around!!", 'after'],
+          ['[ click anywhere to continue ]', ''],
+        ]),
+        G('outside / cabin', [
+          ['click the cabin to go inside', ''], ['click the cake to start the party....', ''], ['view one more item to proceed', ''],
+          ['click anything!', ''], ["there’s more to see!", ''], ['click the hearts!', ''], ['click the big heart!', ''],
+          ['cyrus will have a cat someday...', 'cat'], ["cyrus's favorite season...", 'window'], ['the plant he got with prim...', 'plant'],
+          ['end the party?', 'confirm (yes / not yet)'],
+        ]),
+        G('cake', [
+          ['shhh! be quiet...', ''], ['make a wish, then blow into the mic!', ''], ['turning on your camera…', ''], ['↺ relight   manual blow', 'buttons'],
+        ]),
+        G('letter + board', [
+          ['click the letter to unscramble', ''], ['click to unscramble!', ''], ['click to continue ▶', ''], ['↺ scramble', ''],
+          ['the letter body', 'long text in bdap Game.dc.html (letter =)'],
+          ['the beach / the fair / nature things / reviewing food', 'polaroid captions'],
+        ]),
+        G('ending terminal', [
+          ["> ...and that's the end!\n> happy birthday, name\n> i hope you liked it :)\n> replay? y/n", ''],
+          ['the end ♥   [ click anywhere to go back ]', ''],
+        ]),
+      ] },
+    ] };
+  }
+}
+</script>
+</body>
+</html>

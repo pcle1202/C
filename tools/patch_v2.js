@@ -1,12 +1,12 @@
 // v2 PERMANENT PATCHES. Re-applies every kept v2 customization (see CLAUDE.md, "v2 permanent changes") to a bundle export and writes src/bdap.html.
 //   usage (from the bdap-v2 root):  node tools/patch_v2.js [input.html]
-//   default input: handoff/bdap.raw.html (the pristine raw export). For a new handoff, copy it over that file (or pass its path).
+//   default input: ai/ch1.raw.html (the pristine raw export). For a new handoff, copy it over that file (or pass its path).
 // Each edit must match EXACTLY once or the script aborts without writing, so a changed export fails loudly.
-// Never writes to handoff/ or design_handoff/.
+// Never writes to the input file.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.resolve(ROOT, process.argv[2] || 'handoff/bdap.raw.html');
+const SRC = path.resolve(ROOT, process.argv[2] || 'ai/ch1.raw.html');
 const OUT = path.join(ROOT, 'src', 'bdap.html');
 if (path.resolve(SRC) === path.resolve(OUT)) throw new Error('input and output are the same file');
 const html = fs.readFileSync(SRC, 'utf8');

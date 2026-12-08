@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF4EE;font-family:'Space Mono',monospace;color:#4A3426}
+a{color:#C0573E}a:hover{color:#8A3A28}
+@keyframes f2{0%,49.9%{visibility:visible}50%,100%{visibility:hidden}}
+@keyframes f3{0%,33.2%{visibility:visible}33.3%,100%{visibility:hidden}}
+@keyframes f4{0%,24.9%{visibility:visible}25%,100%{visibility:hidden}}
+@keyframes jumpA{0%{background-position:0 0;transform:translateY(0)}20%{background-position:-168px 0;transform:translateY(-36px)}40%{background-position:-336px 0;transform:translateY(-72px)}60%{background-position:-504px 0;transform:translateY(-36px)}80%,100%{background-position:-672px 0;transform:translateY(0)}}
+@keyframes blinkG{0%,92%{background-position:0 0}92.01%,100%{background-position:-168px 0}}
+@keyframes f5{0%,19.9%{visibility:visible}20%,100%{visibility:hidden}}
+@keyframes catB{0%{background-position:0 0}50%{background-position:-132px 0}}
+</style>
+</helmet>
+
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:40px">
+
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">
+    <div style="font:600 28px 'Pixelify Sans',sans-serif">bdap &middot; everything to draw</div>
+    <div style="font-size:13px;line-height:1.75">every draft below is my placeholder at the <b>exact canvas size you should use</b>, shown enlarged. dashed box = your Aseprite canvas. all sizes match your 120&times;120 game: scenes are 120&times;120 shown 4&times;, [name] is 19&times;32.</div>
+    <div style="font-size:13px;line-height:1.75">animated items: one Aseprite file, one frame per box, export <b>File &rsaquo; Export Sprite Sheet &rsaquo; Horizontal Strip</b>, no padding, no trim.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px">
+      <div style="display:flex;align-items:center;gap:8px"><div style="width:18px;height:12px;border:2px dashed #C0573E"></div>separate sprite (clickable or moving)</div>
+      <div style="display:flex;align-items:center;gap:8px"><div style="width:18px;height:12px;border:2px dashed #4F8A68"></div>can be painted into the background</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:22px">
+    <div style="display:flex;align-items:baseline;gap:12px;border-bottom:3px solid #4A3426;padding-bottom:8px">
+      <div style="font:600 24px 'Pixelify Sans',sans-serif">new: characters</div>
+      <div style="font-size:12px;color:#8A6A58">placeholders at 28&times;48, same as cyrus</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:#FFFFFF;border-radius:6px;box-shadow:0 0 0 1px rgba(74,52,38,.08)">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+        <div style="font:600 18px 'Pixelify Sans',sans-serif">cyrus jump</div>
+        <div style="font-size:12px;color:#C0573E">5 frames &middot; 28&times;48 each &middot; strip 140&times;48</div>
+        <div style="font-size:11px;color:#8A6A58">cyrus_jump.png</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;background-position:-0px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:170px">1 &middot; crouch: body squashed 4px, 120ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;background-position:-168px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:170px">2 &middot; take off: arms up, legs tucked 2px, 80ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;background-position:-336px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:170px">3 &middot; peak: arms high, knees tucked 4px, 140ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;background-position:-504px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:170px">4 &middot; fall: arms coming down, 80ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;background-position:-672px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:170px">5 &middot; land: small squash, 120ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;padding-top:80px;background:#F3EAE2"><div style="width:168px;height:288px;background:url(assets/cyrus_jump.png) no-repeat;background-size:840px 288px;image-rendering:pixelated;animation:jumpA 900ms steps(1) infinite"></div></div><div style="font-size:11px;color:#8A6A58;max-width:170px">preview. keep his feet on the same row in every frame; the game moves him up (0, 6, 12, 6, 0 px).</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:#FFFFFF;border-radius:6px;box-shadow:0 0 0 1px rgba(74,52,38,.08)">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+        <div style="font:600 18px 'Pixelify Sans',sans-serif">prim &middot; in game now</div>
+        <div style="font-size:12px;color:#C0573E">11 frames &middot; 28&times;48 each &middot; strip 308&times;48</div>
+        <div style="font-size:11px;color:#8A6A58">prim.png</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-0px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">1 &middot; stand</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-168px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">2 &middot; blink, 120ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-336px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">3 &middot; idle 1, 500ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-504px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">4 &middot; idle 2, 500ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-672px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">5 &middot; walk 1, 150ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-840px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">6 &middot; walk 2, 150ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-1008px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">7 &middot; jump: crouch</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-1176px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">8 &middot; jump: take off</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-1344px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">9 &middot; jump: peak</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-1512px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">10 &middot; jump: fall</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:168px;height:288px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/prim.png?v=2) no-repeat;background-size:1848px 288px;background-position:-1680px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:168px">11 &middot; jump: land</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-width:300px;font-size:12px;line-height:1.7">
+          <div><b>what you draw</b></div>
+          <div>frames 1&ndash;6 only, same as cyrus.png: 28&times;48 each, one strip of 168&times;48, save as prim.png.</div>
+          <div>frames 7&ndash;11 (jump) are made by claude from your standing frame, then put in this exact order.</div>
+          <div>look: black/brown long hair with coral pink underdye, bangs, soft girly outfit, lighter colors than cyrus.</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:#FFFFFF;border-radius:6px;box-shadow:0 0 0 1px rgba(74,52,38,.08)">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+        <div style="font:600 18px 'Pixelify Sans',sans-serif">cat &middot; in game now</div>
+        <div style="font-size:12px;color:#C0573E">2 frames &middot; 22&times;13 each &middot; strip 44&times;13</div>
+        <div style="font-size:11px;color:#8A6A58">cat.png</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:132px;height:78px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cat.png?v=6) no-repeat;background-size:264px 78px;background-position:-0px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:132px">1 &middot; rest, 900ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:132px;height:78px;outline:2px dashed #C0573E;outline-offset:2px;background:url(assets/cat.png?v=6) no-repeat;background-size:264px 78px;background-position:-132px 0;image-rendering:pixelated"></div><div style="font-size:11px;line-height:1.45;max-width:132px">2 &middot; breathe (head dips 1px), 900ms</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="width:132px;height:78px;background:#F3EAE2 url(assets/cat.png?v=6) no-repeat;background-size:264px 78px;image-rendering:pixelated;animation:catB 1800ms steps(1) infinite"></div><div style="font-size:11px;color:#8A6A58;max-width:132px">preview (in game: shown 4&times;, 88&times;52)</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-width:300px;font-size:12px;line-height:1.7">
+          <div><b>palette</b></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px"><div style="width:22px;height:22px;background:#3B2A2E"></div><div style="width:22px;height:22px;background:#E9A15B"></div><div style="width:22px;height:22px;background:#C4783F"></div><div style="width:22px;height:22px;background:#F8CC90"></div><div style="width:22px;height:22px;background:#FBE6C6"></div><div style="width:22px;height:22px;background:#E88A8A"></div></div>
+          <div>orange tabby curled asleep: outline, orange fur, shade, highlight, cream muzzle + paws, pink ears + nose.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:baseline;gap:12px;border-bottom:3px solid #4A3426;padding-bottom:8px">
+        <div style="font:600 24px 'Pixelify Sans',sans-serif">{{ g.title }}</div>
+        <div style="font-size:12px;color:#8A6A58">{{ g.sub }}</div>
+      </div>
+      <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:#FFFFFF;border-radius:6px;box-shadow:0 1px 0 rgba(74,52,38,.08),0 0 0 1px rgba(74,52,38,.08)">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+            <div style="font:600 18px 'Pixelify Sans',sans-serif">{{ it.title }}</div>
+            <div style="font-size:12px;color:#C0573E">{{ it.spec }}</div>
+            <div style="font-size:11px;color:#8A6A58">{{ it.file }}</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;max-width:100%;overflow-x:auto">
+            <sc-for list="{{ it.frames }}" as="f" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                {{ f.el }}
+                <div style="font-size:11px;line-height:1.45;max-width:220px">{{ f.label }}</div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ it.hasPreview }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                {{ it.preview }}
+                <div style="font-size:11px;color:#8A6A58">{{ it.previewLabel }}</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.65;max-width:760px">
+            <sc-for list="{{ it.notes }}" as="n" hint-placeholder-count="2"><div>&middot; {{ n }}</div></sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.7;max-width:760px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">already done in code &mdash; don't draw</div>
+    <div>snowfall, twinkling stars, chimney smoke, confetti, candle glow + room darkness, popup dimming, yellow hover outlines, air bar, wooden dialog boxes, buttons, speech bubbles, all text.</div>
+    <div style="font:600 18px 'Pixelify Sans',sans-serif;margin-top:10px">order that matters most</div>
+    <div>1 [name] idle &rarr; 2 room background &rarr; 3 cake + flame &rarr; 4 home picture &rarr; 5 pinboard + polaroid &rarr; 6 letter &rarr; everything else.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const h = React.createElement;
+    const G = (w, hh) => ({ w, h: hh, d: Array.from({ length: hh }, () => Array(w).fill(null)) });
+    const rect = (a, b, c, d) => (x, y) => x >= a && x <= c && y >= b && y <= d;
+    const ell = (cx, cy, rx, ry) => (x, y) => ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1;
+    const poly = P => (x, y) => { const px = x + .5, py = y + .5; let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const or = (...f) => (x, y) => f.some(g => g(x, y));
+    const and = (...f) => (x, y) => f.every(g => g(x, y));
+    const lay = (g, m, o) => {
+      const { fill, hi, sh, out, sw = 2, hw = 1 } = o;
+      const M = (x, y) => x >= 0 && y >= 0 && x < g.w && y < g.h && m(x, y);
+      for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+        if (!m(x, y)) continue;
+        let k = fill;
+        if (out && (!M(x + 1, y) || !M(x - 1, y) || !M(x, y + 1) || !M(x, y - 1))) k = out;
+        else if (sh && (!M(x + sw, y) || !M(x, y + sw))) k = sh;
+        else if (hi && (!M(x - hw, y) || !M(x, y - hw))) k = hi;
+        g.d[y][x] = k;
+      }
+    };
+    const dot = (g, x, y, k) => { if (x >= 0 && y >= 0 && x < g.w && y < g.h) g.d[y][x] = k; };
+    const line = (g, x0, y0, x1, y1, k) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) dot(g, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), k); };
+    const fromMap = (m) => { const g = G(m[0].length, m.length); m.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') g.d[y][x] = c; })); return g; };
+    const up = (m, k) => m.flatMap(r => Array(k).fill([...r].map(c => c.repeat(k)).join('')));
+    const compose = (w, hh, list) => { const g = G(w, hh); list.forEach(([s, dx, dy]) => s.d.forEach((r, y) => r.forEach((k, x) => { if (k) dot(g, x + dx, y + dy, k); }))); return g; };
+
+    const canvas = (g, pal, s, key) => h('canvas', { key, width: g.w, height: g.h, style: { display: 'block', width: g.w * s, height: g.h * s, imageRendering: 'pixelated' },
+      ref: c => { if (!c || c.__p) return; c.__p = 1; const x = c.getContext('2d'); g.d.forEach((r, y) => r.forEach((k, X) => { if (k && pal[k]) { x.fillStyle = pal[k]; x.fillRect(X, y, 1, 1); } })); } });
+    const guideEls = (guides, s) => (guides || []).map((q, i) => h('div', { key: 'g' + i, style: { position: 'absolute', left: q.x * s, top: q.y * s, width: q.w * s, height: Math.max(2, q.h * s), boxSizing: 'border-box', border: `2px dashed ${q.c === 's' ? '#C0573E' : '#4F8A68'}` } },
+      h('div', { style: { position: 'absolute', left: -2, top: q.lb ? 'auto' : -2, bottom: q.lb ? -18 : 'auto', transform: q.lb ? 'none' : 'translateY(-100%)', padding: '1px 5px', background: q.c === 's' ? '#C0573E' : '#4F8A68', color: '#FFFFFF', font: "400 10px 'Space Mono',monospace", whiteSpace: 'nowrap' } }, q.t)));
+    const frameEl = (g, pal, s, opt = {}) => h('div', { style: { position: 'relative', width: g.w * s, height: g.h * s, outline: '2px dashed #C0573E', outlineOffset: 1, background: opt.bg || '#FFFFFF', flex: 'none' } },
+      canvas(g, pal, s, 'c'),
+      s >= 4 ? h('div', { key: 'grid', style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'linear-gradient(rgba(74,52,38,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.07) 1px,transparent 1px)', backgroundSize: `${s}px ${s}px` } }) : null,
+      ...guideEls(opt.guides, s));
+    const previewEl = (gs, pal, s, ms, bg) => { const N = gs.length, T = N * ms;
+      return h('div', { style: { position: 'relative', width: gs[0].w * s, height: gs[0].h * s, background: bg || '#F3ECE4', outline: '3px solid #4A3426', flex: 'none' } },
+        gs.map((g, i) => h('div', { key: i, style: { position: 'absolute', inset: 0, animation: `f${N} ${T}ms infinite`, animationDelay: `-${((N - i) % N) / N * T}ms` } }, canvas(g, pal, s, 'c')))); };
+    const half = (g) => { const w = Math.ceil(g.w / 2), hh = Math.ceil(g.h / 2), o = G(w, hh);
+      for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const c = {}; let nul = 0;
+        [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b]) => { const r = g.d[2 * y + b]; const k = r ? r[2 * x + a] : null; if (k) c[k] = (c[k] || 0) + 1; else nul++; });
+        const ks = Object.keys(c); if (nul >= 3 || !ks.length) continue; o.d[y][x] = ks.sort((p, q) => c[q] - c[p])[0]; }
+      return o; };
+    const hg = (gs) => (gs || []).map(q => ({ ...q, x: Math.round(q.x / 2), y: Math.round(q.y / 2), w: Math.max(1, Math.round(q.w / 2)), h: Math.max(1, Math.round(q.h / 2)) }));
+    const fit = (w, hh, cap = 12) => Math.max(1, Math.min(cap, Math.floor(Math.min(300 / w, 300 / hh))));
+    const item = (o0) => {
+      const o = o0.native ? o0 : { ...o0, scale: o0.scale ? o0.scale * 2 : 0, previewScale: o0.previewScale ? o0.previewScale * 2 : 0,
+        frames: o0.frames.map(f => ({ ...f, g: half(f.g), guides: hg(f.guides) })), previewFrames: o0.previewFrames ? o0.previewFrames.map(half) : null };
+      const s = o.scale || fit(o.frames[0].g.w, o.frames[0].g.h);
+      const w = o.frames[0].g.w, hh = o.frames[0].g.h, n = o.frames.length;
+      return {
+        title: o.title, file: o.file || '', notes: o.notes || [],
+        spec: o.spec || (o.anim ? `${w}×${hh} per frame · ${n} frames → strip ${w * n}×${hh}` : `${w}×${hh}`),
+        frames: o.frames.map(f => ({ el: frameEl(f.g, o.pal, s, { guides: f.guides, bg: o.bg }), label: f.label || '' })),
+        hasPreview: !!o.anim,
+        preview: o.anim ? previewEl((o.previewFrames || o.frames.map(f => f.g)), o.pal, o.previewScale || s, o.anim, o.previewBg) : null,
+        previewLabel: o.anim ? `playing · ${o.anim}ms per frame` : ''
+      };
+    };
+
+    // ---------- [name] ----------
+    const charPal = { a: '#FBE3E3', b: '#DDEBF7', c: '#ECE6F2' };
+    const charBlank = () => { const g = G(19, 32); for (let x = 0; x < 19; x++) { g.d[0][x] = 'a'; g.d[31][x] = 'b'; } for (let y = 1; y < 31; y++) g.d[y][9] = 'c'; return g; };
+    const cg = (label) => ({ g: charBlank(), label });
+    const charNotes = ['pink row (top) = headroom, leave empty', 'blue row (bottom) = feet sit here in every frame', 'grey line = centre; keep the body on it so frames don\'t slide', 'copy your standing frame (Alt+N) and change only what moves'];
+
+    // ---------- scenes ----------
+    const sceneEl = (guides) => h('div', { style: { position: 'relative', width: 480, height: 480, outline: '2px dashed #C0573E', outlineOffset: 1, background: '#FAF7F2', backgroundImage: 'linear-gradient(rgba(74,52,38,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.06) 1px,transparent 1px)', backgroundSize: '16px 16px', flex: 'none' } }, ...guideEls(hg(guides), 4));
+    const homeGuides = [
+      { x: 41, y: 15, w: 158, h: 39, t: 'banner · leave the middle blank', c: 'p', lb: 1 },
+      { x: 106, y: 72, w: 118, h: 108, t: 'cabin', c: 'p' },
+      { x: 168, y: 145, w: 22, h: 35, t: 'door', c: 'p', lb: 1 },
+      { x: 30, y: 126, w: 38, h: 64, t: '[name] starts · separate', c: 's' },
+      { x: 0, y: 189, w: 240, h: 1, t: 'ground line · feet on this row', c: 'p', lb: 1 },
+      { x: 200, y: 192, w: 30, h: 38, t: 'snowman', c: 'p' }
+    ];
+    const roomGuides = [
+      { x: 15, y: 28, w: 86, h: 80, t: 'pinboard · separate', c: 's' },
+      { x: 134, y: 31, w: 42, h: 42, t: 'window', c: 'p' },
+      { x: 185, y: 46, w: 44, h: 100, t: 'shelf', c: 'p' },
+      { x: 43, y: 150, w: 154, h: 60, t: 'table', c: 'p', lb: 1 },
+      { x: 73, y: 116, w: 40, h: 34, t: 'cake · separate', c: 's' },
+      { x: 136, y: 130, w: 28, h: 20, t: 'letter', c: 's' },
+      
+      { x: 2, y: 164, w: 36, h: 38, t: 'chair', c: 'p' },
+      { x: 102, y: 213, w: 32, h: 16, t: 'cat · separate', c: 's' },
+      { x: 196, y: 156, w: 38, h: 64, t: '[name]', c: 's', lb: 1 }
+    ];
+
+    // ---------- cat ----------
+    const catPal = { o: '#2E2030', f: '#F2A65A', F: '#C97A3A', h: '#FFCB8E', s: '#D9873E', n: '#F29A9A' };
+    const cat = (breath, flick) => {
+      const g = G(32, 16);
+      lay(g, ell(19, breath ? 9.4 : 10, 12, breath ? 5.6 : 5), { fill: 'f', hi: 'h', sh: 'F', out: 'o' });
+      [14, 18, 22, 26].forEach(x => { for (let y = 4; y < 9; y++) if (g.d[y][x] === 'f' || g.d[y][x] === 'h') g.d[y][x] = 's'; });
+      lay(g, or(ell(7.5, 10, 5.5, 4.6), poly([[2.6, 8], [3.6, 2.6], [7, 6.6]]), poly([[8, 6.6], [11.4, 2.6], [12.4, 8]])), { fill: 'f', hi: 'h', sh: 'F', out: 'o' });
+      dot(g, 4, 5, 'n'); dot(g, 11, 5, 'n');
+      [[4, 10], [5, 11], [6, 10], [9, 10], [10, 11], [11, 10]].forEach(([x, y]) => dot(g, x, y, 'o'));
+      dot(g, 7, 12, 'n'); dot(g, 8, 12, 'n');
+      lay(g, flick ? or(ell(15, 14, 9, 1.8), ell(6.4, 12, 1.6, 2.6)) : ell(15, 14, 9, 1.8), { fill: 'f', hi: 'h', sh: 'F', out: 'o' });
+      [12, 16, 20].forEach(x => { if (g.d[14][x] && g.d[14][x] !== 'o') g.d[14][x] = 's'; });
+      return g;
+    };
+
+    // ---------- furniture (my placeholders doubled) ----------
+    const shelfMap = (() => { const W = 22, H = 50, rows = [];
+      for (let y = 0; y < H; y++) { let r = '';
+        for (let x = 0; x < W; x++) { let c;
+          if (x === 0 || x === W - 1 || y === 0 || y === H - 1) c = 'o'; else if (x === 1 || y === 1) c = 'w'; else if (x === W - 2) c = 'W'; else if ((y - 1) % 12 === 0) c = 'S';
+          else { const comp = Math.floor((y - 1) / 12), yIn = (y - 1) % 12, bi = Math.floor((x - 2) / 2), seed = (bi * 7 + comp * 5) % 9, bh = 5 + (seed % 5);
+            if (seed !== 4 && yIn >= 12 - bh) { const col = 'rbgyp'[(bi + comp) % 5]; c = (x - 2) % 2 === 0 ? col : col.toUpperCase(); } else c = 'd'; }
+          r += c; } rows.push(r); } return rows; })();
+    const shelfPal = { o: '#2E2030', w: '#9A6A48', W: '#6B432C', S: '#B8875A', d: '#4A3022', r: '#E58FA6', R: '#C9708A', b: '#9FB3D6', B: '#7F93BA', g: '#8FCFA8', G: '#6FAF88', y: '#F2D27A', Y: '#D4B25A', p: '#B9A8EE', P: '#9C88DA' };
+    const R = (c, n) => c.repeat(n);
+    const chairMap = ['...' + R('o', 12) + '...', '..o' + R('a', 11) + 'Ao..', '..oaL' + R('a', 9) + 'Ao..', '..o' + R('a', 11) + 'Ao..', '..o' + R('a', 11) + 'Ao..', '..o' + R('a', 11) + 'Ao..',
+      'oooo' + R('a', 10) + 'oooo', 'oaAo' + R('A', 10) + 'oaAo', 'oaAo' + R('l', 10) + 'oaAo', 'oaAo' + R('c', 10) + 'oaAo', 'oaAo' + R('c', 10) + 'oaAo', 'oaAo' + R('C', 10) + 'oaAo',
+      'oaAo' + R('o', 10) + 'oaAo', 'o' + R('a', 15) + 'Ao', 'o' + R('a', 15) + 'Ao', 'o' + R('A', 16) + 'o', R('o', 18), '.oWo' + R('.', 10) + 'oWo.', '.ooo' + R('.', 10) + 'ooo.'];
+    const chairPal = { o: '#2E2030', a: '#C9708A', A: '#A85A72', L: '#E8A0B4', l: '#F6E3C8', c: '#EBD3B4', C: '#C9AE8E', W: '#6B432C' };
+    const plantMap = ['..o.oo.o..', '.ogoggogo.', 'oggGgggGgo', '.oggGGggo.', '..oooooo..', '..oppppo..', '..oppPPo..', '...oooo...'];
+    const plantPal = { o: '#2E2030', g: '#7FBF6A', G: '#5E9E52', p: '#C9705A', P: '#A85A48' };
+    const woodPal = { o: '#2E2030', w: '#8A5A3C', W: '#B8875A', K: '#D3A577', d: '#6B432C' };
+    const table = (() => { const g = G(154, 60);
+      lay(g, rect(14, 18, 21, 59), { fill: 'w', hi: 'W', sh: 'd', out: 'o' }); lay(g, rect(132, 18, 139, 59), { fill: 'w', hi: 'W', sh: 'd', out: 'o' });
+      lay(g, rect(4, 10, 149, 19), { fill: 'w', sh: 'd', out: 'o' });
+      lay(g, rect(0, 0, 153, 11), { fill: 'W', hi: 'K', sh: 'w', out: 'o' });
+      for (let x = 20; x < 150; x += 34) line(g, x, 2, x, 9, 'w');
+      return g; })();
+
+    // ---------- cake ----------
+    const cakePal = { o: '#4A3426', i: '#FFF6E8', I: '#EBD9C4', W: '#FFFFFF', b: '#E2B07A', B: '#C48E58', l: '#F0C996', r: '#F7B8C8', R: '#E58FA6', z: '#EAF2FB', q: '#C8D8EE', Q: '#9FB3D6', m: '#8FD3C1', u: '#A9C4F2', k: '#3A2A22',
+      O: '#E8743A', y: '#FFC94A', c: '#FFF4C8', g: '#DCD6E6', G: '#A9A0BA', f: '#EFEBF3', w: '#FFFFFF' };
+    const cake = (() => { const g = G(40, 34);
+      lay(g, ell(20, 30.5, 19.5, 3.2), { fill: 'q', hi: 'z', sh: 'Q', out: 'o' });
+      lay(g, or(rect(4, 14, 35, 28), ell(20, 28, 16, 2.6)), { fill: 'b', hi: 'l', sh: 'B', out: 'o', sw: 3, hw: 2 });
+      lay(g, and(rect(4, 0, 35, 40), or(ell(20, 14, 16, 3.4), rect(4, 14, 35, 17), rect(8, 17, 10, 20), rect(15, 17, 16, 19), rect(22, 17, 24, 21), rect(29, 17, 31, 19))), { fill: 'i', hi: 'W', sh: 'I', out: 'o' });
+      [[10, 13, 'r'], [14, 12, 'm'], [19, 14, 'u'], [25, 12, 'r'], [29, 14, 'm'], [17, 15, 'R'], [12, 23, 'r'], [20, 25, 'm'], [27, 22, 'u'], [8, 25, 'm'], [31, 24, 'r']].forEach(([x, y, k]) => { if (g.d[y][x] && g.d[y][x] !== 'o') g.d[y][x] = k; });
+      lay(g, rect(18, 2, 21, 12), { fill: 'r', hi: 'W', sh: 'R', out: 'o', sw: 1 });
+      for (let y = 3; y < 12; y++) if ((y + 1) % 4 === 0) { dot(g, 19, y, 'i'); dot(g, 20, y, 'i'); }
+      dot(g, 20, 1, 'k'); dot(g, 20, 0, 'k');
+      return g; })();
+    const flame = (tx, top) => { const g = G(8, 10);
+      lay(g, or(ell(4, 7, 2.8, 2.6), poly([[tx, top], [6.6, 6.5], [1.4, 6.5]])), { fill: 'O' });
+      lay(g, or(ell(4, 7.4, 1.7, 1.7), poly([[tx, top + 2.6], [5.6, 7], [2.4, 7]])), { fill: 'y' });
+      lay(g, ell(4, 7.9, .9, 1.1), { fill: 'c' });
+      return g; };
+    const flames = [flame(4, 0), flame(5.6, .6), flame(2.8, 1.8)];
+    const withFlame = flames.map(f => compose(40, 42, [[cake, 0, 8], [f, 16, 0]]));
+    const sm = (rows) => { const out = Array(16).fill('..........'); Object.entries(rows).forEach(([i, r]) => { out[+i] = r; }); out[15] = '....k.....'; return fromMap(out); };
+    const smokes = [
+      sm({ 10: '....gg....', 11: '...gwgG...', 12: '...gggG...', 13: '....gG....', 14: '....G.....' }),
+      sm({ 5: '.....gg...', 6: '....gwgG..', 7: '....ggGG..', 8: '.....gG...', 9: '....gG....', 10: '...gG.....', 11: '...gG.....', 12: '....g.....', 13: '....G.....', 14: '....G.....' }),
+      sm({ 1: '......gg..', 2: '.....gwgg.', 3: '.....ggG..', 4: '......g...', 5: '.....g....', 6: '....gG....', 7: '...gG.....', 8: '...g......', 9: '....g.....', 10: '....g.....', 11: '.....g....' }),
+      sm({ 0: '......f...', 1: '.....ff...', 2: '......f.f.', 4: '.....f....', 6: '....f.....' })
+    ];
+    const withSmoke = smokes.map(s => compose(40, 48, [[cake, 0, 14], [s, 16, 0]]));
+    const hatPal = { o: '#4A3426', r: '#F29A8A', R: '#D9776A', H: '#FFC0B0', i: '#FFF6E8', I: '#E6D4C0', y: '#FFE38A', Y: '#E8BE52', Z: '#FFF6C8', m: '#B8E3D1', M: '#8FC7B0', n: '#D6F0E6' };
+    const hat = (() => { const g = G(40, 44);
+      const cone = poly([[20, 6], [36.5, 40], [3.5, 40]]);
+      lay(g, cone, { fill: 'r', hi: 'H', sh: 'R', out: 'o', sw: 3 });
+      for (let y = 0; y < 44; y++) for (let x = 0; x < 40; x++) { const k = g.d[y][x]; if (k && k !== 'o' && Math.floor((y + x * .5) / 5) % 2 === 0) g.d[y][x] = k === 'R' ? 'I' : 'i'; }
+      lay(g, ell(20, 40, 18, 3.6), { fill: 'm', hi: 'n', sh: 'M', out: 'o' });
+      lay(g, ell(20, 5, 4.6, 4.6), { fill: 'y', hi: 'Z', sh: 'Y', out: 'o' });
+      return g; })();
+
+    // ---------- letter ----------
+    const envPal = { o: '#4A3426', p: '#FFF6E8', P: '#E2CBAE', Q: '#C9AE8E', W: '#FFFFFF', h: '#E07F9A', H: '#B9506A', r: '#F7A8BC', l: '#FBEFD0', L: '#D9C49A', x: '#A9875A' };
+    const envSmall = (() => { const g = G(28, 20);
+      lay(g, rect(0, 0, 27, 19), { fill: 'p', hi: 'W', sh: 'P', out: 'o' });
+      line(g, 1, 1, 13, 10, 'P'); line(g, 26, 1, 14, 10, 'P'); line(g, 1, 18, 10, 11, 'P'); line(g, 26, 18, 17, 11, 'P');
+      lay(g, ell(13.6, 10.4, 2.6, 2.4), { fill: 'h', hi: 'r', out: 'H' });
+      return g; })();
+    const heartShape = (cx, cy, r) => or(ell(cx - r * .9, cy, r, r * .95), ell(cx + r * .9, cy, r, r * .95), poly([[cx - r * 1.9, cy + .4], [cx + r * 1.9, cy + .4], [cx, cy + r * 2.3]]));
+    const envOpen = (stage) => { const g = G(140, 130), L = 4, Rr = 135, top = 30, bot = 125, cx = 70;
+      lay(g, rect(L, top, Rr, bot), { fill: 'Q', out: 'o' });
+      if (stage >= 3) { lay(g, poly([[L, top + 1], [Rr + 1, top + 1], [cx, 2]]), { fill: 'P', sh: 'Q', out: 'o', sw: 3 });
+        if (stage === 3) lay(g, heartShape(cx, 8, 2.6), { fill: 'h', hi: 'r', out: 'H' }); }
+      if (stage >= 4) { const pt = stage === 4 ? 20 : 0;
+        lay(g, rect(14, pt, 125, bot - 4), { fill: 'l', hi: 'W', sh: 'L', out: 'x', sw: 3 });
+        for (let y = pt + 10; y < pt + 70; y += 8) line(g, 26, y, 113, y, 'L'); }
+      lay(g, poly([[L, top], [cx, 82], [Rr + 1, top], [Rr + 1, bot + 1], [L, bot + 1]]), { fill: 'p', hi: 'W', sh: 'P', out: 'o', sw: 3 });
+      line(g, L + 2, bot - 1, cx - 8, 92, 'P'); line(g, Rr - 1, bot - 1, cx + 8, 92, 'P');
+      if (stage === 1) { lay(g, poly([[L, top], [Rr + 1, top], [cx, 86]]), { fill: 'p', hi: 'W', sh: 'P', out: 'o', sw: 3 }); lay(g, heartShape(cx, 76, 4.4), { fill: 'h', hi: 'r', sh: 'H', out: 'H' }); }
+      if (stage === 2) { lay(g, poly([[L, top], [Rr + 1, top], [cx, 52]]), { fill: 'P', sh: 'Q', out: 'o' }); lay(g, heartShape(cx, 44, 3.2), { fill: 'h', hi: 'r', out: 'H' }); }
+      return g; };
+    const envFrames = [1, 2, 3, 4, 5].map(envOpen);
+    const parchment = (() => { const g = G(160, 210);
+      lay(g, rect(0, 0, 159, 209), { fill: 'l', hi: 'W', sh: 'L', out: 'x', sw: 4, hw: 2 });
+      for (let x = 7; x < 153; x++) { dot(g, x, 7, 'L'); dot(g, x, 202, 'L'); } for (let y = 7; y < 203; y++) { dot(g, 7, y, 'L'); dot(g, 152, y, 'L'); }
+      lay(g, heartShape(80, 190, 3.6), { fill: 'h', hi: 'r', sh: 'H', out: 'H' });
+      return g; })();
+
+    // ---------- board ----------
+    const boardPal = { o: '#4A3426', w: '#8A5A3C', W: '#B8875A', d: '#6B432C', c: '#D9AE7E', C: '#C99A68', f: '#FFFDF6', F: '#E6DCCB', a: '#F4C6D8', b: '#B8E3D1', e: '#D4C8EE', g: '#FCE79A', j: '#F4A896', A: '#E6AFC4', B: '#9DD0BB', E: '#BEB0E2', J: '#E48F7C', Gg: '#EED57A', '1': '#E07F9A', '2': '#7FA9C4', '3': '#F2A65A', '4': '#7FD07A', h: '#F7A8BC', H: '#C9607A', s: '#C9B79E', x: '#EFE8F6' };
+    const board = (W, H, pols) => { const g = G(W, H), fw = W > 120 ? 8 : 4;
+      lay(g, rect(0, 0, W - 1, H - 1), { fill: 'w', hi: 'W', sh: 'd', out: 'o', sw: 2 });
+      lay(g, rect(fw, fw, W - 1 - fw, H - 1 - fw), { fill: 'c', sh: 'C', out: 'd', sw: 2 });
+      for (let y = fw + 1; y < H - fw - 1; y++) for (let x = fw + 1; x < W - fw - 1; x++) if (g.d[y][x] === 'c' && (x * 7 + y * 13) % 11 === 0) g.d[y][x] = 'C';
+      (pols || []).forEach(([x, y, t, p]) => { lay(g, rect(x, y, x + 23, y + 29), { fill: 'f', sh: 'F', out: 'o', sw: 1 }); lay(g, rect(x + 2, y + 2, x + 21, y + 21), { fill: t }); line(g, x + 7, y + 25, x + 16, y + 25, 's'); lay(g, rect(x + 10, y - 1, x + 12, y + 1), { fill: p, out: 'o' }); });
+      return g; };
+    const boardSmall = board(86, 80, [[8, 9, 'a', '1'], [48, 7, 'b', '2'], [12, 44, 'g', '3'], [50, 43, 'j', '4']]);
+    const boardBig = board(216, 170);
+    const pol = (back) => { const g = G(70, 68);
+      lay(g, rect(0, 0, 69, 67), { fill: 'f', sh: 'F', out: 'o', sw: 2 });
+      if (!back) { lay(g, rect(4, 6, 65, 51), { fill: 'x' }); line(g, 20, 59, 49, 59, 's'); }
+      else { for (let y = 14; y <= 38; y += 8) line(g, 10, y, 59, y, 'F'); lay(g, heartShape(35, 52, 2.4), { fill: 'h', out: 'H' }); }
+      return g; };
+    const pins = (() => { const g = G(24, 6); ['1', '2', '3', '4'].forEach((c, i) => lay(g, rect(i * 6, 0, i * 6 + 5, 5), { fill: c, out: 'o' })); return g; })();
+    const heartPal = { o: '#4A3426', p: '#F7A8BC', P: '#E07F9A', w: '#FFE4EC' };
+    const heart = (() => { const g = G(18, 16); lay(g, or(ell(5, 5.4, 4.6, 4.6), ell(13, 5.4, 4.6, 4.6), poly([[.6, 6.6], [17.4, 6.6], [9, 15.6]])), { fill: 'p', hi: 'w', sh: 'P', out: 'o' }); return g; })();
+
+    // ---------- fairy lights ----------
+    const lightPal = { k: '#3A2E3E', a: '#FFE38A', b: '#F7B8C8', c: '#B8E3D1', d: '#C9B8F0', A: '#8F8460', B: '#9A7684', C: '#6E8A7E', D: '#7E7398', w: '#FFFFFF', g: 'rgba(255,240,190,.55)' };
+    const lights = (on) => { const g = G(240, 16);
+      const wy = x => 2 + 4 * Math.sin(Math.PI * (x % 50) / 50);
+      for (let x = 0; x < 240; x++) dot(g, x, Math.round(wy(x)), 'k');
+      for (let i = 0; i < 12; i++) { const x = 10 + i * 20, y = Math.round(wy(x)), col = 'abcd'[i % 4];
+        if (on) lay(g, ell(x + .5, y + 7, 3.6, 4.4), { fill: 'g' });
+        dot(g, x, y + 1, 'k'); dot(g, x + 1, y + 1, 'k');
+        lay(g, ell(x + 1, y + 6, 2.2, 3), { fill: on ? col : col.toUpperCase() });
+        if (on) dot(g, x, y + 4, 'w'); }
+      return g; };
+
+    this.groups = [
+      { title: '[name]', sub: '19×32 per frame · same canvas for every pose', items: [
+        item({ title: 'idle', file: 'avatar_idle.png', anim: 0, spec: '19×32 per frame · 2 frames → strip 38×32 · 500ms each', pal: charPal, scale: 8, native: 1, frames: [cg('1 · standing (you have this)'), cg('2 · head + body 1px down, feet stay')], notes: charNotes }),
+        item({ title: 'walk right', file: 'avatar_walk.png', spec: '19×32 per frame · 4 frames → strip 76×32 · 150ms each', pal: charPal, scale: 8, native: 1, frames: [cg('1 · contact: legs apart, front foot forward'), cg('2 · passing: legs together, body 1px up'), cg('3 · contact: legs swapped'), cg('4 · passing again')], notes: ['side view facing right', 'swing each arm opposite its leg', 'only used on the home screen, walking to the door'] }),
+        item({ title: 'faces', file: 'avatar_blink.png · avatar_happy.png · avatar_surprised.png', spec: '19×32 each · 3 separate files', pal: charPal, scale: 8, native: 1, frames: [cg('blink · eyes are 1px lines (needed)'), cg('happy · ^ ^ eyes, blush (optional, after the candle)'), cg('surprised · o mouth (optional, when a popup opens)')], notes: ['copy the standing frame and change only the face'] })
+      ] },
+      { title: 'home screen', sub: 'one picture', items: [
+        { title: 'home picture', file: 'home.png', spec: '120×120 · one picture, shown 4×', frames: [{ el: sceneEl(homeGuides), label: 'boxes show where things go (screen positions in the current build)' }], hasPreview: false, notes: ['leave out [name], falling snow, stars and chimney smoke, those move in code', 'draw the banner but keep its middle blank: "happy birthday" is typed on top', 'tell me if you move the door or the ground line so [name] walks to the right spot'] }
+      ] },
+      { title: 'room', sub: 'the one inside scene', items: [
+        { title: 'room background', file: 'room.png', spec: '120×120 · one picture, shown 4×', frames: [{ el: sceneEl(roomGuides), label: 'red = keep separate · green = paint it in or draw separately' }], hasPreview: false, notes: ['draw at normal daylight brightness, I darken it and add the candle glow in code', 'leave out everything red: board, cake, letter, cat, [name]', 'green things (window, shelf, table, chair, rug) can be painted straight in; then skip their drafts below'] },
+        item({ title: 'sleeping cat', file: 'cat.png', anim: 700, spec: '16×8 per frame · 2 frames → strip 32×8 (+1 optional)', pal: catPal, previewFrames: [cat(0, 0), cat(1, 0)], frames: [{ g: cat(0, 0), label: '1 · breathe out' }, { g: cat(1, 0), label: '2 · breathe in: back 1px higher, nothing else moves' }, { g: cat(0, 1), label: 'optional · tail flick, shown rarely' }], notes: ['feet/bottom row stays fixed', 'darkest shade bottom-right; candle light comes from upper left'] }),
+        item({ title: 'table', file: 'table.png', pal: woodPal, frames: [{ g: table, label: 'cake + letter sit on the top edge' }], notes: ['skip if painted into the room'] }),
+        item({ title: 'plant', file: 'plant.png', pal: plantPal, frames: [{ g: fromMap(up(plantMap, 2)), label: 'sits on the shelf' }], notes: ['skip if painted into the room'] })
+      ] },
+      { title: 'cake popup', sub: 'the only popup with the webcam', items: [
+        item({ title: 'cake body', file: 'cake.png', pal: cakePal, frames: [{ g: cake, label: 'no flame; wick is the dark pixel on top' }], notes: ['the same drawing is shown bigger in the popup, draw it once at this size'] }),
+        item({ title: 'flame', file: 'flame.png', anim: 150, pal: cakePal, previewFrames: withFlame, previewScale: 6, previewBg: '#2E2436', frames: [{ g: flames[0], label: 'A · upright' }, { g: flames[1], label: 'B · tip leans right' }, { g: flames[2], label: 'C · shorter, leans left' }], notes: ['bottom pixel stays in the same spot on every frame', 'three colours: cream core, yellow, orange edge, no outline'] }),
+        item({ title: 'smoke puff', file: 'smoke.png', anim: 180, pal: cakePal, previewFrames: withSmoke, previewScale: 6, previewBg: '#2E2436', frames: smokes.map((s, i) => ({ g: s, label: ['1 · puff on the wick', '2 · rises, thin trail', '3 · s-curl, lighter', '4 · loose fading pixels'][i] })), notes: ['plays once after blowing out', 'no outline; drop the shadow colour by frame 3'] }),
+        item({ title: 'party hat', file: 'hat.png', pal: hatPal, frames: [{ g: hat, label: 'sits top-centre over the webcam' }], notes: ['shown about 100px tall in the popup'] })
+      ] },
+      { title: 'letter', sub: 'click once: envelope grows · click again: it opens to the paper', items: [
+        item({ title: 'envelope on the table', file: 'envelope_small.png', pal: envPal, frames: [{ g: envSmall, label: 'small, clickable' }] }),
+        item({ title: 'envelope opening', file: 'envelope_open.png', anim: 220, pal: envPal, scale: 2, frames: envFrames.map((g, i) => ({ g, label: ['1 · closed, seal on (popup starts here)', '2 · flap lifting, seal breaks', '3 · flap open', '4 · paper peeks out', '5 · paper slides up → switches to the parchment'][i] })), notes: ['extra headroom at the top is for the open flap', 'keep the envelope body in the same spot in every frame'] }),
+        item({ title: 'letter paper', file: 'paper.png', pal: envPal, scale: 2, frames: [{ g: parchment, label: 'blank, text is typed on top', guides: [{ x: 16, y: 18, w: 128, h: 158, t: 'text area · keep plain', c: 'p' }] }], notes: ['any border or corner doodles go outside the text area'] })
+      ] },
+      { title: 'pinboard', sub: 'small on the wall, big in the popup · 4 polaroids', items: [
+        item({ title: 'board on the wall', file: 'board_small.png', pal: boardPal, frames: [{ g: boardSmall, label: 'with 4 mini polaroids drawn in, clickable' }] }),
+        item({ title: 'big board', file: 'board_big.png', pal: boardPal, scale: 2, frames: [{ g: boardBig, label: 'empty cork, polaroids are placed in code', guides: [{ x: 16, y: 10, w: 70, h: 68, t: 'polaroid 1', c: 's' }, { x: 112, y: 8, w: 70, h: 68, t: 'polaroid 2', c: 's' }, { x: 24, y: 88, w: 70, h: 68, t: 'polaroid 3', c: 's', lb: 1 }, { x: 118, y: 90, w: 70, h: 68, t: 'polaroid 4', c: 's', lb: 1 }] }], notes: ['shown 4× in the popup (432×340 on screen)'] }),
+        item({ title: 'polaroid', file: 'polaroid.png', spec: '35×34 · 1 frame', pal: boardPal, frames: [{ g: pol(0), label: 'real photo goes in the pale area' }], notes: ['click: zooms to 2× (same drawing) · click again: back on the board'] }),
+        item({ title: 'pins', file: 'pins.png', spec: '3×3 each · 4 colours → strip 12×3', pal: boardPal, frames: [{ g: pins, label: 'one per polaroid' }] }),
+        item({ title: 'seen heart', file: 'heart.png', pal: heartPal, frames: [{ g: heart, label: 'floats over things already opened' }] })
+      ] },
+      { title: 'extras', sub: '', items: [
+        item({ title: 'fairy lights', file: 'lights.png', anim: 600, pal: lightPal, scale: 3, previewBg: '#2E2436', frames: [{ g: lights(1), label: 'on' }, { g: lights(0), label: 'off' }], notes: ['turn on after the candle is blown out', 'full room width, edge to edge'] })
+      ] }
+    ];
+  }
+  renderVals() { return { groups: this.groups }; }
+}
+</script>
+</body>
+</html>

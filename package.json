@@ -4,25 +4,44 @@
   "description": "bdap birthday cabin game",
   "main": "src/main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --mac --universal"
   },
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
-    "electron": "^45.3.0"
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "com.bdap.game",
-    "productName": "bdap",
+    "appId": "com.cyrus.birthday",
+    "productName": "cyrus",
     "files": [
       "src/**/*",
-      "package.json"
+      "package.json",
+      "!src/assets/photo*.png",
+      "!src/assets/xmas/mock_*.png",
+      "!src/assets/xmas/ornament_ideas.png"
     ],
     "mac": {
       "extendInfo": {
         "NSCameraUsageDescription": "for blowing out the birthday candle",
         "NSMicrophoneUsageDescription": "for blowing out the birthday candle"
-      }
+      },
+      "icon": "build/icon.icns",
+      "category": "public.app-category.games",
+      "target": [
+        "dmg"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "cyrus.${ext}"
+    },
+    "directories": {
+      "buildResources": "build"
+    },
+    "dmg": {
+      "title": "cyrus"
     }
   }
 }

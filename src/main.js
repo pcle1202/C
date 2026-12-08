@@ -33,11 +33,14 @@ function createWindow() {
     fullscreenable: false,
     autoHideMenuBar: true,
     backgroundColor: '#000000',
-    title: 'bdap',
+    title: 'cyrus',
   });
+  // boots into the chapter select (christmas.html); [1] opens bdap.html with the same query.
   // real-date mode: nov 12 = birthday, after = "not your birthday anymore", before = "come back on november 12".
-  // For testing the birthday flow on any day, temporarily remove the query below (demo mode).
-  win.loadFile(path.join(__dirname, 'bdap.html'), { query: { realdate: '1' } });
+  // ch.2 is only playable in december. For testing the birthday flow on any day, temporarily remove the query below (demo mode).
+  // keep the title bar "cyrus": otherwise Electron shows the page's file name (bdap.html)
+  win.on('page-title-updated', (e) => e.preventDefault());
+  win.loadFile(path.join(__dirname, 'christmas.html'), { query: { realdate: '1' } });
 }
 
 app.whenReady().then(async () => {

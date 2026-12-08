@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A1E36}
+a{color:#FFE38A}a:hover{color:#FFF2C8}
+img{image-rendering:pixelated;display:block}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.35}}
+</style>
+</helmet>
+<section style="padding:40px;display:flex;flex-direction:column;gap:24px;font-family:'DotGothic16',sans-serif;color:#FFF2C8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:900px">
+    <div style="font-size:28px;color:#FFE4B8">tree minigame: 4 other directions</div>
+    <div style="font-size:15px;line-height:1.5;color:#E8D8C8">static drafts of one moment each. all keep the 7 memory ornaments and their captions. pick one (or a mix) and i'll build it.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+    <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+      <div id="{{ o.id }}" style="display:flex;flex-direction:column;gap:12px;width:480px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="padding:2px 8px 4px;background:#FFE38A;color:#3A2418;font-size:15px;line-height:1">{{ o.id }}</div>
+          <div style="font-size:20px;color:#FFE4B8">{{ o.name }}</div>
+        </div>
+        <div style="position:relative;width:480px;height:480px;overflow:hidden;background:url(assets/room.png) 0 0/480px 480px;box-shadow:0 0 0 4px #4A3426">
+          <div style="position:absolute;inset:0;background:rgba(14,9,24,.86)"></div>
+          <img src="assets/xmas/tree.png" style="position:absolute;left:50px;top:52px;width:196px;height:350px">
+          <sc-for list="{{ o.lights }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.l }};top:{{ d.t }};width:12px;height:12px;background:{{ d.c }};box-shadow:0 0 10px {{ d.c }};animation:blink 900ms steps(1) {{ d.dl }} infinite"></div></sc-for>
+          <sc-for list="{{ o.rings }}" as="r" hint-placeholder-count="0"><div style="position:absolute;left:{{ r.l }};top:{{ r.t }};width:28px;height:28px;box-sizing:border-box;border:4px dotted #FFE38A;border-radius:50%;animation:pulse 1200ms steps(4) infinite"></div></sc-for>
+          <sc-for list="{{ o.path }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.l }};top:{{ d.t }};width:6px;height:6px;background:#FFF2C8;opacity:.5"></div></sc-for>
+          <sc-for list="{{ o.orns }}" as="b" hint-placeholder-count="0"><div style="position:absolute;left:{{ b.l }};top:{{ b.t }};width:{{ b.s }};height:{{ b.s }};background:url(assets/xmas/ornaments.png) no-repeat;background-size:{{ b.bs }};background-position:{{ b.bp }};image-rendering:pixelated;opacity:{{ b.op }};filter:{{ b.fx }}"></div></sc-for>
+          <sc-for list="{{ o.cards }}" as="c" hint-placeholder-count="0"><div style="position:absolute;left:{{ c.l }};top:{{ c.t }};width:46px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:{{ c.bg }};box-shadow:inset 0 0 0 3px {{ c.bd }}"><sc-if value="{{ c.up }}" hint-placeholder-val="{{ false }}"><div style="width:35px;height:35px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:245px 35px;background-position:{{ c.bp }};image-rendering:pixelated"></div></sc-if></div></sc-for>
+          <sc-for list="{{ o.gifts }}" as="g" hint-placeholder-count="0"><div style="position:absolute;left:{{ g.l }};top:{{ g.t }};width:96px;height:80px;background:url(assets/xmas/gifts.png) no-repeat;background-size:288px 80px;background-position:{{ g.bp }};image-rendering:pixelated;transform:rotate({{ g.r }})"></div></sc-for>
+          <sc-if value="{{ o.box }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:286px;top:60px;width:170px;height:300px;background:rgba(251,239,208,.08);box-shadow:inset 0 0 0 3px rgba(251,239,208,.25)"></div></sc-if>
+          <sc-if value="{{ o.plug }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:300px;top:330px;display:flex;align-items:center;gap:8px"><div style="width:24px;height:20px;background:#7A4E34;box-shadow:inset 0 0 0 3px #3A2418"></div><div style="font-size:14px;color:#FFF2C8">plug it in</div></div></sc-if>
+          <div style="position:absolute;left:24px;right:24px;top:410px;display:flex;justify-content:center"><div style="font-size:15px;line-height:1.35;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424">{{ o.tip }}</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:#E8D8C8">
+          <div>{{ o.how }}</div>
+          <div style="color:#FFE38A">{{ o.why }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = 7, L = 50, T = 52, at = (x, y, s) => ({ l: Math.round(L + x * S - s / 2) + 'px', t: Math.round(T + y * S - s / 2) + 'px' });
+    const orn = (i, x, y, s = 49, extra = {}) => ({ ...at(x, y, s), s: s + 'px', bs: (s * 7) + 'px ' + s + 'px', bp: `-${i * s}px 0`, op: 1, fx: 'none', ...extra });
+    const tray = (i, x, y, used, sel) => ({ l: x + 'px', t: y + 'px', s: '49px', bs: '343px 49px', bp: `-${i * 49}px 0`, op: used ? .25 : 1, fx: sel ? 'drop-shadow(3px 0 0 #FFE38A) drop-shadow(-3px 0 0 #FFE38A) drop-shadow(0 3px 0 #FFE38A) drop-shadow(0 -3px 0 #FFE38A)' : 'none' });
+    const hooks = [[9, 18], [19, 20], [7, 30], [15, 27], [22, 33], [10, 40], [19, 41]];
+    const trayXY = (i) => [i === 6 ? 346 : 312 + (i % 2) * 70, i === 6 ? 290 : 84 + Math.floor(i / 2) * 64];
+    const cardsLay = [0, 3, 1, 5, 2, 4, 1, 0, 5, 3, 4, 2];
+    const COLS = ['#E8434E', '#3FA06A', '#FFD34A', '#6FA8DC'];
+    const lightPts = []; for (let k = 0; k <= 26; k++) { const u = k / 26, y = 14 + u * 28, w = 3 + u * 10, x = 14 + Math.sin(u * Math.PI * 4.2) * w; lightPts.push([x, y]); }
+    return {
+      opts: [
+        { id: 'a', name: 'pick a hook',
+          rings: hooks.slice(2).map(([x, y]) => at(x, y, 28)),
+          orns: [orn(0, 9, 18), orn(3, 19, 20), ...[0, 1, 2, 3, 4, 5, 6].map(i => tray(i, ...trayXY(i), i === 0 || i === 3, i === 1))],
+          box: true, tip: 'click a glowing hook to hang it',
+          how: 'the tree has 7 glowing hooks. pick an ornament from the box, then click the hook you want. it swings into place and its memory is typed out underneath.',
+          why: 'no physics, no aiming. cyrus still chooses where everything goes, and every placement feels deliberate.' },
+        { id: 'b', name: 'memory match',
+          orns: [orn(2, 12, 24), orn(4, 18, 36)],
+          cards: cardsLay.map((t, i) => ({ l: (300 + (i % 3) * 52) + 'px', t: (66 + Math.floor(i / 3) * 64) + 'px', up: i === 1 || i === 9, bp: `-${t * 35}px 0`, bg: i === 1 || i === 9 ? '#FBEFD0' : '#7A4E34', bd: i === 1 || i === 9 ? '#FFE38A' : '#3A2418' })),
+          tip: 'a match! it goes on the tree',
+          how: 'six pairs of face-down cards. flip two at a time; when they match, that ornament flies onto the tree and its memory shows. the star drops on top once every pair is found.',
+          why: 'a real little game with a clear goal. it takes a minute or two and can\u2019t be failed.' },
+        { id: 'c', name: 'unwrap the ornaments',
+          gifts: [{ l: '318px', t: '262px', bp: '0 0', r: '-6deg' }, { l: '360px', t: '300px', bp: '-96px 0', r: '4deg' }, { l: '296px', t: '320px', bp: '-192px 0', r: '0deg' }],
+          path: [[340, 250], [318, 214], [290, 186], [258, 168], [226, 160]].map(([x, y]) => ({ l: x + 'px', t: y + 'px' })),
+          orns: [orn(1, 9, 18), orn(5, 19, 30), orn(2, 21.5, 16)],
+          tip: 'click a present to open it',
+          how: 'a pile of small presents. click one: the lid pops, an ornament jumps out and arcs onto a spot on the tree, and its memory is typed out. the last present holds the star.',
+          why: 'pure surprise and reveal, like opening gifts. fits the christmas theme best and needs no skill at all.' },
+        { id: 'd', name: 'string the lights',
+          lights: lightPts.filter((_, k) => k < 20).map(([x, y], k) => ({ ...at(x, y, 12), c: COLS[k % 4], dl: (k % 3) * 300 + 'ms' })),
+          plug: true, tip: 'drag across the tree to string the lights',
+          how: 'hold and drag across the tree to drape a strand of lights wherever you want. let go, click the plug, and they blink on in your pattern. the ornaments could come after as a second step.',
+          why: 'very tactile and different from the other quests. every tree ends up looking unique.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

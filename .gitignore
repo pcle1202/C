@@ -1,4 +1,10 @@
 node_modules/
+dist/
 sfx_raw/
 .DS_Store
-dist/
+.claude/settings.local.json
+
+# design export extras the game never uses (large generated mirrors and previews)
+ai/UI mockups for bdap-project/_runtime/files/
+ai/UI mockups for bdap-project/_runtime/babel.min.js
+ai/UI mockups for bdap-project/scraps/

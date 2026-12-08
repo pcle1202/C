@@ -1,0 +1,287 @@
+# UI mockups for bdap — entire project
+
+This project’s pages, files, and uploads as this browser tab had them at export.
+Anything left out is listed below.
+
+## Contents
+
+- `CLAUDE.md`
+- `Christmas Sprites.dc.html`
+- `Cocoa Recipe.dc.html`
+- `Fire Warmed Up.dc.html`
+- `Font Options.dc.html`
+- `Letter Fonts.dc.html`
+- `NOTES.md`
+- `Ornament Ideas.dc.html`
+- `Room Layout Options.dc.html`
+- `Script Lines.dc.html`
+- `Sprite Drafts.dc.html`
+- `Sprite Strip Example.dc.html`
+- `Tree Options.dc.html`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/_ds_bundle.js`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/_ds_manifest.json`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/readme.md`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/styles.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/borders.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/colors.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/fonts.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/motion.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/spacing.css`
+- `_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/typography.css`
+- `assets/arrow.png`
+- `assets/board_big.png`
+- `assets/board_big_l.png`
+- `assets/board_small.png`
+- `assets/cake.png`
+- `assets/cat.png`
+- `assets/cyrus.png`
+- `assets/cyrus_jump.png`
+- `assets/envelope_open.png`
+- `assets/envelope_small.png`
+- `assets/girl_placeholder.png`
+- `assets/hat.png`
+- `assets/heart_bubble.png`
+- `assets/heart_empty.png`
+- `assets/heart_full.png`
+- `assets/house.png`
+- `assets/house_outline.png`
+- `assets/house_trees_front.png`
+- `assets/lights.png`
+- `assets/paper.png`
+- `assets/photo1.png`
+- `assets/photo2.png`
+- `assets/photo3.png`
+- `assets/photo4.png`
+- `assets/plant.png`
+- `assets/polaroid.png`
+- `assets/polaroid_tall.png`
+- `assets/prim.png`
+- `assets/room.png`
+- `assets/squiggle_bubble.png`
+- `assets/window_outline.png`
+- `assets/xmas/cactus_top.png`
+- `assets/xmas/cactus_wilt.png`
+- `assets/xmas/can.png`
+- `assets/xmas/cat_hat.png`
+- `assets/xmas/choco.png`
+- `assets/xmas/cream.png`
+- `assets/xmas/cyrus_jump_xmas.png`
+- `assets/xmas/cyrus_xmas.png`
+- `assets/xmas/fireplace.png`
+- `assets/xmas/fireplace_logs.png`
+- `assets/xmas/gifts.png`
+- `assets/xmas/hat_small.png`
+- `assets/xmas/house_xmas.png`
+- `assets/xmas/match.png`
+- `assets/xmas/milk.png`
+- `assets/xmas/mock_mug_cream.png`
+- `assets/xmas/mock_mug_empty.png`
+- `assets/xmas/mock_mug_mid.png`
+- `assets/xmas/mug.png`
+- `assets/xmas/ornament_ideas.png`
+- `assets/xmas/ornaments.png`
+- `assets/xmas/plant_wilt.png`
+- `assets/xmas/plant_xmas.png`
+- `assets/xmas/plant_xmas_wilt.png`
+- `assets/xmas/pot_old.png`
+- `assets/xmas/pot_xmas.png`
+- `assets/xmas/prim_xmas.png`
+- `assets/xmas/snow_armL.png`
+- `assets/xmas/snow_armR.png`
+- `assets/xmas/snow_big.png`
+- `assets/xmas/snow_broom.png`
+- `assets/xmas/snow_buttons.png`
+- `assets/xmas/snow_carrot.png`
+- `assets/xmas/snow_earmuffs.png`
+- `assets/xmas/snow_eyes.png`
+- `assets/xmas/snow_holly.png`
+- `assets/xmas/snow_mid.png`
+- `assets/xmas/snow_mitL.png`
+- `assets/xmas/snow_mitR.png`
+- `assets/xmas/snow_pile.png`
+- `assets/xmas/snow_santa.png`
+- `assets/xmas/snow_scarf.png`
+- `assets/xmas/snow_small.png`
+- `assets/xmas/snow_smile.png`
+- `assets/xmas/snow_tophat.png`
+- `assets/xmas/snowflakes.png`
+- `assets/xmas/spoon.png`
+- `assets/xmas/stockings.png`
+- `assets/xmas/tree.png`
+- `assets/xmas/tree_room.png`
+- `assets/xmas/wreath.png`
+- `assets/xmas/xmas_lights.png`
+- `bdap Cabin.dc.html`
+- `bdap Christmas.dc.html`
+- `bdap Final.dc.html`
+- `bdap Game.dc.html`
+- `bdap Screen Mockups.dc.html`
+- `design_handoff_bdap_game/CHRISTMAS_HANDOFF.md`
+- `design_handoff_bdap_game/NOTES.md`
+- `design_handoff_bdap_game/PROMPTS.md`
+- `design_handoff_bdap_game/QA_CHECKLIST.md`
+- `design_handoff_bdap_game/README.md`
+- `design_handoff_bdap_game/RULES_for_CLAUDE.md`
+- `design_handoff_bdap_game/START_HERE_CH2.md`
+- `design_handoff_bdap_game/app/bdap.html`
+- `design_handoff_bdap_game/reference/assets/arrow.png`
+- `design_handoff_bdap_game/reference/assets/board_big.png`
+- `design_handoff_bdap_game/reference/assets/board_big_l.png`
+- `design_handoff_bdap_game/reference/assets/board_small.png`
+- `design_handoff_bdap_game/reference/assets/cake.png`
+- `design_handoff_bdap_game/reference/assets/cat.png`
+- `design_handoff_bdap_game/reference/assets/cyrus.png`
+- `design_handoff_bdap_game/reference/assets/cyrus_jump.png`
+- `design_handoff_bdap_game/reference/assets/envelope_open.png`
+- `design_handoff_bdap_game/reference/assets/envelope_small.png`
+- `design_handoff_bdap_game/reference/assets/girl_placeholder.png`
+- `design_handoff_bdap_game/reference/assets/hat.png`
+- `design_handoff_bdap_game/reference/assets/heart_bubble.png`
+- `design_handoff_bdap_game/reference/assets/heart_empty.png`
+- `design_handoff_bdap_game/reference/assets/heart_full.png`
+- `design_handoff_bdap_game/reference/assets/house.png`
+- `design_handoff_bdap_game/reference/assets/house_outline.png`
+- `design_handoff_bdap_game/reference/assets/house_trees_front.png`
+- `design_handoff_bdap_game/reference/assets/lights.png`
+- `design_handoff_bdap_game/reference/assets/paper.png`
+- `design_handoff_bdap_game/reference/assets/plant.png`
+- `design_handoff_bdap_game/reference/assets/polaroid.png`
+- `design_handoff_bdap_game/reference/assets/polaroid_tall.png`
+- `design_handoff_bdap_game/reference/assets/prim.png`
+- `design_handoff_bdap_game/reference/assets/room.png`
+- `design_handoff_bdap_game/reference/assets/squiggle_bubble.png`
+- `design_handoff_bdap_game/reference/assets/window_outline.png`
+- `design_handoff_bdap_game/reference/bdap Game.dc.html`
+- `design_handoff_bdap_game/reference/support.js`
+- `scraps/arrow_prev.png`
+- `scraps/board_l.png`
+- `scraps/btn.json`
+- `scraps/cat_hat.png`
+- `scraps/cat_new.png`
+- `scraps/cat_preview.png`
+- `scraps/cat_preview2.png`
+- `scraps/cat_revert.png`
+- `scraps/cocoa_full.png`
+- `scraps/cocoa_test.png`
+- `scraps/cream_big.png`
+- `scraps/fireplace_v1_backup.png`
+- `scraps/flakes.json`
+- `scraps/flakes_prev.png`
+- `scraps/flakes_prev2.png`
+- `scraps/frost_prev.png`
+- `scraps/frost_prev2.png`
+- `scraps/frost_prev3.png`
+- `scraps/gifts_v1_backup.png`
+- `scraps/house_grid.png`
+- `scraps/house_outline_prev.png`
+- `scraps/house_outline_prev2.png`
+- `scraps/jump_girl_prev.png`
+- `scraps/jump_prev.png`
+- `scraps/lines.json`
+- `scraps/orn14_prev.png`
+- `scraps/orn_ideas_prev.png`
+- `scraps/ornaments_v1_backup.png`
+- `scraps/outline_prev.png`
+- `scraps/outline_prev2.png`
+- `scraps/pile.png`
+- `scraps/plant_prev.png`
+- `scraps/plant_xmas_big.png`
+- `scraps/preview_art.png`
+- `scraps/preview_bg.png`
+- `scraps/prim_prev.png`
+- `scraps/prim_strip.png`
+- `scraps/prim_up.png`
+- `scraps/room4x.png`
+- `scraps/room_now.png`
+- `scraps/snow_acc.png`
+- `scraps/snow_hat.png`
+- `scraps/snow_hat2.png`
+- `scraps/snow_mit.png`
+- `scraps/snow_test.png`
+- `scraps/snow_test2.png`
+- `scraps/squiggle_prev.png`
+- `scraps/stockings_v1_backup.png`
+- `scraps/tree_v1_backup.png`
+- `scraps/trees_front_preview.png`
+- `scraps/wilt.png`
+- `scraps/wilt2.png`
+- `scraps/wilt_prev.png`
+- `scraps/xbtn.html`
+- `sprites/cyrus_frames.json`
+- `sprites/cyrus_frames.png`
+- `support.js`
+- `uploads/0FE570C3-5897-4F22-B47B-0702083E411F.jpg`
+- `uploads/1713FE2A-C37C-4F1A-A5F9-0FE88FCC91CF_1_102_o.jpeg`
+- `uploads/8055A249-034A-4661-9BA0-EF0486A3412A_1_102_o.jpeg`
+- `uploads/D3986969-ECEE-44A2-84D4-84E0DD0EF059_1_105_c.jpeg`
+- `uploads/IMG_1988.png`
+- `uploads/bigboard.png`
+- `uploads/bubble.png`
+- `uploads/cake_frames.png`
+- `uploads/christmas_tree.png`
+- `uploads/cyrus_frames-fd019627.json`
+- `uploads/cyrus_frames.json`
+- `uploads/cyrus_frames.png`
+- `uploads/draw-122ca29c-a94a-4f0e-aef9-028db1ed5c47.png`
+- `uploads/draw-1c3bb86a-0fcd-4ba1-857a-d989db09b3ae.png`
+- `uploads/draw-266932c8-6790-4ebf-83ff-f16628c48d78.png`
+- `uploads/draw-285fa9a2-89f6-4231-aa97-703f9f68d914.png`
+- `uploads/draw-292874d4-0bc4-4ee7-a1e4-60a8e32d3bf8.png`
+- `uploads/draw-29565058-8121-46df-8d63-abb1920c2945.png`
+- `uploads/draw-2e6f4d62-49cb-496f-b847-d076c6664999.png`
+- `uploads/draw-30afacdc-4a92-44f8-88ea-51e9c41ca614.png`
+- `uploads/draw-3298f4dd-6b70-4bd3-8961-939ff0b2bbb4.png`
+- `uploads/draw-36350383-2738-470c-a5fe-a807b2bfe0b9.png`
+- `uploads/draw-41ac11c8-dd1f-439e-a4bf-0d2704be30f2.png`
+- `uploads/draw-432f1dc2-56fb-4770-b674-80a68981daf4.png`
+- `uploads/draw-46a0e003-196b-44ea-95ac-e766c0ff92c6.png`
+- `uploads/draw-4ce856a4-80cc-480b-b388-e440b3802614.png`
+- `uploads/draw-510f3520-7dbd-4d82-94b9-fc07b1e4e087.png`
+- `uploads/draw-59e89d75-8e6d-4af9-89a4-8cf5d828437c.png`
+- `uploads/draw-6573b9dc-1739-4f65-a5da-16e2ec0b7878.png`
+- `uploads/draw-6c55abe9-5424-41ff-adea-61e6b1506187.png`
+- `uploads/draw-90409a51-e4c3-4e03-993d-ef09c7ed5989.png`
+- `uploads/draw-90cde3a6-29dc-46ac-9957-80923884ebd5.png`
+- `uploads/draw-93b41b17-3f9d-4e1d-a1d2-9b9988d46efd.png`
+- `uploads/draw-a2a8d864-49f2-42d2-adae-883c852f425b.png`
+- `uploads/draw-a8c03fb7-776b-4ec1-bb10-85b92afe6726.png`
+- `uploads/draw-ab25b75a-2ebc-4215-a6cf-1109417ea7f7.png`
+- `uploads/draw-ca682984-653b-4ca6-a792-feb2c8c9e556.png`
+- `uploads/draw-cff48256-43b5-41a6-bca8-6dff103c96ef.png`
+- `uploads/draw-d39ae10e-f872-45a8-ba03-c36d2892a78c.png`
+- `uploads/draw-ea6ce1ed-363d-4db1-9696-a0bbe77559f2.png`
+- `uploads/draw-eaeee398-db56-4588-b12f-8e8e6ad0337e.png`
+- `uploads/draw-f09d7461-7eec-4a29-9efe-ac88e1b6a614.png`
+- `uploads/draw-f4dfe1b8-4c3d-4119-bd61-b6273a9c123f.png`
+- `uploads/draw-fa4ea0e4-3985-41db-ba65-11f026a49d19.png`
+- `uploads/fireplace.png`
+- `uploads/gift.png`
+- `uploads/letter.png`
+- `uploads/lights.png`
+- `uploads/newhouse-3faffb55.png`
+- `uploads/newhouse.png`
+- `uploads/newroom.png`
+- `uploads/paper.png`
+- `uploads/partyhat.png`
+- `uploads/pasted-1794286622448-0.png`
+- `uploads/pasted-1794457829821-0.png`
+- `uploads/picture.png`
+- `uploads/prim_frames.json`
+- `uploads/prim_frames.png`
+- `uploads/small envelope-78301cd4.png`
+- `uploads/small envelope.png`
+- `uploads/smallboard.png`
+- `uploads/stocking.png`
+- `_runtime/` — what runs the pages in a browser; not part of the design
+
+## Viewing
+
+Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -I -m http.server`) and open the page through it.
+A page that relies on the editor, or calls Claude, may not run from a folder.
+
+## Left out of this export
+
+This export leaves out files the editor keeps for its own use. It also leaves out hidden files
+(files whose names start with a dot), except the ones a page saves for itself.

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/colors.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/styles.css">
+<script src="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/_ds_bundle.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF4EE;font-family:'Space Mono',monospace;color:#4A3426}
+a{color:#C0573E}a:hover{color:#8A3A28}
+@keyframes smk{0%,12.4%{visibility:visible}12.5%,100%{visibility:hidden}}
+</style>
+</helmet>
+
+<div style="max-width:900px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:44px">
+
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font:600 26px 'Pixelify Sans',sans-serif">how a sprite strip works</div>
+    <div style="font-size:13px;line-height:1.7;max-width:640px">each dashed box is <b>one frame, 14 wide &times; 20 tall</b>. a strip is just those boxes placed side by side in one image. shown 10&times; bigger here so you can see the pixels; the grid lines are one pixel each.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">1. one frame &mdash; your standing drawing</div>
+    <div style="display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ stand }}</div>
+        <div style="font-size:11px">frame &middot; 14 &times; 20</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+        <div style="padding:8px;background:#FFFFFF;outline:1px solid rgba(74,52,38,.15)">{{ standTiny }}</div>
+        <div style="font-size:11px">actual size</div>
+      </div>
+      <div style="font-size:12px;line-height:1.7;max-width:300px;padding-bottom:20px">width is 14 across, height is 20 down. the character is taller than wide.</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">2. idle strip &mdash; 2 frames side by side = 28 &times; 20</div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start">
+      <div style="display:flex;outline:3px solid #4A3426">
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ idle0 }}</div>
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ idle1 }}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 140px;font-size:11px;text-align:center">
+        <div>frame 1 &middot; standing</div>
+        <div>frame 2 &middot; body 1px lower</div>
+      </div>
+      <div style="font-size:11px;color:#8A6A58">&larr; whole image: 28 wide &times; 20 tall &rarr; saved as avatar_idle.png</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">3. walk strip &mdash; 4 frames side by side = 56 &times; 20</div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start;max-width:100%;overflow-x:auto">
+      <div style="display:flex;outline:3px solid #4A3426;width:max-content">
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ walk0 }}</div>
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ walk1 }}</div>
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ walk2 }}</div>
+        <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;outline-offset:-2px;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ walk1 }}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,140px);font-size:11px;text-align:center">
+        <div>1 &middot; legs apart</div>
+        <div>2 &middot; legs together</div>
+        <div>3 &middot; legs apart, swapped</div>
+        <div>4 &middot; legs together</div>
+      </div>
+      <div style="font-size:11px;color:#8A6A58">&larr; whole image: 56 wide &times; 20 tall &rarr; saved as avatar_walk.png</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">4. blink &mdash; 1 frame = 14 &times; 20</div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start">
+      <div style="position:relative;width:140px;height:200px;outline:2px dashed #C0573E;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:10px 10px">{{ blink }}</div>
+      <div style="font-size:11px;text-align:center;width:140px">eyes closed</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font:600 18px 'Pixelify Sans',sans-serif">5. candle smoke puff &mdash; 4 frames of 10 &times; 16 = 40 &times; 16 strip</div>
+    <div style="font-size:12px;line-height:1.7;max-width:660px">sits right on top of the wick (the dark pixel at the bottom). same pixel size as your 38&times;64 character. plays once after the candle goes out.</div>
+    <div style="display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:6px;max-width:100%;overflow-x:auto">
+        <div style="display:flex;outline:3px solid #4A3426;width:max-content">
+          <div style="position:relative;width:140px;height:224px;outline:2px dashed #C0573E;outline-offset:-2px;background-color:#FFFFFF;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:14px 14px">{{ smoke0 }}</div>
+          <div style="position:relative;width:140px;height:224px;outline:2px dashed #C0573E;outline-offset:-2px;background-color:#FFFFFF;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:14px 14px">{{ smoke1 }}</div>
+          <div style="position:relative;width:140px;height:224px;outline:2px dashed #C0573E;outline-offset:-2px;background-color:#FFFFFF;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:14px 14px">{{ smoke2 }}</div>
+          <div style="position:relative;width:140px;height:224px;outline:2px dashed #C0573E;outline-offset:-2px;background-color:#FFFFFF;background-image:linear-gradient(rgba(74,52,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,38,.08) 1px,transparent 1px);background-size:14px 14px">{{ smoke3 }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,140px);font-size:11px;line-height:1.5;text-align:center">
+          <div>1 &middot; puff<br>blob right on the wick</div>
+          <div>2 &middot; rise<br>blob lifts, thin trail</div>
+          <div>3 &middot; curl<br>s-bend, lighter</div>
+          <div>4 &middot; fade<br>a few loose pixels</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+        <div style="position:relative;width:140px;height:224px;background:#3A2E3E;outline:3px solid #4A3426">
+          <div style="position:absolute;inset:0;animation:smk 1.44s infinite">{{ smoke0 }}</div>
+          <div style="position:absolute;inset:0;animation:smk 1.44s infinite;animation-delay:-1.26s">{{ smoke1 }}</div>
+          <div style="position:absolute;inset:0;animation:smk 1.44s infinite;animation-delay:-1.08s">{{ smoke2 }}</div>
+          <div style="position:absolute;inset:0;animation:smk 1.44s infinite;animation-delay:-0.9s">{{ smoke3 }}</div>
+          <div style="position:absolute;left:0;bottom:0">{{ wickOnly }}</div>
+        </div>
+        <div style="font-size:11px">playing &middot; 180ms each</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:660px">
+      <div style="display:flex;gap:8px;align-items:center;font-size:11px"><div style="width:22px;height:22px;background:#FFFFFF;outline:1px solid rgba(74,52,38,.25)"></div>highlight</div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:11px"><div style="width:22px;height:22px;background:#DCD6E6"></div>smoke</div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:11px"><div style="width:22px;height:22px;background:#A9A0BA"></div>smoke shadow</div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:11px"><div style="width:22px;height:22px;background:#EFEBF3;outline:1px solid rgba(74,52,38,.25)"></div>fading pixels</div>
+    </div>
+    <div style="font-size:12px;line-height:1.8;max-width:660px">
+      &middot; keep the wick pixel in the same spot on every frame<br>
+      &middot; each frame, move the smoke up 2&ndash;4 px and drift it slightly sideways<br>
+      &middot; get lighter and thinner as it rises: drop the shadow colour by frame 3<br>
+      &middot; no outline on smoke; it&rsquo;s the only soft thing on the cake<br>
+      &middot; shadow on the right side, highlight top-left, same as everything else
+    </div>
+  </div>
+
+  <div style="font-size:12px;line-height:1.7;max-width:640px">prefer separate files? that's fine too: save each dashed box as its own 14 &times; 20 png (idle_0.png, idle_1.png, walk_0.png &hellip;).</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const spr = (map, pal, s) => {
+      const sh = [];
+      map.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) sh.push(`${(x + 1) * s}px ${(y + 1) * s}px 0 0 ${pal[ch]}`); }));
+      return React.createElement('div', { style: { position: 'relative', width: map[0].length * s, height: map.length * s } },
+        React.createElement('div', { style: { position: 'absolute', left: -s, top: -s, width: s, height: s, boxShadow: sh.join(',') } }));
+    };
+    const body = ['....oooooo....','...oHHhhhhjo..','..oHhhhhhhhjo.','.ohhhhhhhhhhjo','.ohhhshhhshhjo','.ohhsssssssSjo','.ohsewssewsSjo','.ohseesseesSjo','.ojksssssskSjo','..ojssmmssSjo.','...oSSSSSSo...','..ooLnnnnNoo..','.oLLnnnnnnNNo.','.oLnnnnnnnnNo.','.osLnnnnnnNSo.','..oLnnnnnnNo..'];
+    const legs = ['..oppppPPppo..','..opppoopPpo..','..obbboobbbo..','..oooooooooo..'];
+    const blank = '..............';
+    const pal = { o:'#3B2A2A', h:'#8A5A44', H:'#B07A5A', j:'#5E3A2E', s:'#F6D2B8', S:'#E3AE94', e:'#2B1E22', w:'#FFFFFF', k:'#F29A9A', m:'#C8605A', n:'#B9A8EE', N:'#9C88DA', L:'#D3C8F7', p:'#6B6A9A', P:'#545383', b:'#6B4A3A' };
+    const stand = [...body, ...legs];
+    const idle1 = [blank, ...body.slice(0, 15), ...legs];
+    const apart = ['..oppppPPppo..','.opppo..oPPpo.','obbbo....obbbo','ooooo....ooooo'];
+    const apartB = ['..oppppPPppo..','.oPPpo..opppo.','obbbo....obbbo','ooooo....ooooo'];
+    const together = ['..oppppPPppo..','...opppPPpo...','...obbbbbbo...','...oooooooo...'];
+    const blinkBody = body.slice();
+    blinkBody[6] = '.ohssssssssSjo';
+    blinkBody[7] = '.ohsoossoosSjo';
+    const sm = (rows) => { const out = Array(16).fill('..........'); Object.entries(rows).forEach(([i, r]) => { out[+i] = r; }); out[15] = '....k.....'; return out; };
+    const smPal = { w:'#FFFFFF', g:'#DCD6E6', G:'#A9A0BA', f:'#EFEBF3', k:'#4A3426' };
+    const s0 = sm({ 10:'....gg....', 11:'...gwgG...', 12:'...gggG...', 13:'....gG....', 14:'....G.....' });
+    const s1 = sm({ 5:'.....gg...', 6:'....gwgG..', 7:'....ggGG..', 8:'.....gG...', 9:'....gG....', 10:'...gG.....', 11:'...gG.....', 12:'....g.....', 13:'....G.....', 14:'....G.....' });
+    const s2 = sm({ 1:'......gg..', 2:'.....gwgg.', 3:'.....ggG..', 4:'......g...', 5:'.....g....', 6:'....gG....', 7:'...gG.....', 8:'...g......', 9:'....g.....', 10:'....g.....', 11:'.....g....' });
+    const s3 = sm({ 0:'......f...', 1:'.....ff...', 2:'......f.f.', 4:'.....f....', 6:'....f.....' });
+    this.smoke = { smoke0: spr(s0, smPal, 14), smoke1: spr(s1, smPal, 14), smoke2: spr(s2, smPal, 14), smoke3: spr(s3, smPal, 14), wickOnly: spr(sm({}), smPal, 14) };
+    this.sp = {
+      stand: spr(stand, pal, 10), standTiny: spr(stand, pal, 1),
+      idle0: spr(stand, pal, 10), idle1: spr(idle1, pal, 10),
+      walk0: spr([...body, ...apart], pal, 10), walk1: spr([...body, ...together], pal, 10), walk2: spr([...body, ...apartB], pal, 10),
+      blink: spr([...blinkBody, ...legs], pal, 10)
+    };
+  }
+  renderVals() { return { ...this.sp, ...this.smoke }; }
+}
+</script>
+</body>
+</html>

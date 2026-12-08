@@ -1,0 +1,23 @@
+:root{
+--dur-press:80ms; /* @kind other */    /* button press, instant-feeling */
+--dur-hover:150ms; /* @kind other */   /* nav button color change (from bdap nav-btn) */
+--dur-move:400ms; /* @kind other */    /* polaroid expand / collapse */
+--dur-flip:550ms; /* @kind other */    /* polaroid card flip */
+--dur-assemble:600ms; /* @kind other *//* letter tile fly-to-place */
+--dur-pulse:750ms; /* @kind other */   /* next-arrow attract loop */
+--stagger:8ms; /* @kind other */       /* per-tile delay in the letter assembly */
+--type-char:75ms; /* @kind other */    /* typewriter, ms per character */
+--caret-blink:530ms; /* @kind other */
+--idle-hint:2000ms; /* @kind other */  /* +0-1000ms jitter before the thought bubble appears */
+
+--ease-snap:cubic-bezier(0.34,1.56,0.64,1); /* @kind other */ /* overshoot: things that pop */
+--ease-out:cubic-bezier(0.33,1,0.68,1); /* @kind other */     /* cubic ease-out: assembly */
+--ease-inout:ease-in-out; /* @kind other */                    /* pulse loop */
+--steps-2:steps(2,end); /* @kind other */                      /* candle flicker, 2-frame */
+--steps-4:steps(4,end); /* @kind other */                      /* sprite idle loops */
+}
+@keyframes pixel-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45);color:var(--text-emphasis)}}
+@keyframes pixel-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pixel-flicker{0%{opacity:1}100%{opacity:.82}}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes bubble-in{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}

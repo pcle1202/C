@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Gaegu:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Gochi+Hand&family=Shantell+Sans:wght@400;600;700&family=Permanent+Marker&family=Pixelify+Sans:wght@400;600&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/colors.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/typography.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/borders.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/tokens/motion.css">
+<link rel="stylesheet" href="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/styles.css">
+<script src="_ds/birthday-pixel-kit-a2ddff5b-94f6-4ae3-9c58-97191e6f216e/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:#EDEAF6;font-family:'Nunito',system-ui,sans-serif}
+a{color:#B5674A}a:hover{color:#C4718F}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(58,46,57,.1);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:700 10px 'JetBrains Mono',monospace;padding:3px 7px;background:#3A2E39;color:#FFFDF8;border-radius:4px;text-decoration:none}
+.dv-tname{font:800 13px/1.2 'Nunito',sans-serif;color:#3A2E39}
+.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:700 10.5px 'JetBrains Mono',monospace;padding:3px 7px;background:rgba(58,46,57,.1);color:#3A2E39;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:500 11px/1.3 'Nunito',sans-serif;color:#7A6B78}
+.dv-opt:target .dv-oid{background:#C4718F;color:#FFFDF8}
+.dv-next{margin:22px 0 0;font:400 12px/1.5 'Nunito',sans-serif;color:#7A6B78}
+.win{width:480px;height:480px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFDF8;border:2px solid #3A2E39;border-radius:14px;box-shadow:0 16px 40px rgba(58,46,57,.18);overflow:hidden;
+--pink-25:#FFFDF8;--pink-50:#EDEAF6;--pink-75:#E1DCF2;--pink-100:#E4E0F4;--pink-150:#EDEBF3;--pink-200:#D4C8EE;--pink-250:#D8D2EE;
+--cream-50:#FFFDF8;--cream-100:#FFFDF8;--warm-50:#EAF3EF;--cool-50:#EDEAF6;
+--rose-300:rgba(58,46,57,.3);--rose-350:rgba(58,46,57,.25);--rose-400:#3A2E39;--rose-500:#3A2E39;--rose-600:#C4718F;--rose-700:#5A4E59;--rose-750:#5A4E59;--rose-800:#3A2E39;
+--dusty-400:#A99EB4;--clay-500:#3A2E39;--taupe-600:#7A6B78;--taupe-650:#7A6B78;--hot-pink:#C4718F;
+--gold-400:#FCE79A;--heart-1:#F4A896;--heart-2:#C4718F;--heart-3:#F4C6D8;--star-1:#FCE79A;--star-2:#FCE79A;--star-3:#B8E3D1;
+--photo-tint-1:#F4C6D8;--photo-tint-2:#B8E3D1;--photo-tint-3:#D4C8EE;--photo-tint-4:#FCE79A;--photo-tint-5:#F4A896;
+--cake-body:#FCE79A;--cake-frosting:#FFFDF8;--cake-plate:#D4C8EE;--flame-outer:#F4A896;--flame-inner:#FCE79A;--smoke:rgba(58,46,57,.28);
+--sprite-skin:#F4C6D8;--sprite-ink:#3A2E39;--hat-red:#F4A896;--hat-brim:#B8E3D1;
+--shadow-photo:0 10px 24px rgba(58,46,57,.2);
+--border-default:#3A2E39;--border-strong:#3A2E39;--border-soft:rgba(58,46,57,.3);--border-disabled:rgba(58,46,57,.25);--border-warm:#3A2E39;--border-chrome:#3A2E39;
+--surface-app:#EDEAF6;--surface-panel:#FFFDF8;--surface-panel-warm:#FFFDF8;--surface-btn:#E4E0F4;--surface-btn-hover:#D4C8EE;--surface-btn-disabled:#EDEBF3;--surface-nav:#FFFDF8;--surface-photo:#FFFDF8;--surface-titlebar:#F4C6D8;--surface-urlbar:#FFFDF8;
+--text-body:#5A4E59;--text-strong:#3A2E39;--text-accent:#C4718F;--text-emphasis:#C4718F;--text-muted:#7A6B78;--text-note:#7A6B78;--text-disabled:#A99EB4;--text-on-gold:#3A2E39}
+.tbar{flex:none;height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:2px solid #3A2E39}
+.tb{width:13px;height:13px;border-radius:50%;border:1.5px solid #3A2E39}
+.tlbl{margin-left:6px;font:400 10px 'Space Mono',monospace;letter-spacing:.4px;color:#3A2E39}
+.screen{position:relative;flex:1;overflow:hidden}
+.hintline{font:700 12px 'Nunito',sans-serif;color:#C4718F}
+@keyframes glowpulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes swayflame{0%,100%{transform:rotate(-3deg) scaleY(1)}50%{transform:rotate(3deg) scaleY(1.08)}}
+@keyframes blink{0%,45%{opacity:1}46%,100%{opacity:0}}
+@keyframes ledpulse{0%,100%{box-shadow:0 0 0 0 rgba(244,168,150,.7)}70%{box-shadow:0 0 0 7px rgba(244,168,150,0)}}
+.lbl{font:600 9px 'Bricolage Grotesque',sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.tape{position:absolute;width:74px;height:20px;background:rgba(251,233,160,.85);box-shadow:0 1px 2px rgba(51,52,78,.12)}
+.dev{position:relative;width:480px;height:480px;box-sizing:border-box;background:linear-gradient(160deg,var(--shell-a),var(--shell-b));border-radius:40px 40px 56px 56px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),inset 0 3px 0 rgba(255,255,255,.45),0 18px 34px rgba(51,52,78,.2);padding:26px}
+.dev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dev-led{width:9px;height:9px;border-radius:50%;background:var(--led);animation:ledpulse 1.6s ease-out infinite}
+.dev-bezel{position:relative;height:262px;background:var(--bezel);border-radius:16px;padding:14px;box-shadow:inset 0 3px 10px rgba(0,0,0,.35)}
+.dev-lcd{height:100%;background:var(--lcd);border-radius:8px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.dev-strip{position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--lcd-strip);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.dev-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.dpad{position:relative;width:86px;height:86px}
+.dpad-v{position:absolute;left:29px;top:0;width:28px;height:86px;background:var(--dpad);border-radius:7px}
+.dpad-h{position:absolute;left:0;top:29px;width:86px;height:28px;background:var(--dpad);border-radius:7px}
+.dpad-hub{position:absolute;left:35px;top:35px;width:16px;height:16px;border-radius:50%;background:var(--dpad-hub)}
+.abtn{width:44px;height:44px;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.caret{display:inline-block;width:8px;height:15px;margin-left:3px;vertical-align:-2px;animation:blink 1.06s step-end infinite}
+.dusk{--dot:rgba(196,194,220,.35);--shell-a:#4A4A63;--shell-b:#3A3A50;--shell-ink:#C4C2DC;--bezel:#232236;--lcd:#CFE3D8;--lcd-strip:#B6D2C4;--lcd-ink:#20342A;--lcd-dim:#456055;--lcd-faint:#6E8A7C;--btn-a:#E88A72;--btn-b:#7FA9C4;--dpad:#26263A;--dpad-hub:#1B1B2C;--led:#8FE0B4}
+.m{font-family:'Space Mono',monospace;color:var(--lcd-ink)}
+.ms{font:400 10px 'Space Mono',monospace;letter-spacing:.6px;color:var(--lcd-dim)}
+.bring{position:absolute;inset:-6px;border-radius:50%;border:2px solid #8FE0B4;animation:glowpulse 750ms ease-in-out infinite}
+@keyframes pxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.f5{position:relative;width:480px;height:480px;overflow:hidden;box-sizing:border-box;flex:none}
+.wob{filter:url(#wob)}
+.gh{font-family:'Gochi Hand',cursive}
+.sh{font-family:'Shantell Sans',sans-serif}
+.pm{font-family:'Permanent Marker',cursive}
+.px{font-family:'Pixelify Sans',sans-serif}
+.dg{font-family:'DotGothic16',sans-serif}
+.hatch{background:repeating-linear-gradient(-35deg,var(--hc,#9A98A8) 0 1.5px,transparent 1.5px 6px)}
+.ink{border:2px solid #3E3D4A}
+.mk{border:4px solid #111}
+.sdbox{background:#F6E3B4;box-shadow:0 0 0 4px #E8C38E,0 0 0 8px #B8875A,0 0 0 12px #5B3A29}
+.ombox{background:#000;border:3px solid #fff;box-shadow:0 0 0 3px #000}
+.pxarrow{animation:pxbob 600ms steps(2,end) infinite}
+.sky6{background:linear-gradient(#BFD9EE 0 20%,#CBE1F1 20% 36%,#D8E8F4 36% 50%,#E6F0F7 50% 100%)}
+.sd2{background:#F6E3B4;box-shadow:inset 0 4px 0 #FFF4D6,inset 0 -4px 0 #E9CF9C,0 0 0 4px #E8C38E,0 0 0 8px #B8875A,0 0 0 12px #5B3A29}
+.wbtn{background:#E8C38E;box-shadow:inset 3px 3px 0 #F6DDB0,inset -3px -3px 0 #B8875A,0 0 0 3px #5B3A29,0 5px 0 3px #5B3A29;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Pixelify Sans',sans-serif;color:#4A3426}
+.hud{position:absolute;right:20px;top:20px;width:86px;padding:6px 6px 5px;background:#E8C38E;box-shadow:inset 3px 3px 0 #F6DDB0,inset -3px -3px 0 #B8875A,0 0 0 3px #5B3A29;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box}
+.hud-in{width:74px;height:74px;background:linear-gradient(#CFE3F2 0 62%,#A6D18E 62% 100%);box-shadow:inset 0 0 0 2px #B8875A;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box;overflow:hidden}
+.hud-nm{font:600 12px 'Pixelify Sans',sans-serif;color:#4A3426}
+.pxbub{position:absolute;background:#FFFDF6;box-shadow:0 0 0 3px #5B3A29,0 6px 0 3px rgba(91,58,41,.22);padding:6px 10px;font:400 14px 'Pixelify Sans',sans-serif;color:#4A3426;white-space:nowrap}
+.teeth{position:absolute;left:0;right:0;height:8px}
+.skhud{position:absolute;right:38px;top:78px;width:88px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#FAF8F3;border-radius:6px;box-sizing:border-box}
+.lcdbox{position:relative;width:326px;height:250px;box-sizing:border-box;background:#E7EFE6;border-radius:10px;padding:22px 24px;box-shadow:inset 0 0 0 1px rgba(47,58,56,.2),0 0 0 12px #2F3A38,0 14px 28px rgba(51,52,78,.2)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t6">
+<div class="dv-thd"><a class="dv-tid" href="#t6">6</a><span class="dv-tname">farm-sim pixel, worked up: new title page, a corner for [name]'s sprite, re-drawn shaded sprites &middot; plus the sketchbook take</span></div>
+<p style="margin:-8px 0 20px;font:400 12px/1.6 'Space Mono',monospace;color:#5A4E59;max-width:820px">the top-right corner always holds [name]'s sprite with a name plate. hints appear as a speech bubble from that corner; story text lives in the wooden dialog box.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="6a">
+<div class="dv-olabel"><a class="dv-oid" href="#6a">6a</a>0 title page</div>
+<div class="f5 sky6">
+  <div style="position:absolute;left:36px;top:30px">{{ cloud4 }}</div>
+  <div style="position:absolute;left:350px;top:58px">{{ cloud3 }}</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:196px;background:#B9DCA2"></div>
+  <div class="teeth" style="bottom:196px;background:repeating-linear-gradient(90deg,#B9DCA2 0 16px,transparent 16px 24px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:112px;background:#A6D18E"></div>
+  <div class="teeth" style="bottom:112px;background:repeating-linear-gradient(90deg,#A6D18E 0 8px,transparent 8px 16px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:84px;height:4px;background:repeating-linear-gradient(90deg,#94C47C 0 4px,transparent 4px 28px)"></div>
+  <div style="position:absolute;left:20px;bottom:180px">{{ tree5 }}</div>
+  <div style="position:absolute;left:392px;bottom:186px">{{ tree4 }}</div>
+  <div style="position:absolute;left:118px;top:170px;width:10px;height:120px;background:#6B432C;box-shadow:inset -3px 0 0 #5B3A29"></div>
+  <div style="position:absolute;left:352px;top:170px;width:10px;height:120px;background:#6B432C;box-shadow:inset -3px 0 0 #5B3A29"></div>
+  <div style="position:absolute;left:70px;right:70px;top:66px;padding:18px 16px 16px;background:#9A6A48;box-shadow:inset 0 4px 0 #B8875A,inset 0 -4px 0 #7A4E34,0 0 0 4px #5B3A29,0 8px 0 4px rgba(91,58,41,.3);text-align:center">
+    <div style="position:absolute;left:0;right:0;top:33%;height:2px;background:#86593B"></div>
+    <div style="position:absolute;left:0;right:0;top:66%;height:2px;background:#86593B"></div>
+    <div class="px" style="position:relative;font-weight:600;font-size:34px;line-height:1;white-space:nowrap;color:#FFF2C8;text-shadow:3px 3px 0 #C0573E,6px 6px 0 #5B3A29">happy birthday</div>
+    <div class="px" style="position:relative;font-size:16px;color:#FBE9C4;margin-top:14px">a little game for {{ nameLine }}</div>
+  </div>
+  <div style="position:absolute;left:170px;bottom:62px">{{ kid4 }}</div>
+  <div style="position:absolute;left:252px;bottom:64px">{{ gift4 }}</div>
+  <div class="pxarrow" style="position:absolute;left:226px;bottom:154px">{{ heart3 }}</div>
+  <div class="wbtn" style="position:absolute;left:170px;bottom:20px;width:140px;height:36px;font-weight:600;font-size:18px">start <span style="font-size:12px">&#9654;</span></div>
+</div>
+</div>
+
+<div class="dv-opt" id="6b">
+<div class="dv-olabel"><a class="dv-oid" href="#6b">6b</a>1 intro &middot; idle hint from the corner</div>
+<div class="f5 sky6">
+  <div style="position:absolute;left:150px;top:40px">{{ cloud3 }}</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:262px;background:#A6D18E"></div>
+  <div class="teeth" style="bottom:262px;background:repeating-linear-gradient(90deg,#A6D18E 0 8px,transparent 8px 16px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:220px;height:4px;background:repeating-linear-gradient(90deg,#94C47C 0 4px,transparent 4px 28px)"></div>
+  <div style="position:absolute;left:34px;top:136px">{{ tree5 }}</div>
+  <div style="position:absolute;left:204px;top:206px">{{ gift5 }}</div>
+  <div style="position:absolute;left:210px;top:270px;width:62px;height:6px;background:#8CBF76"></div>
+  <div class="pxarrow" style="position:absolute;left:164px;top:180px">{{ heart4 }}</div>
+  <div class="pxarrow" style="position:absolute;left:296px;top:166px;animation-delay:300ms">{{ heart3 }}</div>
+  <div class="hud"><div class="hud-in">{{ kid3 }}</div><div class="hud-nm">{{ nameLine }}</div></div>
+  <div class="pxbub" style="right:128px;top:44px">click &#9654; to continue!<div style="position:absolute;right:-9px;top:12px;width:6px;height:6px;background:#5B3A29"></div></div>
+  <div class="sd2" style="position:absolute;left:36px;right:36px;bottom:36px;height:112px;padding:16px 20px;box-sizing:border-box">
+    <div class="px" style="font-weight:600;font-size:22px;line-height:1.25;color:#4A3426">happy birthday {{ nameLine }}!</div>
+    <div class="px" style="font-size:18px;line-height:1.5;color:#6B4E3A;margin-top:8px">i made you a thing</div>
+    <div class="px pxarrow" style="position:absolute;right:16px;bottom:10px;font-size:14px;color:#C0573E">&#9660;</div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="6c">
+<div class="dv-olabel"><a class="dv-oid" href="#6c">6c</a>2 cake &middot; camera is a window, candle on a table</div>
+<div class="f5" style="background:#E3E6F5">
+  <div style="position:absolute;left:0;right:0;top:232px;height:30px;background:#CBD0EA;box-shadow:inset 0 3px 0 #D9DDF0,inset 0 -3px 0 #B6BCDC"></div>
+  <div style="position:absolute;left:0;right:0;top:262px;bottom:0;background:repeating-linear-gradient(#D9B48A 0 22px,#C89F74 22px 24px)"></div>
+  <div style="position:absolute;left:40px;top:40px;width:192px;height:120px;overflow:hidden;box-shadow:0 0 0 6px #B8875A,0 0 0 9px #8A5A3C,0 0 0 12px #5B3A29">{{ cam12 }}</div>
+  <div style="position:absolute;left:28px;top:166px;width:216px;height:8px;background:#B8875A;box-shadow:0 0 0 3px #5B3A29,inset 0 -3px 0 #8A5A3C"></div>
+  <div class="px" style="position:absolute;left:40px;top:188px;font-size:12px;color:#5A5F86">&#9679; camera on</div>
+  <div style="position:absolute;left:206px;top:166px;width:70px;height:46px;border-radius:50%;background:radial-gradient(circle,rgba(255,227,138,.55),rgba(255,227,138,0) 70%);animation:glowpulse 1.4s ease-in-out infinite"></div>
+  <div style="position:absolute;left:190px;top:186px">{{ cake5 }}</div>
+  <div style="position:absolute;left:156px;top:276px;width:168px;height:14px;background:#B8875A;box-shadow:inset 0 3px 0 #D3A577,inset 0 -3px 0 #8A5A3C,0 0 0 3px #5B3A29"></div>
+  <div style="position:absolute;left:170px;top:293px;width:12px;height:36px;background:#8A5A3C;box-shadow:0 0 0 3px #5B3A29"></div>
+  <div style="position:absolute;left:298px;top:293px;width:12px;height:36px;background:#8A5A3C;box-shadow:0 0 0 3px #5B3A29"></div>
+  <div class="hud"><div class="hud-in">{{ kid3 }}</div><div class="hud-nm">{{ nameLine }}</div></div>
+  <div class="px" style="position:absolute;left:418px;top:150px;width:40px;text-align:center;font-size:12px;color:#4A3426">air</div>
+  <div style="position:absolute;left:428px;top:172px;width:20px;height:136px;background:#4A3426;box-shadow:0 0 0 3px #B8875A,0 0 0 6px #5B3A29">
+    <div style="position:absolute;left:3px;right:3px;bottom:3px;height:40px;background:#7FD07A;box-shadow:inset 3px 0 0 #A6E3A0,inset -3px 0 0 #5FB25A"></div>
+  </div>
+  <div class="sd2" style="position:absolute;left:36px;right:36px;bottom:36px;height:96px;padding:14px 20px;box-sizing:border-box">
+    <div class="px" style="font-weight:600;font-size:22px;line-height:1.25;color:#4A3426">blow the candle!</div>
+    <div class="px" style="font-size:18px;line-height:1.5;color:#6B4E3A;margin-top:6px">make a wish first<span class="caret" style="background:#6B4E3A"></span></div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="6d">
+<div class="dv-olabel"><a class="dv-oid" href="#6d">6d</a>3 letter &middot; mail parchment, writing itself</div>
+<div class="f5" style="background:#DCD9F0">
+  <div style="position:absolute;left:40px;top:34px;width:300px;height:400px;background:#FBEFD0;box-shadow:inset 0 0 0 8px #FBEFD0,inset 0 0 0 11px #E2C892,0 0 0 4px #B8875A,0 0 0 7px #5B3A29,0 10px 0 7px rgba(91,58,41,.18)">
+    <div class="px" style="position:absolute;left:0;right:0;top:44px;text-align:center;font-size:20px;line-height:1.75;color:#4A3426">you mean so much<br>to me<br><br>i am so lucky<br>to have you<br><br>happy birth<span class="caret" style="background:#4A3426"></span></div>
+    <div style="position:absolute;left:132px;bottom:30px">{{ heart4 }}</div>
+  </div>
+  <div class="hud"><div class="hud-in">{{ kid3 }}</div><div class="hud-nm">{{ nameLine }}</div></div>
+  <div class="px" style="position:absolute;right:38px;top:152px;font-size:20px;color:#C0573E">&#9829;</div>
+  <div class="wbtn" style="position:absolute;right:26px;bottom:30px;width:64px;height:44px;font-size:16px">&#9654;</div>
+  <div class="wbtn" style="position:absolute;right:26px;bottom:92px;width:64px;height:44px;font-size:16px;opacity:.85">&#9664;</div>
+</div>
+</div>
+
+<div class="dv-opt" id="6e">
+<div class="dv-olabel"><a class="dv-oid" href="#6e">6e</a>4 photos &middot; pinned to a notice board</div>
+<div class="f5" style="background:#DCD9F0">
+  <div style="position:absolute;left:28px;top:28px;width:330px;height:330px;background:#D9AE7E;box-shadow:inset 0 0 0 4px #C99A68,0 0 0 6px #8A5A3C,0 0 0 9px #5B3A29"></div>
+  <div style="position:absolute;left:48px;top:46px;display:grid;grid-template-columns:repeat(3,92px);gap:12px 10px">
+    <div style="position:relative;background:#FFFDF6;padding:6px 6px 0;height:112px;box-sizing:border-box;box-shadow:0 0 0 3px #5B3A29,0 5px 0 3px rgba(91,58,41,.3)"><div style="height:74px;background:#F4C6D8;box-shadow:inset 0 -6px 0 #E6AFC4"></div><div class="px" style="font-size:11px;text-align:center;color:#4A3426;margin-top:6px">the pier</div><div style="position:absolute;left:41px;top:-6px;width:8px;height:8px;background:#E07F9A;box-shadow:0 0 0 2px #5B3A29,inset 2px 2px 0 #F7B8C8"></div><div style="position:absolute;right:4px;top:8px">{{ heartTiny }}</div></div>
+    <div style="position:relative;background:#FFFDF6;padding:6px 6px 0;height:112px;box-sizing:border-box;box-shadow:0 0 0 3px #5B3A29,0 5px 0 3px rgba(91,58,41,.3);margin-top:12px"><div style="height:74px;background:#B8E3D1;box-shadow:inset 0 -6px 0 #9DD0BB"></div><div class="px" style="font-size:11px;text-align:center;color:#4A3426;margin-top:6px">that winter</div><div style="position:absolute;left:41px;top:-6px;width:8px;height:8px;background:#7FA9C4;box-shadow:0 0 0 2px #5B3A29,inset 2px 2px 0 #B8D4E8"></div></div>
+    <div style="position:relative;background:#FFFDF6;padding:6px 6px 0;height:112px;box-sizing:border-box;box-shadow:0 0 0 3px #FFE38A,0 0 0 6px #5B3A29,0 5px 0 6px rgba(91,58,41,.3)"><div style="height:74px;background:#D4C8EE;box-shadow:inset 0 -6px 0 #BEB0E2"></div><div class="px" style="font-size:11px;text-align:center;color:#4A3426;margin-top:6px">your kitchen</div><div style="position:absolute;left:41px;top:-6px;width:8px;height:8px;background:#F2A65A;box-shadow:0 0 0 2px #5B3A29,inset 2px 2px 0 #FFD29A"></div></div>
+    <div style="position:relative;background:#FFFDF6;padding:6px 6px 0;height:112px;box-sizing:border-box;box-shadow:0 0 0 3px #5B3A29,0 5px 0 3px rgba(91,58,41,.3);transform:translateX(51px);margin-top:4px"><div style="height:74px;background:#FCE79A;box-shadow:inset 0 -6px 0 #EED57A"></div><div class="px" style="font-size:11px;text-align:center;color:#4A3426;margin-top:6px">june</div><div style="position:absolute;left:41px;top:-6px;width:8px;height:8px;background:#E07F9A;box-shadow:0 0 0 2px #5B3A29,inset 2px 2px 0 #F7B8C8"></div></div>
+    <div style="position:relative;background:#FFFDF6;padding:6px 6px 0;height:112px;box-sizing:border-box;box-shadow:0 0 0 3px #5B3A29,0 5px 0 3px rgba(91,58,41,.3);transform:translateX(51px);margin-top:16px"><div style="height:74px;background:#F4A896;box-shadow:inset 0 -6px 0 #E48F7C"></div><div class="px" style="font-size:11px;text-align:center;color:#4A3426;margin-top:6px">last year</div><div style="position:absolute;left:41px;top:-6px;width:8px;height:8px;background:#7FD07A;box-shadow:0 0 0 2px #5B3A29,inset 2px 2px 0 #B5E8B0"></div></div>
+  </div>
+  <div class="hud"><div class="hud-in">{{ kid3 }}</div><div class="hud-nm">{{ nameLine }}</div></div>
+  <div class="pxbub" style="right:22px;top:150px">click a photo!</div>
+  <div class="sd2" style="position:absolute;left:36px;right:36px;bottom:30px;height:62px;padding:12px 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+    <div class="px" style="font-weight:600;font-size:18px;color:#4A3426">your kitchen</div>
+    <div class="px" style="font-size:14px;color:#6B4E3A">1 of 5 read &#9829;</div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="6f">
+<div class="dv-olabel"><a class="dv-oid" href="#6f">6f</a>5 outro &middot; dusk, no next</div>
+<div class="f5" style="background:linear-gradient(#C9C2EA 0 22%,#D6CCEE 22% 38%,#E4D4EE 38% 52%,#F2DEE8 52% 100%)">
+  <div class="pxarrow" style="position:absolute;left:50px;top:40px">{{ star4 }}</div>
+  <div class="pxarrow" style="position:absolute;left:180px;top:80px;animation-delay:200ms">{{ star3 }}</div>
+  <div class="pxarrow" style="position:absolute;left:120px;top:150px;animation-delay:400ms">{{ star3 }}</div>
+  <div class="pxarrow" style="position:absolute;left:300px;top:150px;animation-delay:100ms">{{ star4 }}</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:210px;background:#A9C7A0"></div>
+  <div class="teeth" style="bottom:210px;background:repeating-linear-gradient(90deg,#A9C7A0 0 16px,transparent 16px 24px)"></div>
+  <div style="position:absolute;left:30px;bottom:196px">{{ tree4 }}</div>
+  <div style="position:absolute;left:330px;bottom:200px">{{ tree4 }}</div>
+  <div style="position:absolute;left:206px;top:208px">{{ kid4 }}</div>
+  <div class="pxarrow" style="position:absolute;left:222px;top:180px">{{ heart3 }}</div>
+  <div class="hud"><div class="hud-in">{{ kid3 }}</div><div class="hud-nm">{{ nameLine }}</div></div>
+  <div class="sd2" style="position:absolute;left:36px;right:36px;bottom:36px;height:112px;padding:16px 20px;box-sizing:border-box">
+    <div class="px" style="font-size:18px;line-height:1.5;color:#6B4E3A">i hope you liked it :)</div>
+    <div class="px" style="font-weight:600;font-size:22px;line-height:1.25;color:#4A3426;margin-top:10px">happy birthday {{ nameLine }}<span class="caret" style="background:#4A3426;height:20px"></span></div>
+  </div>
+</div>
+</div>
+
+</div>
+
+<div style="font:600 11px 'Bricolage Grotesque',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#7A6B78;margin:34px 0 14px">sketchbook take &mdash; same structure, drawn by hand</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="6g">
+<div class="dv-olabel"><a class="dv-oid" href="#6g">6g</a>0 title page</div>
+<div class="f5" style="background:#FAF8F3">
+  <div style="position:absolute;left:48px;top:0;bottom:0;width:1.5px;background:#EDB9B9"></div>
+  <div class="wob ink" style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:8px"></div>
+  <div class="wob" style="position:absolute;left:22px;right:22px;top:60px;height:2px;background:#3E3D4A"></div>
+  <div style="position:absolute;left:38px;top:33px;display:flex;gap:8px"><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div></div>
+  <div class="gh" style="position:absolute;right:40px;top:29px;font-size:18px;color:#6E6C7C">bdap.exe</div>
+  <div style="position:absolute;left:0;right:0;top:92px;text-align:center">
+    <div style="position:relative;display:inline-block;padding:0 14px">
+      <div class="hatch wob" style="--hc:#B9B0EC;position:absolute;left:0;right:0;top:30px;bottom:6px;transform:rotate(-1.5deg)"></div>
+      <span class="gh" style="position:relative;font-size:62px;line-height:1;color:#2F2E3A">happy birthday</span>
+    </div>
+    <div class="sh" style="font-size:17px;color:#4A4958;margin-top:12px">a little game for {{ nameLine }}</div>
+  </div>
+  <div style="position:absolute;left:150px;top:230px;width:120px;height:120px">
+    <div class="wob ink" style="position:absolute;left:28px;top:0;width:30px;height:24px;border-radius:50%"></div>
+    <div class="wob ink" style="position:absolute;left:62px;top:0;width:30px;height:24px;border-radius:50%"></div>
+    <div class="wob ink hatch" style="--hc:#EFA7B8;position:absolute;left:4px;top:22px;width:112px;height:26px;box-sizing:border-box;background-color:#FAF8F3"></div>
+    <div class="wob ink hatch" style="--hc:#B9B0EC;position:absolute;left:12px;top:46px;width:96px;height:70px;box-sizing:border-box"></div>
+    <div class="wob" style="position:absolute;left:56px;top:22px;width:8px;height:94px;background:#EFA7B8;border-left:2px solid #3E3D4A;border-right:2px solid #3E3D4A"></div>
+  </div>
+  <div style="position:absolute;left:286px;top:246px;width:60px;height:104px">
+    <div class="wob ink" style="position:absolute;left:14px;top:4px;width:32px;height:32px;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+    <div class="hatch wob" style="--hc:#3E3D4A;position:absolute;left:12px;top:0;width:36px;height:16px;border-radius:18px 18px 4px 4px"></div>
+    <div class="wob ink hatch" style="--hc:#9FC0E8;position:absolute;left:6px;top:38px;width:48px;height:40px;border-radius:18px 18px 4px 4px;box-sizing:border-box"></div>
+    <div class="wob" style="position:absolute;left:18px;top:78px;width:2px;height:24px;background:#3E3D4A"></div>
+    <div class="wob" style="position:absolute;left:40px;top:78px;width:2px;height:24px;background:#3E3D4A"></div>
+  </div>
+  <div class="gh" style="position:absolute;left:96px;top:220px;font-size:36px;color:#9A98A8">*</div>
+  <div class="gh" style="position:absolute;left:360px;top:214px;font-size:26px;color:#C9A0B0">+</div>
+  <div style="position:absolute;left:180px;bottom:48px;width:120px;height:46px">
+    <div class="hatch" style="--hc:#B9B0EC;position:absolute;left:6px;top:6px;width:120px;height:46px;border-radius:24px"></div>
+    <div class="wob ink gh" style="position:absolute;inset:0;border-radius:24px;background:#FAF8F3;display:flex;align-items:center;justify-content:center;font-size:24px;color:#2F2E3A;box-sizing:border-box">start &rarr;</div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="6h">
+<div class="dv-olabel"><a class="dv-oid" href="#6h">6h</a>1 intro &middot; [name] in the corner</div>
+<div class="f5" style="background:#FAF8F3">
+  <div style="position:absolute;left:48px;top:0;bottom:0;width:1.5px;background:#EDB9B9"></div>
+  <div class="wob ink" style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:8px"></div>
+  <div class="wob" style="position:absolute;left:22px;right:22px;top:60px;height:2px;background:#3E3D4A"></div>
+  <div style="position:absolute;left:38px;top:33px;display:flex;gap:8px"><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div></div>
+  <div class="gh" style="position:absolute;right:40px;top:29px;font-size:18px;color:#6E6C7C">hello.exe</div>
+  <div class="skhud wob ink">
+    <div style="position:relative;width:60px;height:66px">
+      <div style="position:absolute;left:15px;top:6px;width:30px;height:30px;border:2px solid #3E3D4A;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+      <div class="hatch" style="--hc:#3E3D4A;position:absolute;left:13px;top:2px;width:34px;height:14px;border-radius:17px 17px 4px 4px"></div>
+      <div style="position:absolute;left:23px;top:21px;width:4px;height:4px;border-radius:50%;background:#2F2E3A"></div>
+      <div style="position:absolute;left:33px;top:21px;width:4px;height:4px;border-radius:50%;background:#2F2E3A"></div>
+      <div class="hatch" style="--hc:#9FC0E8;position:absolute;left:8px;top:38px;width:44px;height:28px;border:2px solid #3E3D4A;border-radius:16px 16px 0 0;box-sizing:border-box"></div>
+    </div>
+    <div class="gh" style="font-size:16px;color:#2F2E3A">{{ nameLine }}</div>
+  </div>
+  <div style="position:absolute;left:72px;top:108px;right:140px">
+    <div class="gh" style="font-size:46px;line-height:1;color:#2F2E3A">happy birthday</div>
+    <div style="position:relative;display:inline-block;margin-top:6px;padding:0 10px">
+      <div class="hatch wob" style="--hc:#B9B0EC;position:absolute;left:0;right:0;top:10px;bottom:4px;transform:rotate(-2deg)"></div>
+      <span class="gh" style="position:relative;font-size:46px;line-height:1;color:#2F2E3A">{{ nameLine }}!</span>
+    </div>
+    <div class="sh" style="font-size:17px;line-height:1.6;color:#4A4958;margin-top:22px">i made you a thing</div>
+  </div>
+  <div class="wob ink gh" style="position:absolute;right:56px;top:204px;padding:6px 14px;border-radius:50%;background:#FAF8F3;font-size:17px;color:#2F2E3A">click &rarr; to continue!</div>
+  <div class="gh" style="position:absolute;left:84px;top:300px;font-size:40px;color:#9A98A8">*</div>
+  <div class="gh" style="position:absolute;left:300px;top:320px;font-size:26px;color:#C9A0B0">+</div>
+  <div style="position:absolute;right:52px;bottom:46px;width:54px;height:54px">
+    <div class="hatch" style="--hc:#B9B0EC;position:absolute;left:5px;top:5px;width:54px;height:54px;border-radius:50%"></div>
+    <div class="wob ink gh" style="position:absolute;inset:0;border-radius:50%;background:#FAF8F3;display:flex;align-items:center;justify-content:center;font-size:30px;color:#2F2E3A;box-sizing:border-box">&rarr;</div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="6i">
+<div class="dv-olabel"><a class="dv-oid" href="#6i">6i</a>2 cake</div>
+<div class="f5" style="background:#FAF8F3">
+  <div style="position:absolute;left:48px;top:0;bottom:0;width:1.5px;background:#EDB9B9"></div>
+  <div class="wob ink" style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:8px"></div>
+  <div class="wob" style="position:absolute;left:22px;right:22px;top:60px;height:2px;background:#3E3D4A"></div>
+  <div style="position:absolute;left:38px;top:33px;display:flex;gap:8px"><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div><div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div></div>
+  <div class="gh" style="position:absolute;right:40px;top:29px;font-size:18px;color:#6E6C7C">cake.exe</div>
+  <div class="skhud wob ink">
+    <div style="position:relative;width:60px;height:66px">
+      <div style="position:absolute;left:15px;top:6px;width:30px;height:30px;border:2px solid #3E3D4A;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+      <div class="hatch" style="--hc:#3E3D4A;position:absolute;left:13px;top:2px;width:34px;height:14px;border-radius:17px 17px 4px 4px"></div>
+      <div style="position:absolute;left:23px;top:21px;width:4px;height:4px;border-radius:50%;background:#2F2E3A"></div>
+      <div style="position:absolute;left:33px;top:21px;width:4px;height:4px;border-radius:50%;background:#2F2E3A"></div>
+      <div style="position:absolute;left:25px;top:28px;width:10px;height:6px;border:2px solid #2F2E3A;border-radius:50%;box-sizing:border-box"></div>
+      <div class="hatch" style="--hc:#9FC0E8;position:absolute;left:8px;top:38px;width:44px;height:28px;border:2px solid #3E3D4A;border-radius:16px 16px 0 0;box-sizing:border-box"></div>
+    </div>
+    <div class="gh" style="font-size:16px;color:#2F2E3A">{{ nameLine }}</div>
+  </div>
+  <div class="wob ink" style="position:absolute;left:62px;top:80px;width:264px;height:160px;overflow:hidden;box-sizing:border-box">
+    <div class="hatch" style="--hc:#D6D4DE;position:absolute;inset:0"></div>
+    <div style="position:absolute;left:62px;top:104px;width:140px;height:70px;border:2px solid #3E3D4A;border-radius:70px 70px 0 0;background:#FAF8F3"></div>
+    <div style="position:absolute;left:97px;top:58px;width:66px;height:66px;border:2px solid #3E3D4A;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+    <div style="position:absolute;left:101px;top:12px;width:58px;height:52px;background:#3E3D4A;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div class="hatch" style="--hc:#F2A98A;position:absolute;left:106px;top:22px;width:48px;height:39px;background-color:#FAF8F3;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div class="gh" style="position:absolute;left:10px;top:6px;font-size:16px;color:#4A4958">camera on</div>
+  </div>
+  <div style="position:absolute;left:104px;top:258px;width:180px;height:112px">
+    <div class="wob ink hatch" style="--hc:#F2A98A;position:absolute;left:80px;top:0;width:18px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%;box-sizing:border-box"></div>
+    <div class="wob ink hatch" style="--hc:#EFA7B8;position:absolute;left:83px;top:26px;width:12px;height:28px;box-sizing:border-box"></div>
+    <div class="wob ink hatch" style="--hc:#8FCFB8;position:absolute;left:20px;top:64px;width:140px;height:36px;box-sizing:border-box"></div>
+    <div class="wob ink" style="position:absolute;left:14px;top:52px;width:152px;height:20px;border-radius:10px;background:#FAF8F3;box-sizing:border-box"></div>
+    <div class="wob ink" style="position:absolute;left:0;top:98px;width:180px;height:14px;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+  </div>
+  <div class="gh" style="position:absolute;left:62px;top:384px;width:264px;text-align:center;font-size:30px;color:#2F2E3A">blow the candle!</div>
+  <div style="position:absolute;right:56px;top:220px;width:24px;height:150px">
+    <div class="gh" style="position:absolute;left:-8px;top:-24px;width:40px;text-align:center;font-size:15px;color:#4A4958">air</div>
+    <div class="wob ink" style="position:absolute;inset:0;border-radius:12px;box-sizing:border-box;overflow:hidden"><div class="hatch" style="--hc:#8FCFB8;position:absolute;left:0;right:0;bottom:0;height:30%"></div></div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "all five screens in the sketchbook too" &middot; "blown-out + no-camera states for <a class="dv-oid" href="#6c">6c</a>" &middot; "a hybrid: <a class="dv-oid" href="#6a">6a</a> scenes, <a class="dv-oid" href="#6g">6g</a> line style"</p>
+</section>
+
+<section class="dv-turn" id="t5">
+<svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter></svg>
+<div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">four new styles &mdash; two hand-drawn, two real pixel art. intro + cake for each</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="5a">
+<div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>pencil sketchbook &middot; thin wobbly ink, hatched color</div>
+<div style="display:flex;gap:16px">
+
+<div class="f5" style="background:#FAF8F3">
+  <div style="position:absolute;left:48px;top:0;bottom:0;width:1.5px;background:#EDB9B9"></div>
+  <div class="wob ink" style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:8px"></div>
+  <div class="wob" style="position:absolute;left:22px;right:22px;top:60px;height:2px;background:#3E3D4A"></div>
+  <div style="position:absolute;left:38px;top:33px;display:flex;gap:8px">
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+  </div>
+  <div class="gh" style="position:absolute;right:40px;top:29px;font-size:18px;color:#6E6C7C">hello.exe</div>
+  <div style="position:absolute;left:72px;top:104px;right:60px">
+    <div class="gh" style="font-size:52px;line-height:1;color:#2F2E3A">happy birthday</div>
+    <div style="position:relative;display:inline-block;margin-top:6px;padding:0 10px">
+      <div class="hatch wob" style="--hc:#B9B0EC;position:absolute;left:0;right:0;top:10px;bottom:4px;transform:rotate(-2deg)"></div>
+      <span class="gh" style="position:relative;font-size:52px;line-height:1;color:#2F2E3A">{{ nameLine }}!</span>
+    </div>
+    <div class="sh" style="font-size:17px;line-height:1.6;color:#4A4958;margin-top:22px">i made you a thing<span class="caret" style="background:#4A4958;width:2px;height:18px"></span></div>
+  </div>
+  <div class="gh" style="position:absolute;right:76px;top:96px;font-size:44px;color:#9A98A8">*</div>
+  <div class="gh" style="position:absolute;right:120px;top:240px;font-size:26px;color:#C9A0B0">+</div>
+  <div style="position:absolute;left:72px;bottom:46px;width:54px;height:54px">
+    <div class="hatch" style="--hc:#B9B0EC;position:absolute;left:5px;top:5px;width:54px;height:54px;border-radius:50%"></div>
+    <div class="wob ink gh" style="position:absolute;inset:0;border-radius:50%;background:#FAF8F3;display:flex;align-items:center;justify-content:center;font-size:30px;color:#2F2E3A;box-sizing:border-box">&rarr;</div>
+  </div>
+  <div class="wob ink gh" style="position:absolute;right:100px;bottom:104px;padding:8px 18px;border-radius:50%;background:#FAF8F3;font-size:18px;color:#2F2E3A">click &rarr; to continue!</div>
+  <div class="wob ink" style="position:absolute;right:92px;bottom:96px;width:8px;height:8px;border-radius:50%"></div>
+  <div class="wob ink" style="position:absolute;right:46px;bottom:44px;width:52px;height:52px;border-radius:50%;background:#FAF8F3">
+    <div style="position:absolute;left:14px;top:18px;width:5px;height:5px;border-radius:50%;background:#2F2E3A"></div>
+    <div style="position:absolute;right:14px;top:18px;width:5px;height:5px;border-radius:50%;background:#2F2E3A"></div>
+    <div style="position:absolute;left:16px;top:26px;width:16px;height:7px;border-bottom:2px solid #2F2E3A;border-radius:0 0 10px 10px"></div>
+    <div class="hatch" style="--hc:#EFA7B8;position:absolute;left:7px;top:26px;width:9px;height:6px;border-radius:50%"></div>
+    <div class="hatch" style="--hc:#EFA7B8;position:absolute;right:7px;top:26px;width:9px;height:6px;border-radius:50%"></div>
+  </div>
+</div>
+
+<div class="f5" style="background:#FAF8F3">
+  <div style="position:absolute;left:48px;top:0;bottom:0;width:1.5px;background:#EDB9B9"></div>
+  <div class="wob ink" style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:8px"></div>
+  <div class="wob" style="position:absolute;left:22px;right:22px;top:60px;height:2px;background:#3E3D4A"></div>
+  <div style="position:absolute;left:38px;top:33px;display:flex;gap:8px">
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+    <div class="wob ink" style="width:12px;height:12px;border-radius:50%"></div>
+  </div>
+  <div class="gh" style="position:absolute;right:40px;top:29px;font-size:18px;color:#6E6C7C">cake.exe</div>
+  <div class="wob ink" style="position:absolute;left:70px;top:80px;width:340px;height:170px;overflow:hidden;box-sizing:border-box">
+    <div class="hatch" style="--hc:#D6D4DE;position:absolute;inset:0"></div>
+    <div style="position:absolute;left:94px;top:110px;width:150px;height:70px;border:2px solid #3E3D4A;border-radius:70px 70px 0 0;background:#FAF8F3"></div>
+    <div style="position:absolute;left:134px;top:62px;width:70px;height:70px;border:2px solid #3E3D4A;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+    <div style="position:absolute;left:139px;top:14px;width:60px;height:54px;background:#3E3D4A;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div class="hatch" style="--hc:#F2A98A;position:absolute;left:144px;top:24px;width:50px;height:41px;background-color:#FAF8F3;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;left:161px;top:6px;width:14px;height:14px;border:2px solid #3E3D4A;border-radius:50%;background:#FAF8F3"></div>
+    <div class="gh" style="position:absolute;left:10px;top:6px;font-size:16px;color:#4A4958">camera on &middot; that's you</div>
+  </div>
+  <div style="position:absolute;left:150px;top:266px;width:180px;height:112px">
+    <div class="wob ink hatch" style="--hc:#F2A98A;position:absolute;left:80px;top:0;width:18px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%;box-sizing:border-box"></div>
+    <div class="wob ink hatch" style="--hc:#EFA7B8;position:absolute;left:83px;top:26px;width:12px;height:28px;box-sizing:border-box"></div>
+    <div class="wob ink hatch" style="--hc:#8FCFB8;position:absolute;left:20px;top:64px;width:140px;height:36px;box-sizing:border-box"></div>
+    <div class="wob ink" style="position:absolute;left:14px;top:52px;width:152px;height:20px;border-radius:10px;background:#FAF8F3;box-sizing:border-box"></div>
+    <div class="wob ink" style="position:absolute;left:0;top:98px;width:180px;height:14px;border-radius:50%;background:#FAF8F3;box-sizing:border-box"></div>
+  </div>
+  <div class="gh" style="position:absolute;left:60px;right:120px;top:392px;text-align:center;font-size:30px;color:#2F2E3A">blow the candle!</div>
+  <div class="wob ink" style="position:absolute;right:46px;bottom:44px;width:52px;height:52px;border-radius:50%;background:#FAF8F3">
+    <div style="position:absolute;left:14px;top:18px;width:5px;height:5px;border-radius:50%;background:#2F2E3A"></div>
+    <div style="position:absolute;right:14px;top:18px;width:5px;height:5px;border-radius:50%;background:#2F2E3A"></div>
+    <div style="position:absolute;left:18px;top:27px;width:12px;height:10px;border:2px solid #2F2E3A;border-radius:50%"></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="5b">
+<div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>marker scribble &middot; fat black line, colour that misses the lines</div>
+<div style="display:flex;gap:16px">
+
+<div class="f5" style="background:#E9ECFA">
+  <div style="position:absolute;left:34px;top:34px;right:22px;bottom:22px;background:#FFFFFF;border-radius:20px"></div>
+  <div class="mk wob" style="position:absolute;left:24px;top:24px;right:30px;bottom:30px;border-radius:20px"></div>
+  <div class="wob" style="position:absolute;left:24px;right:30px;top:72px;height:4px;background:#111"></div>
+  <div style="position:absolute;left:44px;top:38px;display:flex;gap:10px">
+    <div style="width:16px;height:16px;border-radius:50%;background:#F7B8C8;box-shadow:-3px -2px 0 0 #111 inset"></div>
+    <div style="width:16px;height:16px;border-radius:50%;background:#FFE98A;box-shadow:-3px -2px 0 0 #111 inset"></div>
+    <div style="width:16px;height:16px;border-radius:50%;background:#A8DCC8;box-shadow:-3px -2px 0 0 #111 inset"></div>
+  </div>
+  <div style="position:absolute;left:58px;top:108px;right:56px">
+    <div class="pm" style="font-size:44px;line-height:1.05;color:#111;text-shadow:4px 3px 0 #C9C2F0">happy birthday</div>
+    <div style="position:relative;display:inline-block;margin-top:6px">
+      <div style="position:absolute;left:-10px;right:-12px;top:30%;height:62%;background:#FFE98A;border-radius:40% 60% 50% 45%;transform:rotate(-3deg)"></div>
+      <span class="pm" style="position:relative;font-size:44px;line-height:1.05;color:#111">{{ nameLine }}!</span>
+    </div>
+    <div class="sh" style="font-weight:600;font-size:18px;color:#111;margin-top:24px;text-decoration:underline wavy #F2A0B4 3px;text-underline-offset:7px">i made you a thing<span class="caret" style="background:#111;width:3px;height:20px"></span></div>
+  </div>
+  <div class="pm" style="position:absolute;right:66px;top:100px;font-size:40px;color:#111;text-shadow:4px 4px 0 #FFE98A;transform:rotate(12deg)">&#9733;</div>
+  <div class="pm" style="position:absolute;left:180px;top:290px;font-size:24px;color:#111;text-shadow:3px 3px 0 #A8DCC8;transform:rotate(-14deg)">&#9733;</div>
+  <div style="position:absolute;left:58px;bottom:56px;width:70px;height:50px;border-radius:14px;background:#F7B8C8;border:4px solid #111;box-shadow:5px 5px 0 #111;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><span class="pm" style="font-size:28px;color:#111">&rarr;</span></div>
+  <div class="mk sh" style="position:absolute;right:112px;bottom:112px;padding:8px 14px;border-radius:18px 18px 4px 18px;background:#FFFFFF;font-weight:700;font-size:15px;color:#111">click &rarr; to continue!</div>
+  <div style="position:absolute;right:52px;bottom:52px;width:62px;height:62px">
+    <div style="position:absolute;left:7px;top:6px;width:62px;height:62px;border-radius:50%;background:#A8DCC8"></div>
+    <div class="mk" style="position:absolute;inset:0;border-radius:50%;box-sizing:border-box">
+      <div style="position:absolute;left:14px;top:18px;width:7px;height:7px;border-radius:50%;background:#111"></div>
+      <div style="position:absolute;right:14px;top:18px;width:7px;height:7px;border-radius:50%;background:#111"></div>
+      <div style="position:absolute;left:17px;top:28px;width:20px;height:9px;border-bottom:4px solid #111;border-radius:0 0 12px 12px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="f5" style="background:#E9ECFA">
+  <div style="position:absolute;left:34px;top:34px;right:22px;bottom:22px;background:#FFFFFF;border-radius:20px"></div>
+  <div class="mk wob" style="position:absolute;left:24px;top:24px;right:30px;bottom:30px;border-radius:20px"></div>
+  <div class="wob" style="position:absolute;left:24px;right:30px;top:72px;height:4px;background:#111"></div>
+  <div style="position:absolute;left:44px;top:38px;display:flex;gap:10px">
+    <div style="width:16px;height:16px;border-radius:50%;background:#F7B8C8;box-shadow:-3px -2px 0 0 #111 inset"></div>
+    <div style="width:16px;height:16px;border-radius:50%;background:#FFE98A;box-shadow:-3px -2px 0 0 #111 inset"></div>
+    <div style="width:16px;height:16px;border-radius:50%;background:#A8DCC8;box-shadow:-3px -2px 0 0 #111 inset"></div>
+  </div>
+  <div style="position:absolute;left:76px;top:94px;width:320px;height:156px">
+    <div style="position:absolute;left:8px;top:7px;width:320px;height:156px;border-radius:14px;background:#BFD6F2"></div>
+    <div class="mk" style="position:absolute;inset:0;border-radius:14px;overflow:hidden">
+      <div style="position:absolute;left:84px;top:96px;width:144px;height:70px;border:4px solid #111;border-radius:70px 70px 0 0;background:#FFFFFF"></div>
+      <div style="position:absolute;left:122px;top:50px;width:68px;height:68px;border:4px solid #111;border-radius:50%;background:#FFFFFF;box-sizing:border-box"></div>
+      <div style="position:absolute;left:124px;top:4px;width:64px;height:54px;background:#111;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:134px;top:18px;width:52px;height:37px;background:#F7B8C8;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    </div>
+    <div class="pm" style="position:absolute;right:-6px;top:-22px;font-size:20px;color:#111;transform:rotate(8deg)">that's you!!</div>
+  </div>
+  <div style="position:absolute;left:150px;top:272px;width:180px;height:108px">
+    <div style="position:absolute;left:78px;top:0;width:22px;height:30px;background:#FFB27A;border:4px solid #111;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%;box-sizing:border-box"></div>
+    <div style="position:absolute;left:82px;top:28px;width:14px;height:26px;background:#C9C2F0;border:4px solid #111;box-sizing:border-box"></div>
+    <div style="position:absolute;left:30px;top:66px;width:140px;height:34px;background:#A8DCC8"></div>
+    <div class="mk" style="position:absolute;left:20px;top:60px;width:140px;height:36px;box-sizing:border-box"></div>
+    <div class="mk" style="position:absolute;left:14px;top:50px;width:152px;height:20px;border-radius:12px;background:#FFFFFF;box-sizing:border-box"></div>
+  </div>
+  <div class="pm" style="position:absolute;left:40px;right:130px;top:392px;text-align:center;font-size:30px;color:#111;text-decoration:underline wavy #F2A0B4 3px;text-underline-offset:8px">blow the candle!</div>
+  <div style="position:absolute;right:52px;bottom:52px;width:62px;height:62px">
+    <div style="position:absolute;left:7px;top:6px;width:62px;height:62px;border-radius:50%;background:#A8DCC8"></div>
+    <div class="mk" style="position:absolute;inset:0;border-radius:50%;box-sizing:border-box">
+      <div style="position:absolute;left:14px;top:18px;width:7px;height:7px;border-radius:50%;background:#111"></div>
+      <div style="position:absolute;right:14px;top:18px;width:7px;height:7px;border-radius:50%;background:#111"></div>
+      <div style="position:absolute;left:20px;top:28px;width:14px;height:12px;border:4px solid #111;border-radius:50%;box-sizing:border-box"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="5c">
+<div class="dv-olabel"><a class="dv-oid" href="#5c">5c</a>farm-sim pixel &middot; wood dialog with a portrait, cozy outdoors</div>
+<div style="display:flex;gap:16px">
+
+<div class="f5" style="background:linear-gradient(#C9DFF0 0 34%,#D6E7F3 34% 56%,#E4EFF6 56% 100%)">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:#A6D18E"></div>
+  <div style="position:absolute;left:0;right:0;bottom:200px;height:8px;background:repeating-linear-gradient(90deg,#A6D18E 0 8px,transparent 8px 16px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:176px;height:8px;background:repeating-linear-gradient(90deg,#94C47C 0 8px,transparent 8px 24px)"></div>
+  <div style="position:absolute;left:205px;top:192px">{{ giftSd }}</div>
+  <div class="pxarrow" style="position:absolute;left:150px;top:150px">{{ heartSd }}</div>
+  <div class="pxarrow" style="position:absolute;left:304px;top:130px;animation-delay:300ms">{{ heartSd }}</div>
+  <div class="pxarrow" style="position:absolute;left:96px;top:96px;animation-delay:150ms">{{ heartSd }}</div>
+  <div class="sdbox" style="position:absolute;left:36px;right:36px;bottom:36px;height:134px;display:flex;gap:16px;padding:14px 14px 14px 18px;box-sizing:border-box">
+    <div style="flex:1;min-width:0;position:relative">
+      <div class="px" style="font-weight:600;font-size:22px;line-height:1.25;color:#4A3426">happy birthday {{ nameLine }}!</div>
+      <div class="px" style="font-size:18px;line-height:1.5;color:#6B4E3A;margin-top:8px">i made you a thing<span class="caret" style="background:#6B4E3A;animation-timing-function:steps(1)"></span></div>
+      <div class="px pxarrow" style="position:absolute;right:0;bottom:0;font-size:16px;color:#C0573E">&#9660;</div>
+    </div>
+    <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="width:84px;height:80px;background:#C9DDEE;box-shadow:0 0 0 3px #B8875A;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">{{ faceSd }}</div>
+      <div class="px" style="font-size:13px;color:#4A3426;background:#E8C38E;padding:1px 14px">me</div>
+    </div>
+  </div>
+</div>
+
+<div class="f5" style="background:linear-gradient(#C9DFF0 0 34%,#D6E7F3 34% 56%,#E4EFF6 56% 100%)">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:226px;background:#A6D18E"></div>
+  <div style="position:absolute;left:0;right:0;bottom:226px;height:8px;background:repeating-linear-gradient(90deg,#A6D18E 0 8px,transparent 8px 16px)"></div>
+  <div class="sdbox" style="position:absolute;left:144px;top:36px;width:192px;height:120px;overflow:hidden">{{ camSd }}</div>
+  <div class="px" style="position:absolute;left:144px;top:12px;font-size:12px;color:#4A3426;background:#E8C38E;padding:0 8px;box-shadow:0 0 0 2px #5B3A29">camera</div>
+  <div style="position:absolute;left:192px;top:180px">{{ cakeSd }}</div>
+  <div style="position:absolute;left:194px;top:272px;width:92px;height:8px;background:#86B870"></div>
+  <div style="position:absolute;left:412px;top:182px;width:22px;height:124px;background:#5B3A29;box-shadow:0 0 0 3px #B8875A">
+    <div style="position:absolute;left:4px;right:4px;bottom:4px;height:34px;background:#7FD07A"></div>
+  </div>
+  <div class="px" style="position:absolute;left:404px;top:156px;width:38px;text-align:center;font-size:12px;color:#4A3426">air</div>
+  <div class="sdbox" style="position:absolute;left:36px;right:36px;bottom:36px;height:106px;display:flex;gap:16px;padding:12px 14px 12px 18px;box-sizing:border-box">
+    <div style="flex:1;min-width:0;position:relative">
+      <div class="px" style="font-weight:600;font-size:22px;line-height:1.25;color:#4A3426">blow the candle!</div>
+      <div class="px" style="font-size:17px;line-height:1.5;color:#6B4E3A;margin-top:6px">make a wish first</div>
+    </div>
+    <div style="flex:none;width:84px;height:80px;background:#C9DDEE;box-shadow:0 0 0 3px #B8875A;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">{{ faceSd }}</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="5d">
+<div class="dv-olabel"><a class="dv-oid" href="#5d">5d</a>dream-world pixel &middot; black text boxes, doodled pastel, a white room</div>
+<div style="display:flex;gap:16px">
+
+<div class="f5" style="background:#EFE9FB">
+  <div class="gh" style="position:absolute;left:40px;top:120px;font-size:30px;color:#FFFFFF">&#10022;</div>
+  <div class="gh" style="position:absolute;left:400px;top:90px;font-size:22px;color:#D3C8F2">+</div>
+  <div class="gh" style="position:absolute;left:96px;top:220px;font-size:18px;color:#D3C8F2">o</div>
+  <div class="gh" style="position:absolute;left:360px;top:220px;font-size:34px;color:#FFFFFF">&#10022;</div>
+  <div class="gh" style="position:absolute;left:300px;top:40px;font-size:16px;color:#D3C8F2">+</div>
+  <div class="gh wob" style="position:absolute;left:0;right:0;top:38px;text-align:center;font-size:46px;line-height:1;color:#111">happy birthday</div>
+  <div style="position:absolute;left:200px;top:118px">{{ giftOm }}</div>
+  <div class="pxarrow" style="position:absolute;left:150px;top:132px">{{ heartOm }}</div>
+  <div class="pxarrow" style="position:absolute;left:304px;top:112px;animation-delay:300ms">{{ heartOm }}</div>
+  <div class="ombox" style="position:absolute;right:22px;bottom:144px;width:104px;height:104px;background:#E6E0FA;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">{{ faceOm }}</div>
+  <div class="ombox dg" style="position:absolute;left:22px;bottom:144px;padding:3px 14px;font-size:16px;color:#FFFFFF">me</div>
+  <div class="ombox" style="position:absolute;left:22px;right:22px;bottom:22px;height:110px;padding:16px 20px;box-sizing:border-box">
+    <div class="dg" style="font-size:19px;line-height:1.7;color:#FFFFFF">{{ nameLine }}!</div>
+    <div class="dg" style="font-size:19px;line-height:1.7;color:#FFFFFF">i made you a thing<span class="caret" style="background:#FFFFFF"></span></div>
+    <div class="dg pxarrow" style="position:absolute;right:16px;bottom:10px;font-size:13px;color:#FFFFFF">&#9660;</div>
+  </div>
+</div>
+
+<div class="f5" style="background:#FFFFFF">
+  <div style="position:absolute;left:141px;top:40px;width:192px;height:120px;box-shadow:0 0 0 3px #000;overflow:hidden">{{ camOm }}</div>
+  <div style="position:absolute;left:198px;top:172px;width:84px;height:10px;background:#000;opacity:.1;border-radius:50%"></div>
+  <div style="position:absolute;left:192px;top:198px">{{ cakeOm }}</div>
+  <div style="position:absolute;left:178px;top:290px;width:124px;height:12px;background:#000;opacity:.1;border-radius:50%"></div>
+  <div class="ombox dg" style="position:absolute;left:22px;bottom:144px;padding:3px 14px;font-size:16px;color:#FFFFFF">me</div>
+  <div class="ombox" style="position:absolute;left:22px;right:22px;bottom:22px;height:110px;padding:16px 20px;box-sizing:border-box">
+    <div class="dg" style="font-size:19px;line-height:1.7;color:#FFFFFF">blow the candle!</div>
+    <div class="dg" style="font-size:19px;line-height:1.7;color:#FFFFFF">make a wish fir<span class="caret" style="background:#FFFFFF"></span></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+</div>
+<p class="dv-next">Pick one (or mix, e.g. "<a class="dv-oid" href="#5c">5c</a> art with <a class="dv-oid" href="#5d">5d</a> text boxes") and I'll do all five screens. Pixel sprites here are my rough stand-ins; your own art drops into the same slots.</p>
+</section>
+
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">little machine &middot; dusk shell + Space Mono &mdash; all five screens and their states</span></div>
+<p style="margin:-8px 0 20px;font:400 12px/1.6 'Space Mono',monospace;color:#5A4E59;max-width:760px">controls: <b>b</b> = next, <b>a</b> = do the thing (blow fallback, open/flip photo), <b>d-pad</b> = move between photos / back. the led is the only status light; the ring on <b>b</b> replaces the pulsing arrow.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>1 intro &middot; typing</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:24px;top:26px;right:24px">
+      <div class="ms">&gt; hello.exe</div>
+      <div class="m" style="font-weight:700;font-size:25px;line-height:1.3;margin-top:12px">happy birthday<br>{{ nameLine }}!</div>
+      <div class="m" style="font-size:13px;line-height:1.7;color:var(--lcd-dim);margin-top:14px">i made you a thing<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="ms">1 / 5</span><span class="ms">&nbsp;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4b">
+<div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>1 intro &middot; done, idle hint</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:24px;top:26px;right:24px">
+      <div class="ms">&gt; hello.exe</div>
+      <div class="m" style="font-weight:700;font-size:25px;line-height:1.3;margin-top:12px">happy birthday<br>{{ nameLine }}!</div>
+      <div class="m" style="font-size:13px;line-height:1.7;color:var(--lcd-dim);margin-top:14px">i made you a thing</div>
+      <div class="m" style="font-size:13px;line-height:1.7;color:var(--lcd-dim)">five little screens<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="ms">1 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div style="position:relative"><div class="bring"></div><div class="abtn" style="background:var(--btn-b)"></div></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4c">
+<div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>2 cake &middot; before, mic listening</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led" style="background:#E88A72"></div><span class="lbl" style="color:var(--shell-ink)">mic</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:14px;top:14px;width:176px;height:180px;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#9FB6AE,#86A097)">
+      <div style="position:absolute;left:48px;top:78px;width:80px;height:102px;background:rgba(32,52,42,.28);border-radius:30px 30px 0 0"></div>
+      <div style="position:absolute;left:54px;top:32px;width:68px;height:44px;background:#E88A72;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:50px;top:72px;width:76px;height:9px;background:#7FA9C4;border-radius:2px"></div>
+      <div style="position:absolute;left:83px;top:24px;width:10px;height:10px;border-radius:50%;background:#FBE9A0"></div>
+      <div class="ms" style="position:absolute;left:7px;top:6px;font-size:8px;color:#EAF3EE">&#9679; cam</div>
+    </div>
+    <div style="position:absolute;left:216px;top:34px;width:170px;height:110px">
+      <div style="position:absolute;left:77px;top:0;width:16px;height:26px;background:radial-gradient(circle at 50% 65%,#FFE9B8,#E88A72);border-radius:60% 60% 50% 50%/72% 72% 40% 40%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%"></div>
+      <div style="position:absolute;left:81px;top:26px;width:8px;height:20px;background:#F3EAD8"></div>
+      <div style="position:absolute;left:25px;top:46px;width:120px;height:16px;background:#F3EAD8;border-radius:8px 8px 0 0"></div>
+      <div style="position:absolute;left:25px;top:62px;width:120px;height:30px;background:#C9A57E"></div>
+      <div style="position:absolute;left:10px;top:92px;width:150px;height:8px;background:#7FA9C4;border-radius:0 0 6px 6px"></div>
+    </div>
+    <div style="position:absolute;left:216px;top:158px;width:170px">
+      <div class="ms" style="font-size:9px">breath</div>
+      <div style="margin-top:5px;height:10px;background:#B6D2C4;border-radius:5px;overflow:hidden"><div style="width:8%;height:100%;background:var(--lcd-ink)"></div></div>
+    </div>
+    <div class="dev-strip"><span class="ms">2 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">blow the candle!</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4d">
+<div class="dv-olabel"><a class="dv-oid" href="#4d">4d</a>2 cake &middot; mid-blow</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led" style="background:#E88A72;animation-duration:500ms"></div><span class="lbl" style="color:var(--shell-ink)">mic</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:14px;top:14px;width:176px;height:180px;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#9FB6AE,#86A097)">
+      <div style="position:absolute;left:48px;top:78px;width:80px;height:102px;background:rgba(32,52,42,.28);border-radius:30px 30px 0 0"></div>
+      <div style="position:absolute;left:54px;top:32px;width:68px;height:44px;background:#E88A72;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:50px;top:72px;width:76px;height:9px;background:#7FA9C4;border-radius:2px"></div>
+      <div style="position:absolute;left:83px;top:24px;width:10px;height:10px;border-radius:50%;background:#FBE9A0"></div>
+      <div class="ms" style="position:absolute;left:7px;top:6px;font-size:8px;color:#EAF3EE">&#9679; cam</div>
+    </div>
+    <div style="position:absolute;left:216px;top:34px;width:170px;height:110px">
+      <div style="position:absolute;left:83px;top:10px;width:12px;height:16px;background:radial-gradient(circle at 50% 65%,#FFE9B8,#E88A72);border-radius:60% 60% 50% 50%/72% 72% 40% 40%;transform:rotate(28deg);transform-origin:50% 100%;opacity:.8"></div>
+      <div style="position:absolute;left:81px;top:26px;width:8px;height:20px;background:#F3EAD8"></div>
+      <div style="position:absolute;left:25px;top:46px;width:120px;height:16px;background:#F3EAD8;border-radius:8px 8px 0 0"></div>
+      <div style="position:absolute;left:25px;top:62px;width:120px;height:30px;background:#C9A57E"></div>
+      <div style="position:absolute;left:10px;top:92px;width:150px;height:8px;background:#7FA9C4;border-radius:0 0 6px 6px"></div>
+    </div>
+    <div style="position:absolute;left:216px;top:158px;width:170px">
+      <div class="ms" style="font-size:9px">breath</div>
+      <div style="margin-top:5px;height:10px;background:#B6D2C4;border-radius:5px;overflow:hidden"><div style="width:68%;height:100%;background:var(--lcd-ink)"></div></div>
+    </div>
+    <div class="dev-strip"><span class="ms">2 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">keep going&hellip;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4e">
+<div class="dv-olabel"><a class="dv-oid" href="#4e">4e</a>2 cake &middot; blown out, confetti</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:14px;top:14px;width:176px;height:180px;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#9FB6AE,#86A097)">
+      <div style="position:absolute;left:48px;top:78px;width:80px;height:102px;background:rgba(32,52,42,.28);border-radius:30px 30px 0 0"></div>
+      <div style="position:absolute;left:54px;top:32px;width:68px;height:44px;background:#E88A72;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:50px;top:72px;width:76px;height:9px;background:#7FA9C4;border-radius:2px"></div>
+    </div>
+    <div style="position:absolute;inset:0">{{ confetti }}</div>
+    <div style="position:absolute;left:216px;top:34px;width:170px;height:110px">
+      <div style="position:absolute;left:79px;top:4px;width:12px;height:18px;background:rgba(32,52,42,.2);border-radius:50%"></div>
+      <div style="position:absolute;left:81px;top:26px;width:8px;height:20px;background:#F3EAD8"></div>
+      <div style="position:absolute;left:25px;top:46px;width:120px;height:16px;background:#F3EAD8;border-radius:8px 8px 0 0"></div>
+      <div style="position:absolute;left:25px;top:62px;width:120px;height:30px;background:#C9A57E"></div>
+      <div style="position:absolute;left:10px;top:92px;width:150px;height:8px;background:#7FA9C4;border-radius:0 0 6px 6px"></div>
+    </div>
+    <div class="m" style="position:absolute;left:216px;top:156px;width:170px;text-align:center;font-weight:700;font-size:16px">that's it!!</div>
+    <div class="dev-strip"><span class="ms">2 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div style="position:relative"><div class="bring"></div><div class="abtn" style="background:var(--btn-b)"></div></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4f">
+<div class="dv-olabel"><a class="dv-oid" href="#4f">4f</a>2 cake &middot; no camera / mic allowed</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led" style="background:#6E6C88;animation:none"></div><span class="lbl" style="color:var(--shell-ink)">mic off</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:14px;top:14px;width:176px;height:180px;box-sizing:border-box;border-radius:4px;border:2px dashed #8FAA9D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+      <div class="m" style="font-size:12px;font-weight:700">no camera</div>
+      <div class="ms" style="font-size:9px;text-align:center;line-height:1.6">that's ok,<br>the cake still works</div>
+    </div>
+    <div style="position:absolute;left:216px;top:34px;width:170px;height:110px">
+      <div style="position:absolute;left:77px;top:0;width:16px;height:26px;background:radial-gradient(circle at 50% 65%,#FFE9B8,#E88A72);border-radius:60% 60% 50% 50%/72% 72% 40% 40%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%"></div>
+      <div style="position:absolute;left:81px;top:26px;width:8px;height:20px;background:#F3EAD8"></div>
+      <div style="position:absolute;left:25px;top:46px;width:120px;height:16px;background:#F3EAD8;border-radius:8px 8px 0 0"></div>
+      <div style="position:absolute;left:25px;top:62px;width:120px;height:30px;background:#C9A57E"></div>
+      <div style="position:absolute;left:10px;top:92px;width:150px;height:8px;background:#7FA9C4;border-radius:0 0 6px 6px"></div>
+    </div>
+    <div class="m" style="position:absolute;left:216px;top:152px;width:170px;text-align:center;font-size:11px;line-height:1.6;color:var(--lcd-dim)">hold <b style="color:var(--lcd-ink)">a</b> to blow</div>
+    <div class="dev-strip"><span class="ms">2 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">hold a!</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div style="position:relative"><div class="bring" style="border-color:#E88A72"></div><div class="abtn" style="background:var(--btn-a)"></div></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4g">
+<div class="dv-olabel"><a class="dv-oid" href="#4g">4g</a>3 letter &middot; printing line by line</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:24px;top:20px;right:24px">
+      <div class="ms">&gt; letter.txt</div>
+      <div class="m" style="font-size:15px;line-height:1.75;margin-top:10px">you mean so much<br>to me<br><br>i am so lucky<br>to have you<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div style="position:absolute;right:20px;top:22px;width:4px;height:150px;background:#B6D2C4;border-radius:2px"><div style="width:4px;height:88px;background:var(--lcd-dim);border-radius:2px"></div></div>
+    <div class="dev-strip"><span class="ms">3 / 5</span><span class="ms">&nbsp;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4h">
+<div class="dv-olabel"><a class="dv-oid" href="#4h">4h</a>4 photos &middot; d-pad selecting, 1 read</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div class="ms" style="position:absolute;left:18px;top:14px">&gt; photos/ &nbsp;1 of 5 opened</div>
+    <div style="position:absolute;left:14px;right:14px;top:38px;bottom:34px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="position:relative;height:128px;background:#F4C6D8;border-radius:3px;box-shadow:0 0 0 3px #F3EAD8"><span class="m" style="position:absolute;right:4px;top:2px;font-size:10px">&hearts;</span></div><span class="ms" style="font-size:7px;letter-spacing:0;white-space:nowrap;text-align:center">the pier</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="height:128px;background:#B8E3D1;border-radius:3px;box-shadow:0 0 0 3px #F3EAD8"></div><span class="ms" style="font-size:7px;letter-spacing:0;white-space:nowrap;text-align:center">that winter</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="height:128px;background:#D4C8EE;border-radius:3px;box-shadow:0 0 0 3px #F3EAD8,0 0 0 6px var(--lcd-ink);transform:translateY(-4px)"></div><span class="ms" style="font-size:7px;letter-spacing:0;white-space:nowrap;text-align:center;color:var(--lcd-ink);font-weight:700">your kitchen</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="height:128px;background:#FCE79A;border-radius:3px;box-shadow:0 0 0 3px #F3EAD8"></div><span class="ms" style="font-size:7px;letter-spacing:0;white-space:nowrap;text-align:center">june</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="height:128px;background:#F4A896;border-radius:3px;box-shadow:0 0 0 3px #F3EAD8"></div><span class="ms" style="font-size:7px;letter-spacing:0;white-space:nowrap;text-align:center">last year</span></div>
+    </div>
+    <div class="dev-strip"><span class="ms">4 / 5</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">&larr; &rarr; pick &middot; a open</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div><div style="position:absolute;left:58px;top:31px;width:24px;height:24px;border-radius:5px;background:rgba(143,224,180,.35)"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4i">
+<div class="dv-olabel"><a class="dv-oid" href="#4i">4i</a>4 photos &middot; opened and flipped (a twice)</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:24px;top:18px;width:150px;height:170px;box-sizing:border-box;background:#F3EAD8;border-radius:3px;padding:10px 10px 0;box-shadow:0 6px 14px rgba(32,52,42,.22);transform:rotate(-3deg)">
+      <div style="height:116px;background:#D4C8EE;border-radius:2px"></div>
+      <div class="m" style="font-size:10px;text-align:center;margin-top:10px">your kitchen</div>
+    </div>
+    <div style="position:absolute;left:204px;top:18px;width:174px;height:170px;box-sizing:border-box;background:#F3EAD8;border-radius:3px;padding:16px;box-shadow:0 6px 14px rgba(32,52,42,.22);transform:rotate(2deg)">
+      <div class="ms" style="font-size:8px">back</div>
+      <div class="m" style="font-size:12px;line-height:1.8;margin-top:8px;white-space:pre-line">{{ noteKitchen }}</div>
+    </div>
+    <div class="dev-strip"><span class="ms">4 / 5 &middot; 2 of 5 opened</span><span class="ms" style="color:var(--lcd-ink);font-weight:700">a close</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a);transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.55"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="4j">
+<div class="dv-olabel"><a class="dv-oid" href="#4j">4j</a>5 outro &middot; sign-off, b retired</div>
+<div class="dev dusk">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led" style="background:#F4A896"></div><span class="lbl" style="color:var(--shell-ink)">&hearts;</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:24px;top:30px;right:24px">
+      <div class="ms">&gt; bye.exe</div>
+      <div class="m" style="font-size:14px;line-height:1.7;color:var(--lcd-dim);margin-top:12px">i hope you liked it :)</div>
+      <div class="m" style="font-weight:700;font-size:25px;line-height:1.3;margin-top:14px">happy birthday<br>{{ nameLine }}<span class="caret" style="background:var(--lcd-ink);height:22px"></span></div>
+    </div>
+    <div class="m" style="position:absolute;right:30px;top:36px;font-size:14px;color:#C8705C">&hearts;</div>
+    <div class="m" style="position:absolute;right:62px;top:150px;font-size:11px;color:var(--lcd-faint)">&hearts;</div>
+    <div class="dev-strip"><span class="ms">5 / 5</span><span class="ms">&nbsp;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b);opacity:.3;box-shadow:none"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px;opacity:.4">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "make it clickable with keyboard controls" &middot; "revisit state for photos" &middot; "screen-to-screen transition (lcd wipe / power flicker)"</p>
+</section>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">little machine &mdash; palette + type options</span></div>
+
+<div style="font:600 11px 'Bricolage Grotesque',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#7A6B78;margin:0 0 14px">A &mdash; shell palettes (same screen 1 each time)</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>sage &amp; butter &middot; garden plastic</div>
+<div class="dv-card">
+<div class="dev" style="--shell-a:#CBDCCB;--shell-b:#B4CDB8;--shell-ink:#4A5A50;--bezel:#2F3A38;--lcd:#E7EFE6;--lcd-strip:#D8E4D6;--lcd-ink:#2F3A38;--lcd-dim:#5C6B62;--lcd-faint:#7C8C82;--btn-a:#F4A896;--btn-b:#FBE9A0;--dpad:#5A6B60;--dpad-hub:#4A5A50;--led:#F4A896">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:22px;top:24px;right:22px">
+      <div class="lbl" style="color:var(--lcd-faint)">screen 01</div>
+      <div style="font:800 32px/1.1 'Bricolage Grotesque',sans-serif;color:var(--lcd-ink);margin-top:8px">happy<br>birthday {{ nameLine }}</div>
+      <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:var(--lcd-dim);margin-top:14px">i made you a thing<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="lbl" style="color:var(--lcd-dim)">1 / 5</span><span class="lbl" style="color:var(--lcd-dim)">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3b">
+<div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>periwinkle &amp; cream &middot; cool and quiet</div>
+<div class="dv-card">
+<div class="dev" style="--shell-a:#D3D8F2;--shell-b:#BCC3E8;--shell-ink:#4C5079;--bezel:#33355C;--lcd:#EDEFFA;--lcd-strip:#DCE0F4;--lcd-ink:#33355C;--lcd-dim:#5F638F;--lcd-faint:#8A8DB4;--btn-a:#F2B8C6;--btn-b:#FBE9A0;--dpad:#6A6F9C;--dpad-hub:#4C5079;--led:#F2B8C6">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:22px;top:24px;right:22px">
+      <div class="lbl" style="color:var(--lcd-faint)">screen 01</div>
+      <div style="font:800 32px/1.1 'Bricolage Grotesque',sans-serif;color:var(--lcd-ink);margin-top:8px">happy<br>birthday {{ nameLine }}</div>
+      <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:var(--lcd-dim);margin-top:14px">i made you a thing<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="lbl" style="color:var(--lcd-dim)">1 / 5</span><span class="lbl" style="color:var(--lcd-dim)">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3c">
+<div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>ivory &amp; slate &middot; office machine, mint LCD</div>
+<div class="dv-card">
+<div class="dev" style="--shell-a:#EDE7DC;--shell-b:#DDD5C6;--shell-ink:#5B5346;--bezel:#3B3A36;--lcd:#DCEBDF;--lcd-strip:#C8DDCC;--lcd-ink:#2E3A31;--lcd-dim:#54655A;--lcd-faint:#7C8C82;--btn-a:#C7543F;--btn-b:#3B6E8F;--dpad:#585349;--dpad-hub:#45413A;--led:#C7543F">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:22px;top:24px;right:22px">
+      <div class="lbl" style="color:var(--lcd-faint)">screen 01</div>
+      <div style="font:800 32px/1.1 'Bricolage Grotesque',sans-serif;color:var(--lcd-ink);margin-top:8px">happy<br>birthday {{ nameLine }}</div>
+      <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:var(--lcd-dim);margin-top:14px">i made you a thing<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="lbl" style="color:var(--lcd-dim)">1 / 5</span><span class="lbl" style="color:var(--lcd-dim)">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3d">
+<div class="dv-olabel"><a class="dv-oid" href="#3d">3d</a>dusk &middot; graphite shell, glowing screen</div>
+<div class="dv-card">
+<div class="dev" style="--shell-a:#4A4A63;--shell-b:#3A3A50;--shell-ink:#C4C2DC;--bezel:#232236;--lcd:#CFE3D8;--lcd-strip:#B6D2C4;--lcd-ink:#20342A;--lcd-dim:#456055;--lcd-faint:#6E8A7C;--btn-a:#E88A72;--btn-b:#7FA9C4;--dpad:#26263A;--dpad-hub:#1B1B2C;--led:#8FE0B4">
+  <div class="dev-top"><span class="lbl" style="color:var(--shell-ink)">bdap &middot; mk i</span><div style="display:flex;align-items:center;gap:7px"><div class="dev-led"></div><span class="lbl" style="color:var(--shell-ink)">on</span></div></div>
+  <div class="dev-bezel"><div class="dev-lcd">
+    <div style="position:absolute;left:22px;top:24px;right:22px">
+      <div class="lbl" style="color:var(--lcd-faint)">screen 01</div>
+      <div style="font:800 32px/1.1 'Bricolage Grotesque',sans-serif;color:var(--lcd-ink);margin-top:8px">happy<br>birthday {{ nameLine }}</div>
+      <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:var(--lcd-dim);margin-top:14px">i made you a thing<span class="caret" style="background:var(--lcd-ink)"></span></div>
+    </div>
+    <div class="dev-strip"><span class="lbl" style="color:var(--lcd-dim)">1 / 5</span><span class="lbl" style="color:var(--lcd-dim)">press b &rarr;</span></div>
+  </div></div>
+  <div class="dev-ctrl">
+    <div class="dpad"><div class="dpad-v"></div><div class="dpad-h"></div><div class="dpad-hub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">{{ speakerGrid }}</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-a)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">a</div></div>
+      <div style="text-align:center"><div class="abtn" style="background:var(--btn-b)"></div><div class="lbl" style="color:var(--shell-ink);margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div style="font:600 11px 'Bricolage Grotesque',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#7A6B78;margin:34px 0 14px">B &mdash; screen type (shown on the 3a shell's LCD)</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="3e">
+<div class="dv-olabel"><a class="dv-oid" href="#3e">3e</a>Bricolage Grotesque &middot; chunky modern</div>
+<div class="dv-card"><div class="lcdbox">
+  <div class="lbl" style="color:#7C8C82">screen 01</div>
+  <div style="font:800 34px/1.08 'Bricolage Grotesque',sans-serif;color:#2F3A38;margin-top:8px">happy birthday {{ nameLine }}</div>
+  <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:#5C6B62;margin-top:12px">i made you a thing<span class="caret" style="background:#2F3A38"></span></div>
+  <div style="font:600 12px 'Bricolage Grotesque',sans-serif;color:#7C8C82;margin-top:16px">1 / 5 &middot; press b &rarr;</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="3f">
+<div class="dv-olabel"><a class="dv-oid" href="#3f">3f</a>Gaegu &middot; handwritten, softest</div>
+<div class="dv-card"><div class="lcdbox">
+  <div class="lbl" style="color:#7C8C82">screen 01</div>
+  <div style="font:700 40px/1.05 'Gaegu',cursive;color:#2F3A38;margin-top:6px">happy birthday {{ nameLine }}</div>
+  <div style="font:400 22px/1.35 'Gaegu',cursive;color:#5C6B62;margin-top:8px">i made you a thing<span class="caret" style="background:#2F3A38"></span></div>
+  <div style="font:700 16px 'Gaegu',cursive;color:#7C8C82;margin-top:14px">1 / 5 &middot; press b &rarr;</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="3g">
+<div class="dv-olabel"><a class="dv-oid" href="#3g">3g</a>Space Mono &middot; terminal, matches your site</div>
+<div class="dv-card"><div class="lcdbox">
+  <div class="lbl" style="color:#7C8C82">screen 01</div>
+  <div style="font:700 25px/1.25 'Space Mono',monospace;color:#2F3A38;margin-top:10px">happy birthday<br>{{ nameLine }}</div>
+  <div style="font:400 13px/1.7 'Space Mono',monospace;color:#5C6B62;margin-top:14px">i made you a thing<span class="caret" style="background:#2F3A38"></span></div>
+  <div style="font:400 11px 'Space Mono',monospace;color:#7C8C82;margin-top:16px">1 / 5 &middot; press b &rarr;</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="3h">
+<div class="dv-olabel"><a class="dv-oid" href="#3h">3h</a>Instrument Serif + Space Mono &middot; sincere</div>
+<div class="dv-card"><div class="lcdbox">
+  <div class="lbl" style="color:#7C8C82">screen 01</div>
+  <div style="font:400 38px/1.12 'Instrument Serif',serif;color:#2F3A38;margin-top:8px">happy birthday <span style="font-style:italic;color:#4A6B58">{{ nameLine }}</span></div>
+  <div style="font:400 12px/1.8 'Space Mono',monospace;color:#5C6B62;margin-top:14px">i made you a thing<span class="caret" style="background:#2F3A38"></span></div>
+  <div style="font:400 11px 'Space Mono',monospace;color:#7C8C82;margin-top:16px">1 / 5 &middot; press b &rarr;</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="3i">
+<div class="dv-olabel"><a class="dv-oid" href="#3i">3i</a>Press Start 2P &middot; the kit's own face, small</div>
+<div class="dv-card"><div class="lcdbox">
+  <div class="lbl" style="color:#7C8C82">screen 01</div>
+  <div style="font-family:var(--font-pixel);font-size:16px;line-height:1.8;color:#2F3A38;margin-top:12px">happy<br>birthday<br>{{ nameLine }}</div>
+  <div style="font-family:var(--font-pixel);font-size:8px;line-height:1.9;color:#5C6B62;margin-top:14px">i made you a thing<span class="caret" style="background:#2F3A38"></span></div>
+  <div style="font-family:var(--font-pixel);font-size:6px;color:#7C8C82;margin-top:16px">1 / 5 &middot; press b &rarr;</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Pick one shell + one type (e.g. "3b with 3h") and I'll build all five screens in it.</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">three new directions &mdash; nothing carried over from turn 1</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>cut paper &middot; collage on a desk, torn edges and tape</div>
+<div class="dv-card" style="display:flex;flex-direction:column;gap:16px">
+
+<div style="position:relative;width:480px;height:480px;overflow:hidden;background:#EFE9DC;border-radius:4px">
+  <div style="position:absolute;left:26px;top:34px;width:428px;height:404px;background:#A9B4E8;border-radius:3px;transform:rotate(-1.6deg);box-shadow:0 10px 24px rgba(51,52,78,.16)"></div>
+  <div style="position:absolute;left:40px;top:24px;width:404px;height:410px;background:#FDFBF4;transform:rotate(.8deg);box-shadow:0 12px 26px rgba(51,52,78,.14);clip-path:polygon(0 3%,7% 0,19% 4%,32% 1%,46% 5%,60% 1%,74% 4%,88% 0,100% 3%,100% 97%,90% 100%,76% 96%,62% 100%,48% 96%,34% 100%,20% 97%,8% 100%,0 96%)"></div>
+  <div class="tape" style="left:24px;top:18px;transform:rotate(-24deg)"></div>
+  <div class="tape" style="right:22px;top:22px;transform:rotate(18deg);background:rgba(191,216,184,.85)"></div>
+  <div style="position:absolute;left:74px;top:78px;width:336px">
+    <div class="lbl" style="color:#8A86A6">01 &middot; hello</div>
+    <div style="font:700 46px/1.05 'Gaegu',cursive;color:#33344E;margin-top:10px">happy birthday</div>
+    <div style="font:700 46px/1.05 'Gaegu',cursive;color:#E08A6A">{{ nameLine }}</div>
+    <div style="width:96px;height:7px;background:#FBE9A0;margin:14px 0 18px;transform:rotate(-.8deg)"></div>
+    <div style="font:400 22px/1.5 'Gaegu',cursive;color:#4A4B66">i made you a thing.<br>five little screens<span style="display:inline-block;width:9px;height:18px;background:#A9B4E8;margin-left:4px;vertical-align:-2px;animation:blink 1.06s step-end infinite"></span></div>
+  </div>
+  <div style="position:absolute;left:74px;bottom:64px;display:flex;gap:8px">
+    <div style="width:12px;height:12px;background:#E08A6A;border-radius:50%"></div>
+    <div style="width:12px;height:12px;background:#BFD8B8;border-radius:50%"></div>
+    <div style="width:12px;height:12px;background:#A9B4E8;border-radius:50%"></div>
+  </div>
+  <div style="position:absolute;right:64px;bottom:54px;width:74px;height:74px;background:#FBE9A0;border-radius:50%;box-shadow:0 6px 0 rgba(51,52,78,.14);display:flex;align-items:center;justify-content:center;font:600 26px 'Bricolage Grotesque',sans-serif;color:#33344E;transform:rotate(3deg)">&rarr;</div>
+</div>
+
+<div style="position:relative;width:480px;height:480px;overflow:hidden;background:#EFE9DC;border-radius:4px">
+  <div style="position:absolute;left:34px;top:26px;width:412px;height:206px;background:#FDFBF4;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(51,52,78,.15);padding:10px">
+    <div style="width:100%;height:100%;background:linear-gradient(150deg,#C9D4E8,#B9C4DE);position:relative;overflow:hidden">
+      <div style="position:absolute;left:150px;top:66px;width:120px;height:120px;background:rgba(51,52,78,.16);border-radius:44px 44px 0 0"></div>
+      <div style="position:absolute;left:158px;top:26px;width:104px;height:44px;background:#E08A6A;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:152px;top:64px;width:118px;height:12px;background:#BFD8B8;border-radius:2px"></div>
+      <div class="lbl" style="position:absolute;left:10px;bottom:8px;color:#F4F1EA">camera on &middot; mirrored</div>
+    </div>
+  </div>
+  <div class="tape" style="left:36px;top:16px;transform:rotate(-16deg)"></div>
+  <div class="tape" style="right:40px;top:20px;transform:rotate(12deg);background:rgba(169,180,232,.8)"></div>
+  <div style="position:absolute;left:150px;top:268px;width:180px;height:120px">
+    <div style="position:absolute;left:78px;top:0;width:22px;height:34px;background:#E08A6A;border-radius:60% 60% 50% 50%/70% 70% 40% 40%;animation:swayflame 700ms ease-in-out infinite;transform-origin:50% 100%"></div>
+    <div style="position:absolute;left:84px;top:32px;width:10px;height:24px;background:#FDFBF4"></div>
+    <div style="position:absolute;left:24px;top:54px;width:130px;height:20px;background:#FDFBF4;border-radius:10px 10px 0 0"></div>
+    <div style="position:absolute;left:24px;top:72px;width:130px;height:34px;background:#FBE9A0"></div>
+    <div style="position:absolute;left:6px;top:104px;width:166px;height:14px;background:#A9B4E8;border-radius:0 0 8px 8px"></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:52px;text-align:center">
+    <span style="font:700 30px 'Gaegu',cursive;color:#33344E">blow the candle!</span>
+    <div style="width:180px;height:6px;background:#BFD8B8;margin:2px auto 0;transform:rotate(-.6deg)"></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>little machine &middot; the gift is a handheld object</div>
+<div class="dv-card" style="display:flex;flex-direction:column;gap:16px">
+
+<div style="position:relative;width:480px;height:480px;box-sizing:border-box;background:linear-gradient(160deg,#CBDCCB,#B4CDB8);border-radius:40px 40px 56px 56px;box-shadow:inset 0 -6px 0 rgba(51,52,78,.1),inset 0 3px 0 rgba(255,255,255,.6),0 18px 34px rgba(51,52,78,.2);padding:26px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <span class="lbl" style="color:#4A5A50">bdap &middot; mk i</span>
+    <div style="display:flex;align-items:center;gap:7px">
+      <div style="width:9px;height:9px;border-radius:50%;background:#F4A896;animation:ledpulse 1.6s ease-out infinite"></div>
+      <span class="lbl" style="color:#4A5A50">on</span>
+    </div>
+  </div>
+  <div style="position:relative;height:262px;background:#2F3A38;border-radius:16px;padding:14px;box-shadow:inset 0 3px 10px rgba(0,0,0,.35)">
+    <div style="height:100%;background:#E7EFE6;border-radius:8px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(47,58,56,.25)">
+      <div style="position:absolute;left:22px;top:24px;right:22px">
+        <div class="lbl" style="color:#7C8C82">screen 01</div>
+        <div style="font:800 34px/1.1 'Bricolage Grotesque',sans-serif;color:#2F3A38;margin-top:8px">happy<br>birthday {{ nameLine }}</div>
+        <div style="font:400 15px/1.6 'Bricolage Grotesque',sans-serif;color:#5C6B62;margin-top:14px">i made you a thing<span style="display:inline-block;width:8px;height:15px;background:#2F3A38;margin-left:3px;vertical-align:-2px;animation:blink 1.06s step-end infinite"></span></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:26px;background:#D8E4D6;display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+        <span class="lbl" style="color:#5C6B62">1 / 5</span>
+        <span class="lbl" style="color:#5C6B62">press b &rarr;</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:26px">
+    <div style="position:relative;width:86px;height:86px">
+      <div style="position:absolute;left:29px;top:0;width:28px;height:86px;background:#5A6B60;border-radius:7px"></div>
+      <div style="position:absolute;left:0;top:29px;width:86px;height:28px;background:#5A6B60;border-radius:7px"></div>
+      <div style="position:absolute;left:35px;top:35px;width:16px;height:16px;border-radius:50%;background:#4A5A50"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">
+      <div style="display:flex;gap:4px">{{ speakerRow }}</div>
+      <div style="display:flex;gap:4px">{{ speakerRow2 }}</div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#F4A896;box-shadow:0 4px 0 rgba(51,52,78,.22)"></div><div class="lbl" style="color:#4A5A50;margin-top:5px">a</div></div>
+      <div style="text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#FBE9A0;box-shadow:0 4px 0 rgba(51,52,78,.22)"></div><div class="lbl" style="color:#4A5A50;margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+
+<div style="position:relative;width:480px;height:480px;box-sizing:border-box;background:linear-gradient(160deg,#CBDCCB,#B4CDB8);border-radius:40px 40px 56px 56px;box-shadow:inset 0 -6px 0 rgba(51,52,78,.1),inset 0 3px 0 rgba(255,255,255,.6),0 18px 34px rgba(51,52,78,.2);padding:26px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <span class="lbl" style="color:#4A5A50">bdap &middot; mk i</span>
+    <div style="display:flex;align-items:center;gap:7px">
+      <div style="width:9px;height:9px;border-radius:50%;background:#E08A6A;animation:ledpulse 900ms ease-out infinite"></div>
+      <span class="lbl" style="color:#4A5A50">mic</span>
+    </div>
+  </div>
+  <div style="position:relative;height:262px;background:#2F3A38;border-radius:16px;padding:14px;box-shadow:inset 0 3px 10px rgba(0,0,0,.35)">
+    <div style="height:100%;background:#E7EFE6;border-radius:8px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(47,58,56,.25)">
+      <div style="position:absolute;left:14px;top:14px;width:150px;height:112px;background:linear-gradient(150deg,#C9D4E8,#B0BFD8);border-radius:4px;overflow:hidden">
+        <div style="position:absolute;left:44px;top:44px;width:64px;height:70px;background:rgba(47,58,56,.18);border-radius:24px 24px 0 0"></div>
+        <div style="position:absolute;left:50px;top:20px;width:52px;height:26px;background:#E08A6A;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+        <div class="lbl" style="position:absolute;left:6px;bottom:5px;color:#F1F5F0;font-size:7px">cam</div>
+      </div>
+      <div style="position:absolute;right:16px;top:20px;width:150px">
+        <div class="lbl" style="color:#7C8C82">blow strength</div>
+        <div style="margin-top:8px;height:14px;background:#D0DCCE;border-radius:7px;overflow:hidden"><div style="width:62%;height:100%;background:#E08A6A"></div></div>
+        <div style="font:400 12px/1.5 'Bricolage Grotesque',sans-serif;color:#5C6B62;margin-top:8px">hold it&hellip; almost</div>
+      </div>
+      <div style="position:absolute;left:190px;bottom:34px;width:120px;height:74px">
+        <div style="position:absolute;left:52px;top:0;width:16px;height:24px;background:#E08A6A;border-radius:60% 60% 50% 50%/70% 70% 40% 40%;animation:swayflame 500ms ease-in-out infinite;transform-origin:50% 100%"></div>
+        <div style="position:absolute;left:56px;top:22px;width:8px;height:16px;background:#FDFBF4"></div>
+        <div style="position:absolute;left:16px;top:38px;width:88px;height:14px;background:#FDFBF4;border-radius:7px 7px 0 0"></div>
+        <div style="position:absolute;left:16px;top:52px;width:88px;height:22px;background:#FBE9A0"></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:26px;background:#D8E4D6;display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+        <span class="lbl" style="color:#5C6B62">2 / 5</span>
+        <span class="lbl" style="color:#5C6B62">blow the candle!</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:26px">
+    <div style="position:relative;width:86px;height:86px">
+      <div style="position:absolute;left:29px;top:0;width:28px;height:86px;background:#5A6B60;border-radius:7px"></div>
+      <div style="position:absolute;left:0;top:29px;width:86px;height:28px;background:#5A6B60;border-radius:7px"></div>
+      <div style="position:absolute;left:35px;top:35px;width:16px;height:16px;border-radius:50%;background:#4A5A50"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px;align-items:center">
+      <div style="display:flex;gap:4px">{{ speakerRow }}</div>
+      <div style="display:flex;gap:4px">{{ speakerRow2 }}</div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#F4A896;box-shadow:0 4px 0 rgba(51,52,78,.22)"></div><div class="lbl" style="color:#4A5A50;margin-top:5px">a</div></div>
+      <div style="text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#FBE9A0;box-shadow:0 4px 0 rgba(51,52,78,.22)"></div><div class="lbl" style="color:#4A5A50;margin-top:5px">b</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>lantern &middot; dim room, the candle is the only light</div>
+<div class="dv-card" style="display:flex;flex-direction:column;gap:16px">
+
+<div style="position:relative;width:480px;height:480px;overflow:hidden;border-radius:20px;background:radial-gradient(120% 90% at 50% 62%,#4A4470 0%,#332F52 45%,#252242 100%);box-shadow:0 18px 40px rgba(20,18,40,.35)">
+  <div style="position:absolute;inset:0">{{ starfield }}</div>
+  <div style="position:absolute;left:0;right:0;top:96px;text-align:center;padding:0 56px">
+    <div class="lbl" style="color:#9C95C8">one &mdash; hello</div>
+    <div style="font:400 44px/1.15 'Instrument Serif',serif;color:#FBF3E4;margin-top:14px">happy birthday</div>
+    <div style="font:italic 400 44px/1.15 'Instrument Serif',serif;color:#F7C98B">{{ nameLine }}</div>
+    <div style="font:400 15px/1.9 'Bricolage Grotesque',sans-serif;color:#BDB6DE;margin-top:20px">i made you a thing<span style="display:inline-block;width:7px;height:14px;background:#F7C98B;margin-left:4px;vertical-align:-2px;animation:blink 1.06s step-end infinite"></span></div>
+  </div>
+  <div style="position:absolute;left:calc(50% - 90px);bottom:74px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,139,.32),rgba(247,201,139,0) 68%);animation:glowpulse 3.4s ease-in-out infinite"></div>
+  <div style="position:absolute;left:calc(50% - 13px);bottom:118px;width:26px;height:38px;background:radial-gradient(circle at 50% 65%,#FFE9B8,#F2A65A);border-radius:60% 60% 50% 50%/72% 72% 40% 40%;animation:swayflame 900ms ease-in-out infinite;transform-origin:50% 100%"></div>
+  <div style="position:absolute;left:0;right:0;bottom:34px;text-align:center"><span class="lbl" style="color:#9C95C8">tap anywhere &rarr;</span></div>
+</div>
+
+<div style="position:relative;width:480px;height:480px;overflow:hidden;border-radius:20px;background:radial-gradient(120% 90% at 50% 58%,#544C7C 0%,#332F52 48%,#221F3C 100%);box-shadow:0 18px 40px rgba(20,18,40,.35)">
+  <div style="position:absolute;left:60px;top:34px;width:360px;height:216px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#4E5A78,#3A425F);box-shadow:0 0 0 1px rgba(247,201,139,.25)">
+    <div style="position:absolute;left:120px;top:70px;width:120px;height:146px;background:rgba(20,18,40,.35);border-radius:44px 44px 0 0"></div>
+    <div style="position:absolute;left:128px;top:28px;width:104px;height:46px;background:#C87F62;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;left:122px;top:68px;width:116px;height:12px;background:#8FA98F;border-radius:2px"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,rgba(247,201,139,.28),rgba(34,31,60,.55) 75%)"></div>
+    <div class="lbl" style="position:absolute;left:12px;bottom:10px;color:#D8CFF2">camera on</div>
+  </div>
+  <div style="position:absolute;left:calc(50% - 115px);bottom:96px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,139,.3),rgba(247,201,139,0) 66%);animation:glowpulse 2.4s ease-in-out infinite"></div>
+  <div style="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:150px;height:104px">
+    <div style="position:absolute;left:63px;top:0;width:24px;height:34px;background:radial-gradient(circle at 50% 65%,#FFE9B8,#F2A65A);border-radius:60% 60% 50% 50%/72% 72% 40% 40%;animation:swayflame 620ms ease-in-out infinite;transform-origin:50% 100%"></div>
+    <div style="position:absolute;left:69px;top:32px;width:12px;height:22px;background:#F3EAD8"></div>
+    <div style="position:absolute;left:18px;top:52px;width:114px;height:18px;background:#F3EAD8;border-radius:9px 9px 0 0"></div>
+    <div style="position:absolute;left:18px;top:70px;width:114px;height:30px;background:#C9A57E"></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font:italic 400 26px 'Instrument Serif',serif;color:#FBF3E4">blow the candle</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "build all five screens in <a class="dv-oid" href="#2a">2a</a>" &middot; "warmer palette for <a class="dv-oid" href="#2c">2c</a>" &middot; "mix <a class="dv-oid" href="#2b">2b</a>'s device with <a class="dv-oid" href="#2a">2a</a>'s handwriting"</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">bdap &mdash; five screens, cartoon window chrome, cool pastel palette</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>intro &middot; typewriter welcome</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#F4C6D8">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 1 of 5</span>
+  </div>
+  <div class="screen" style="background:#EDEAF6">
+    <div style="position:absolute;top:64px;left:0;right:0;display:flex;justify-content:center">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.DialogBox" title="hello!" width="344px" align="center" hint-size="344px,140px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.TypewriterText" lines="{{ introLines }}" char-ms="90" hint-size="300px,88px"></x-import>
+      </x-import>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:262px;display:flex;justify-content:center;gap:14px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="heart" size="20" hint-size="20px,20px"></x-import>
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="star" size="20" hint-size="20px,20px"></x-import>
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="heart" size="20" hint-size="20px,20px"></x-import>
+    </div>
+    <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;right:8px;bottom:114px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.ThoughtBubble" hint-size="180px,30px">click <span style="font-family:'Space Mono',monospace">&rarr;</span> to continue!</x-import>
+      </div>
+    </sc-if>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" can-back="{{ false }}" pulse-next="{{ true }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>cake &middot; candle lit, waiting on a blow</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#D4C8EE">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 2 of 5 &middot; camera on</span>
+  </div>
+  <div class="screen" style="background:#E1DCF2">
+    <div style="position:absolute;top:0;left:0;width:480px;height:200px;overflow:hidden;background:#DCE7F0;border-bottom:2px solid #3A2E39">
+      <div style="position:absolute;left:170px;top:60px;width:140px;height:140px;background:rgba(58,46,57,.12);border-radius:40px 40px 0 0"></div>
+      <div style="position:absolute;left:184px;top:20px;width:112px;height:40px;background:#F4A896;border:2px solid #3A2E39;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:178px;top:56px;width:124px;height:12px;background:#B8E3D1;border:2px solid #3A2E39;border-radius:6px"></div>
+      <div style="position:absolute;left:230px;top:4px;width:18px;height:18px;background:#FCE79A;border:2px solid #3A2E39;border-radius:50%"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 34%,rgba(212,200,238,.45) 82%,#E1DCF2 100%)"></div>
+      <div style="position:absolute;left:12px;bottom:10px;font:400 9px 'Space Mono',monospace;color:#5A4E59">webcam &middot; mirrored</div>
+    </div>
+    <div style="position:absolute;top:212px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="position:relative;width:140px;height:80px">
+        <div style="position:absolute;left:62px;top:0;width:16px;height:20px;background:#F4A896;border:2px solid #3A2E39;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:twinkle 420ms steps(2,end) infinite"></div>
+        <div style="position:absolute;left:66px;top:20px;width:8px;height:18px;background:#FFFDF8;border:2px solid #3A2E39;border-radius:3px"></div>
+        <div style="position:absolute;left:20px;top:36px;width:100px;height:14px;background:#FFFDF8;border:2px solid #3A2E39;border-radius:8px 8px 0 0"></div>
+        <div style="position:absolute;left:20px;top:48px;width:100px;height:24px;background:#FCE79A;border:2px solid #3A2E39;border-radius:0 0 6px 6px"></div>
+        <div style="position:absolute;left:0;top:70px;width:140px;height:10px;background:#D4C8EE;border:2px solid #3A2E39;border-radius:6px"></div>
+      </div>
+      <div class="hintline">blow the candle!</div>
+    </div>
+    <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;right:8px;bottom:114px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.ThoughtBubble" hint-size="160px,30px">make a wish!</x-import>
+      </div>
+    </sc-if>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" can-next="{{ false }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>cake &middot; blown out, confetti</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#D4C8EE">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 2 of 5 &middot; blown out</span>
+  </div>
+  <div class="screen" style="background:#E1DCF2">
+    <div style="position:absolute;top:0;left:0;width:480px;height:200px;overflow:hidden;background:#DCE7F0;border-bottom:2px solid #3A2E39">
+      <div style="position:absolute;left:170px;top:60px;width:140px;height:140px;background:rgba(58,46,57,.12);border-radius:40px 40px 0 0"></div>
+      <div style="position:absolute;left:184px;top:20px;width:112px;height:40px;background:#F4A896;border:2px solid #3A2E39;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <div style="position:absolute;left:178px;top:56px;width:124px;height:12px;background:#B8E3D1;border:2px solid #3A2E39;border-radius:6px"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 34%,rgba(212,200,238,.45) 82%,#E1DCF2 100%)"></div>
+      <div style="position:absolute;inset:0">{{ confetti }}</div>
+    </div>
+    <div style="position:absolute;top:212px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="position:relative;width:140px;height:80px">
+        <div style="position:absolute;left:64px;top:2px;width:12px;height:16px;background:rgba(58,46,57,.22);border-radius:50%"></div>
+        <div style="position:absolute;left:66px;top:20px;width:8px;height:18px;background:#FFFDF8;border:2px solid #3A2E39;border-radius:3px"></div>
+        <div style="position:absolute;left:20px;top:36px;width:100px;height:14px;background:#FFFDF8;border:2px solid #3A2E39;border-radius:8px 8px 0 0"></div>
+        <div style="position:absolute;left:20px;top:48px;width:100px;height:24px;background:#FCE79A;border:2px solid #3A2E39;border-radius:0 0 6px 6px"></div>
+        <div style="position:absolute;left:0;top:70px;width:140px;height:10px;background:#D4C8EE;border:2px solid #3A2E39;border-radius:6px"></div>
+      </div>
+      <div class="hintline">that's it!!</div>
+    </div>
+    <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;right:8px;bottom:114px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.ThoughtBubble" hint-size="180px,30px">i wrote you something</x-import>
+      </div>
+    </sc-if>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" pulse-next="{{ true }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>letter &middot; assembled, last line landing</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#B8E3D1">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 3 of 5 &middot; letter.txt</span>
+  </div>
+  <div class="screen" style="background:#EAF3EF">
+    <div style="position:absolute;top:30px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.LetterLine" text="you mean so much" gap="2" hint-size="380px,28px"></x-import>
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.LetterLine" text="to me" gap="2" hint-size="120px,28px"></x-import>
+      <div style="height:6px"></div>
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.LetterLine" text="i am so lucky" gap="2" hint-size="320px,28px"></x-import>
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.LetterLine" text="to have you" gap="2" hint-size="260px,28px"></x-import>
+      <div style="height:6px"></div>
+      <div style="opacity:.5">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.LetterLine" text="happy birthday" gap="2" hint-size="330px,28px"></x-import>
+      </div>
+    </div>
+    <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;right:8px;bottom:114px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.ThoughtBubble" hint-size="150px,30px">there's photos too!</x-import>
+      </div>
+    </sc-if>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" pulse-next="{{ true }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>photos &middot; five polaroids scattered</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#F4C6D8">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 4 of 5 &middot; photos/</span>
+  </div>
+  <div class="screen" style="background:#EDEAF6">
+    <div style="position:absolute;left:14px;top:24px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-1)" caption="the pier" rotate="-8" seen="{{ true }}" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:168px;top:44px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-2)" caption="that winter" rotate="6" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:314px;top:20px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-3)" caption="your kitchen" rotate="-4" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:60px;top:196px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-4)" caption="june" rotate="7" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:238px;top:204px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-5)" caption="last year" rotate="-6" hint-size="144px,172px"></x-import>
+    </div>
+    <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;left:12px;bottom:60px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.ThoughtBubble" side="left" hint-size="150px,30px">click a photo!</x-import>
+      </div>
+    </sc-if>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>photos &middot; one expanded and flipped</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#F4C6D8">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 4 of 5 &middot; june.png</span>
+  </div>
+  <div class="screen" style="background:#EDEAF6">
+    <div style="position:absolute;left:14px;top:24px;opacity:.32">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-1)" caption="the pier" rotate="-8" seen="{{ true }}" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:314px;top:20px;opacity:.32">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-3)" caption="your kitchen" rotate="-4" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:238px;top:204px;opacity:.32">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-5)" caption="last year" rotate="-6" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;left:168px;top:100px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Polaroid" tint="var(--photo-tint-4)" caption="june" note="{{ noteJune }}" expanded="{{ true }}" flipped="{{ true }}" hint-size="144px,172px"></x-import>
+    </div>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" pulse-next="{{ true }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>outro &middot; sign-off, next arrow hidden</div>
+<div class="dv-card">
+<div class="win">
+  <div class="tbar" style="background:#FCE79A">
+    <div class="tb" style="background:#F4A896"></div><div class="tb" style="background:#FCE79A"></div><div class="tb" style="background:#B8E3D1"></div>
+    <span class="tlbl">bdap &mdash; 5 of 5</span>
+  </div>
+  <div class="screen" style="background:#EDEAF6">
+    <div style="position:absolute;left:34px;top:30px"><x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="star" size="25" hint-size="25px,25px"></x-import></div>
+    <div style="position:absolute;right:44px;top:52px"><x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="heart" size="20" hint-size="20px,20px"></x-import></div>
+    <div style="position:absolute;left:76px;bottom:112px"><x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="heart" size="25" hint-size="25px,25px"></x-import></div>
+    <div style="position:absolute;right:96px;bottom:128px"><x-import component-from-global-scope="BirthdayPixelKit_a2ddff.Sticker" type="star" size="20" hint-size="20px,20px"></x-import></div>
+    <div style="position:absolute;top:112px;left:0;right:0;display:flex;justify-content:center">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.DialogBox" tone="warm" width="336px" align="center" hint-size="336px,120px">
+        <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.TypewriterText" lines="{{ outroLines }}" char-ms="90" hint-size="290px,70px"></x-import>
+      </x-import>
+    </div>
+    <div style="position:absolute;right:10px;bottom:54px">
+      <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.PixelAvatar" size="56" hint-size="56px,56px"></x-import>
+    </div>
+    <x-import component-from-global-scope="BirthdayPixelKit_a2ddff.NavBar" can-next="{{ false }}" hint-size="480px,48px"></x-import>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "riffs on the cake screen" &middot; "a no-camera fallback state" &middot; "make <a class="dv-oid" href="#1e">1e</a> clickable"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;[name]&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showHints&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;States&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const name = this.props.name ?? '[name]';
+    const hues = ['#F4A896', '#FCE79A', '#B8E3D1', '#D4C8EE', '#F4C6D8', '#A9C8E8'];
+    const confetti = React.createElement('div', { style: { position: 'absolute', inset: 0, pointerEvents: 'none' } },
+      Array.from({ length: 24 }, (_, i) => React.createElement('div', { key: i, style: {
+        position: 'absolute', left: (i * 37 % 100) + '%', top: (((i * 53) % 78) + 6) + '%',
+        width: 7, height: 7, borderRadius: i % 3 === 0 ? '50%' : 2,
+        background: hues[i % 6], border: '1.5px solid #3A2E39',
+        transform: `rotate(${(i * 41) % 90}deg)`,
+        animation: `twinkle ${900 + (i % 5) * 160}ms steps(2,end) infinite`
+      } })));
+    const dots = (n, key) => React.createElement(React.Fragment, { key },
+      Array.from({ length: n }, (_, i) => React.createElement('div', { key: i, style: {
+        width: 5, height: 5, borderRadius: '50%', background: 'var(--dot, rgba(51,52,78,.28))'
+      } })));
+    const starfield = React.createElement('div', { style: { position: 'absolute', inset: 0, pointerEvents: 'none' } },
+      Array.from({ length: 30 }, (_, i) => React.createElement('div', { key: i, style: {
+        position: 'absolute', left: ((i * 43) % 97) + '%', top: ((i * 29) % 62) + '%',
+        width: i % 4 === 0 ? 3 : 2, height: i % 4 === 0 ? 3 : 2, borderRadius: '50%',
+        background: '#EDE6FF', opacity: .25 + (i % 5) * .12,
+        animation: `glowpulse ${2200 + (i % 6) * 420}ms ease-in-out infinite`
+      } })));
+    const spr = (map, pal, s) => {
+      const sh = [];
+      map.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) sh.push(`${(x + 1) * s}px ${(y + 1) * s}px 0 0 ${pal[ch]}`); }));
+      return React.createElement('div', { style: { position: 'relative', width: map[0].length * s, height: map.length * s } },
+        React.createElement('div', { style: { position: 'absolute', left: -s, top: -s, width: s, height: s, boxShadow: sh.join(',') } }));
+    };
+    const cake = ['.......o........','......oyo.......','......oyo.......','.......o........','.......w........','.......c........','.......w........','..dddddddddddd..','.dffffffffffffd.','.dfpffpfffpffpd.','.dpbpbbpbbbpbbd.','.dbbbsbbbbsbbbd.','.dbbbbbbsbbbbbd.','.dbsbbbbbbbbsbd.','dPPPPPPPPPPPPPPd','.dddddddddddddd.'];
+    const face = ['.....hhhhhh.....','...hhhhhhhhhh...','..hhhhhhhhhhhh..','..hhhsssssshhh..','.hhhssssssssshh.','.hhsssssssssshh.','.hhssessssesshh.','.hhssessssesshh.','.hhsksssssskshh.','.hhssssmmsssshh.','..hhsssssssshh..','...hhsssssshh...','....nnssssnn....','..nnnnnssnnnnn..','.nnnnnnnnnnnnnn.','nnnnnnnnnnnnnnnn'];
+    const cam = ['aaaaaaayyaaaaaab','aaaaaaahhaaaaaaa','aaaaaahhhhaaaaba','baaaahhhhhhaaaaa','aaaaassssssaaaaa','aaaaasessesaaaaa','aaaaassmmssaaaba','aaaaaassssaaaaaa','aaaddddddddddaab','aaddddddddddddaa'];
+    const gift = ['..r....r..','...r..r...','dddddddddd','dpppprpppd','dpppprpppd','dddddddddd','.dqqqrqqd.','.dqqqrqqd.','.dqqqrqqd.','.dddddddd.'];
+    const heart = ['.dd.dd.','dppdppd','dpppppd','.dpppd.','..dpd..','...d...'];
+    const kid = ['....oooooo....','...oHHhhhhjo..','..oHhhhhhhhjo.','.ohhhhhhhhhhjo','.ohhhshhhshhjo','.ohhsssssssSjo','.ohsewssewsSjo','.ohseesseesSjo','.ojksssssskSjo','..ojssmmssSjo.','...oSSSSSSo...','..ooLnnnnNoo..','.oLLnnnnnnNNo.','.oLnnnnnnnnNo.','.osLnnnnnnNSo.','..oLnnnnnnNo..','..oppppPPppo..','..opppoopPpo..','..obbboobbbo..','..oooooooooo..'];
+    const kidPal = { o:'#3B2A2A', h:'#8A5A44', H:'#B07A5A', j:'#5E3A2E', s:'#F6D2B8', S:'#E3AE94', e:'#2B1E22', w:'#FFFFFF', k:'#F29A9A', m:'#C8605A', n:'#9CC3E4', N:'#7AA3CC', L:'#C2DCF2', p:'#6B6A9A', P:'#545383', b:'#6B4A3A' };
+    const cake2 = ['.........y..........','........yYy.........','........fYf.........','.........f..........','.........W..........','........ocCo........','........ocCo........','........ocCo........','...oooooooooooooo...','..oiiiiiiiiiiiiIIo..','.oiiriiiriiiiriiiIo.','.olrbllbrbbbblrbbBo.','.olbbmbbbbbbubbbBBo.','.olbbbbbubbbbbbmbBo.','.oBbbbbbbbbbbbbbBBo.','.oBBBBBBBBBBBBBBBBo.','ozzqqqqqqqqqqqqqqQQo','.ooQQQQQQQQQQQQQQoo.'];
+    const cakePal = { o:'#4A3426', y:'#FFE38A', Y:'#FFF8DA', f:'#F29A4A', W:'#4A3426', c:'#F7B8C8', C:'#E58FA6', i:'#FFF6E8', I:'#EBD9C4', r:'#F7B8C8', b:'#E2B07A', B:'#C48E58', l:'#F0C996', m:'#8FD3C1', u:'#A9C4F2', z:'#EAF2FB', q:'#C8D8EE', Q:'#9FB3D6' };
+    const gift2 = ['...oo....oo...','..orro..orro..','...orrooRro...','.oooooooooooo.','oLLLLLrRLLLLAo','oaaaaarRaaaaAo','oooooooooooooo','.oaaaarRaaaAo.','.oLaaarRaaaAo.','.oaaaarRaaaAo.','.oaaaarRaaAAo.','.oAAAArRAAAAo.','..oooooooooo..'];
+    const giftPal = { o:'#4A3426', r:'#F29AB0', R:'#D97793', a:'#B9A8EE', A:'#9C88DA', L:'#D3C8F7' };
+    const heart2 = ['.ooo.ooo.','owppopppo','owpppppPo','opppppPPo','.opppPPo.','..oppPo..','...oPo...','....o....'];
+    const heartPal = { o:'#4A3426', p:'#F7A8BC', P:'#E07F9A', w:'#FFE4EC' };
+    const cloud = ['.....wwww.......','...wwwwwwww.ww..','.wwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','cwwwwwwwwwwwwwwc','.cccccccccccccc.'];
+    const cloudPal = { w:'#FFFFFF', c:'#DCE8F4' };
+    const tree = ['.....oooo.....','...oollllgo...','..olllgggggo..','.ollggggggGGo.','.olgggggggGGo.','ollgggggggggGo','olggggggggGGGo','oggggggggGGGGo','.oggggggGGGGo.','.oGgggGGGGGGo.','..ooGGGGGGoo..','....ootToo....','.....otTo.....','.....otTo.....','.....otTo.....','....ottTTo....','...oooooooo...'];
+    const treePal = { o:'#3F5E3A', g:'#7FBF6A', G:'#5E9E52', l:'#A6D98A', t:'#8A5A3C', T:'#6B432C' };
+    const star = ['..y..','.yYy.','yYwYy','.yYy.','..y..'];
+    const starPal = { y:'#FFE38A', Y:'#FFF1B8', w:'#FFFFFF' };
+    const cam2 = ['aaaaaaayyaaaaaab','aaaaaaarRaaaaaaa','aaaaaarrRRaaaaba','baaaarRrrRRaaaaa','aaaahhhhhhhhhaaa','aaaahsessesShaaa','aaaahksmmskShaaa','aaaaaSSSSSSaaaaa','aaannnnnnnnnNaab','aannnnnnnnnnNNaa'];
+    const camPal = { a:'#BCD3E6', b:'#A9C4DC', y:'#FFE38A', r:'#F29A8A', R:'#D9776A', h:'#6B4A3A', s:'#F0CDB2', S:'#D9AE94', e:'#3A2A2A', k:'#F2A0A0', m:'#C8605A', n:'#9CC3E4', N:'#7AA3CC' };
+    const six = {
+      kid3: spr(kid, kidPal, 3), kid4: spr(kid, kidPal, 4),
+      cake5: spr(cake2, cakePal, 5),
+      gift5: spr(gift2, giftPal, 5), gift4: spr(gift2, giftPal, 4),
+      heart4: spr(heart2, heartPal, 4), heart3: spr(heart2, heartPal, 3), heartTiny: spr(heart2, heartPal, 2),
+      cloud4: spr(cloud, cloudPal, 4), cloud3: spr(cloud, cloudPal, 3),
+      tree5: spr(tree, treePal, 5), tree4: spr(tree, treePal, 4),
+      star4: spr(star, starPal, 4), star3: spr(star, starPal, 3),
+      cam12: spr(cam2, camPal, 12)
+    };
+    return {
+      ...six,
+      cakeSd: spr(cake, { o:'#F29A4A', y:'#FFE38A', w:'#FFF6E6', c:'#F2A0B4', f:'#FFF2DA', p:'#F7B8C8', b:'#D9A066', s:'#8FD3C1', P:'#A7C7E7', d:'#4A3426' }, 6),
+      cakeOm: spr(cake, { o:'#FFB27A', y:'#FFF1A8', w:'#E6E0FA', c:'#C9B8F0', f:'#F4F0FF', p:'#FFC8DA', b:'#FFDDE8', s:'#A6E0F0', P:'#E6E0FA', d:'#000000' }, 6),
+      faceSd: spr(face, { h:'#6B4A3A', s:'#F6D2B8', e:'#3A2A2A', k:'#F2A0A0', m:'#C8605A', n:'#8FB7D9' }, 5),
+      faceOm: spr(face, { h:'#1A1A1A', s:'#FFFFFF', e:'#1A1A1A', k:'#FFC8DA', m:'#1A1A1A', n:'#C9B8F0' }, 6),
+      camSd: spr(cam, { a:'#BCD3E6', b:'#A9C4DC', d:'#7E8FA8', h:'#F2A0B4', y:'#FFE38A', s:'#E9C6B0', e:'#4A3A3A', m:'#C8605A' }, 12),
+      camOm: spr(cam, { a:'#EDEDED', b:'#E0E0E0', d:'#9A9A9A', h:'#FFC8DA', y:'#FFF1A8', s:'#D2D2D2', e:'#4A4A4A', m:'#8A8A8A' }, 12),
+      giftSd: spr(gift, { d:'#4A3426', r:'#F2A0B4', p:'#C9B8F0', q:'#B3A2E6' }, 7),
+      giftOm: spr(gift, { d:'#000000', r:'#FFC8DA', p:'#FFFFFF', q:'#E6E0FA' }, 8),
+      heartSd: spr(heart, { d:'#4A3426', p:'#F7B8C8' }, 4),
+      heartOm: spr(heart, { d:'#000000', p:'#FFC8DA' }, 4),
+      nameLine: name,
+      speakerRow: dots(7, 'r1'),
+      speakerRow2: dots(7, 'r2'),
+      speakerGrid: [
+        React.createElement('div', { key: 'g1', style: { display: 'flex', gap: 4 } }, dots(7, 'a')),
+        React.createElement('div', { key: 'g2', style: { display: 'flex', gap: 4 } }, dots(7, 'b'))
+      ],
+      starfield,
+      introLines: ['happy birthday', name + '!', '', 'i made you a thing'],
+      outroLines: ['i hope you liked it :)', '', 'happy birthday', name],
+      noteKitchen: 'you made pasta\nat 2am and\nburned it\n♥',
+      noteJune: 'this day\nwas the best\none\n♥',
+      showHints: this.props.showHints ?? true,
+      confetti
+    };
+  }
+}
+</script>
+</body>
+</html>

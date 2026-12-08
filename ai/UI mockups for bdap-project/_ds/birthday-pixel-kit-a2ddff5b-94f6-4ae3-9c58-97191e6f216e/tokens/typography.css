@@ -1,0 +1,20 @@
+:root{
+--font-pixel:'Press Start 2P','Courier New',monospace;
+--font-core:var(--font-pixel); /* single-typeface system: everything is Press Start 2P */
+
+/* Press Start 2P is a bitmap face — only these sizes land on whole pixels.
+   Never use in-between values; never scale with transform except the nav pulse. */
+--fs-micro:6px;   /* polaroid captions, notes, thought bubble */
+--fs-body:8px;    /* letter lines, outro typewriter */
+--fs-caption:9px; /* on-screen instructions ("blow the candle!") */
+--fs-screen:12px; /* screen body copy, intro */
+--fs-title:16px;  /* nav glyphs, screen titles */
+--fs-display:20px;/* rare: single hero word */
+
+--lh-tight:1.0; /* @kind other */   /* nav glyphs, single-line labels */
+--lh-snug:1.6; /* @kind other */    /* thought bubble */
+--lh-body:1.8; /* @kind other */    /* screen copy */
+--lh-loose:2.0; /* @kind other */   /* polaroid back notes, letter body */
+
+--tracking:0; /* @kind other */     /* the face is already wide — never letter-space it */
+}
