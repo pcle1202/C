@@ -1,0 +1,23 @@
+:root{
+/* Everything is a multiple of the 4px pixel unit. No odd values except the
+   two inherited from the app shell (--space-btn-y, --pad-polaroid). */
+--px:4px;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+
+--window-w:480px;
+--window-h:480px;    /* square window, not resizable */
+--titlebar-h:28px;   /* retro OS title bar: pinstripes + 3 chunky buttons */
+--urlbar-h:26px;     /* address strip under the title bar */
+--nav-h:48px;        /* fixed bottom bar; every screen pads this out */
+--content-h:378px;   /* 480 - 28 - 26 - 48 */
+--screen-pad:16px;
+--cam-h:190px;       /* cake screen webcam region */
+
+--space-btn-y:7px;--space-btn-x:16px;
+--pad-polaroid:10px 12px 0;
+--polaroid-w:144px;--polaroid-h:172px;--polaroid-img:120px;
+--avatar-size:56px;
+--avatar-inset-right:10px;--avatar-inset-bottom:6px;
+--bubble-inset-right:8px;--bubble-inset-bottom:66px;
+}

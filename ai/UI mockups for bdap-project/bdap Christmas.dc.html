@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Indie+Flower&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A2236}
+a{color:#FFE38A}a:hover{color:#FFF2C8}
+img{image-rendering:pixelated;display:block}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fadein{0%{opacity:0}100%{opacity:1}}
+@keyframes swing{0%{transform:rotate(-16deg)}30%{transform:rotate(11deg)}55%{transform:rotate(-6deg)}78%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes heartpop{0%{transform:scale(0) translateY(12px);opacity:0}25%{transform:scale(1.2) translateY(0);opacity:1}75%{transform:scale(1) translateY(-6px);opacity:1}100%{transform:scale(1) translateY(-14px);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(0);opacity:0}12%{transform:scale(.5);opacity:1}24%{transform:scale(1);opacity:1}48%{transform:scale(.5);opacity:1}60%{transform:scale(0);opacity:0}}
+@keyframes nudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes chunkDrop{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(-90px,-40px) rotate(-90deg)}100%{transform:translate(-170px,90px) rotate(-200deg);opacity:.9}}
+@keyframes matchToss{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-196px,84px) rotate(-160deg);opacity:0}}
+@keyframes flare{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-24px);opacity:0}}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes presDropA{0%{transform:translateY(-460px);animation-timing-function:cubic-bezier(.5,0,1,1)}52%{transform:translateY(0) scale(1,1)}60%{transform:translateY(0) scale(1.14,.84)}72%{transform:translateY(-22px) scale(.96,1.05)}84%{transform:translateY(0) scale(1.06,.94)}92%{transform:translateY(-5px) scale(1,1)}100%{transform:translateY(0)}}
+@keyframes presDropB{0%{transform:translateY(-460px);animation-timing-function:cubic-bezier(.5,0,1,1)}52%{transform:translateY(0) scale(1,1)}60%{transform:translateY(0) scale(1.14,.84)}72%{transform:translateY(-22px) scale(.96,1.05)}84%{transform:translateY(0) scale(1.06,.94)}92%{transform:translateY(-5px) scale(1,1)}100%{transform:translateY(0)}}
+@keyframes popup{0%{transform:scale(0);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dropin{0%{transform:translateY(-300px);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:translateY(0) scaleY(.9);animation-timing-function:cubic-bezier(0,.55,.45,1)}68%{transform:translateY(-26px) scaleY(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}84%{transform:translateY(0) scaleY(.96);animation-timing-function:cubic-bezier(0,.55,.45,1)}92%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.55,0,1,.45)}100%{transform:translateY(0)}}
+@keyframes tada{0%{transform:scale(1) rotate(0)}18%{transform:scale(.92) rotate(-3deg)}40%{transform:scale(1.16) rotate(3deg)}58%{transform:scale(1.12) rotate(-2deg)}76%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1.08) rotate(0)}}
+@keyframes tadaTxt{0%{transform:scale(0) translateY(20px);opacity:0}60%{transform:scale(1.2) translateY(-4px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes spk{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+@keyframes pipPulse{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.3) translateY(-4px)}}
+.heart{transform-origin:20% 100%;animation:heartpop 2400ms steps(12) both}
+.spark{animation:twinkle 1600ms steps(1) infinite}
+.pxbob{animation:bob 900ms steps(2) infinite}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 16px;box-sizing:border-box">
+  <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:480px;opacity:.55" style-hover="opacity:1">
+    <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="6">
+      <div style="font:400 9px 'Space Mono',monospace;padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.14);color:#D9CFE0;cursor:pointer" style-hover="background:rgba(255,255,255,.3);color:#FFFFFF" onClick="{{ j.go }}">{{ j.label }}</div>
+    </sc-for>
+  </div>
+  <div ref="{{ sqRef }}" style="position:relative;width:480px;height:480px;overflow:hidden;background:#000;touch-action:none;box-shadow:0 0 0 4px #4A3426,0 0 0 8px #8A5A3C,0 14px 0 8px rgba(0,0,0,.35)">
+
+    <sc-if value="{{ isBoot }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;inset:0;background-color:#F6DCCB;background-image:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.28) 75%),linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.28) 75%);background-size:16px 16px;background-position:0 0,8px 8px;cursor:{{ bootCursor }}" onClick="{{ bootClick }}">
+        <div style="position:absolute;left:0;right:0;top:0;height:8px;background:radial-gradient(circle at 4px 0,#E8434E 4px,transparent 4.5px);background-size:8px 8px"></div>
+        <div style="position:absolute;left:28px;right:28px;top:36px;bottom:92px;display:flex;flex-direction:column;background:#4A2230;padding:4px;box-shadow:8px 8px 0 rgba(122,64,64,.22);clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))">
+          <div style="height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 8px;background:#F7A8BC;background-image:repeating-linear-gradient(0deg,#E890A8 0 2px,transparent 2px 5px);box-shadow:inset 0 3px 0 #FFD0DC">
+            <div style="padding:2px 8px 3px;background:#F7A8BC;font-family:'DotGothic16',sans-serif;font-size:16px;line-height:1;color:#4A2230">cyrus.exe</div>
+            <div style="flex:1"></div>
+            <div style="width:18px;height:16px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;box-sizing:border-box;background:#FFF2E6;box-shadow:inset 0 0 0 2px #4A2230"><div style="width:8px;height:2px;background:#4A2230"></div></div>
+            <div style="width:18px;height:16px;display:flex;align-items:center;justify-content:center;background:#FFF2E6;box-shadow:inset 0 0 0 2px #4A2230"><div style="width:8px;height:6px;box-shadow:inset 0 0 0 2px #4A2230"></div></div>
+            <div style="width:18px;height:16px;display:flex;align-items:center;justify-content:center;background:#FFF2E6;box-shadow:inset 0 0 0 2px #4A2230;font-family:'DotGothic16',sans-serif;font-size:12px;line-height:1;color:#4A2230">x</div>
+          </div>
+          <div style="height:4px;flex:none;background:#4A2230"></div>
+          <div style="position:relative;flex:1;overflow:hidden;background:#FFF7EE;box-shadow:inset 0 4px 0 #F1E0D0">
+            <div style="position:absolute;left:20px;right:20px;top:16px;display:flex;flex-direction:column;gap:4px">
+              <div style="font-family:'DotGothic16',sans-serif;font-size:20px;line-height:1.38;color:#5B2E40;white-space:pre-wrap">{{ bootText }}<sc-if value="{{ caretOn }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;width:11px;height:20px;background:#E0708F;vertical-align:-3px;animation:caret 1060ms steps(1) infinite"></span></sc-if></div>
+              <sc-if value="{{ menuOn }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:2px;animation:fadein 400ms steps(4) both">
+                  <div style="font-family:'DotGothic16',sans-serif;font-size:20px;line-height:1.38;color:#5B2E40;cursor:pointer;padding:0 6px;margin-left:-6px" style-hover="background:#F7A8BC;color:#4A2230" onClick="{{ pickCh1 }}">  [1] birthday</div>
+                  <div style="font-family:'DotGothic16',sans-serif;font-size:20px;line-height:1.38;color:#5B2E40;cursor:pointer;padding:0 6px;margin-left:-6px" style-hover="background:#F7A8BC;color:#4A2230" onClick="{{ pickCh2 }}">  [2] christmas</div>
+                </div>
+              </sc-if>
+            </div>
+            <div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(122,64,64,.05) 0 2px,transparent 2px 4px)"></div>
+          </div>
+        </div>
+        <sc-if value="{{ bootReadyOn }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;animation:fadein 500ms steps(4) both">
+            <div style="font-family:'DotGothic16',sans-serif;font-size:19px;color:#7A4050;animation:caret 1200ms steps(1) infinite">{{ bootBtn }}</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isOutside }}" hint-placeholder-val="{{ false }}">
+      <img src="assets/xmas/house_xmas.png" style="position:absolute;left:0;top:0;width:480px;height:480px">
+      <img src="assets/xmas/wreath.png" style="position:absolute;left:180px;top:322px;width:39px;height:39px;pointer-events:none">
+      <canvas ref="{{ snowRef }}" width="120" height="120" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated;pointer-events:none"></canvas>
+      <sc-if value="{{ pileOn }}" hint-placeholder-val="{{ false }}">
+        <img src="assets/xmas/snow_pile.png" onClick="{{ clickPile }}" style="position:absolute;left:16px;top:400px;width:80px;height:36px;cursor:pointer;z-index:1" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)">
+      </sc-if>
+      <div onClick="{{ clickPile }}" style="position:absolute;inset:0;pointer-events:none;z-index:1">
+        <sc-for list="{{ snowOut }}" as="s" hint-placeholder-count="0"><img src="{{ s.src }}" style="position:absolute;z-index:{{ s.z }};left:{{ s.left }};top:{{ s.top }};width:{{ s.w }};height:{{ s.h }};pointer-events:auto;cursor:pointer"></sc-for>
+      </div>
+      <div style="position:absolute;left:{{ outCyX }};top:{{ outCyY }};width:84px;height:168px;background:{{ cyBgOut }};background-size:{{ cySizeOut }};image-rendering:pixelated;background-position:{{ outCyPos }};transform:{{ cyFlip }};pointer-events:none;z-index:3"></div>
+      <sc-if value="{{ primOut }}" hint-placeholder-val="{{ false }}"><div style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" onClick="{{ clickPrim }}" style="position:absolute;left:{{ outPrimX }};top:{{ outPrimY }};width:84px;height:168px;background:url(assets/xmas/prim_xmas.png) no-repeat;background-size:924px 168px;image-rendering:pixelated;background-position:{{ outPrimPos }};transform:{{ primFlip }};cursor:pointer;z-index:2"></div></sc-if>
+      <img src="assets/house_trees_front.png" style="position:absolute;left:0;top:0;width:480px;height:480px;pointer-events:none;z-index:4">
+      <sc-if value="{{ houseHover }}" hint-placeholder-val="{{ false }}"><img src="assets/house_outline.png?v=2" style="position:absolute;left:0;top:0;width:480px;height:480px;pointer-events:none;z-index:1;filter:drop-shadow(0 0 6px rgba(255,227,138,.7))"></sc-if>
+      <div style="position:absolute;left:92px;top:120px;width:328px;height:292px;cursor:pointer;clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)" onClick="{{ goInside }}" onMouseEnter="{{ houseIn }}" onMouseLeave="{{ houseOut }}"></div>
+      <sc-if value="{{ endArrowOut }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;right:4px;bottom:2px;z-index:6;padding:10px;cursor:pointer;user-select:none" style-hover="filter:brightness(1.25)" onClick="{{ goEnd }}"><img src="assets/arrow.png?v=2" style="width:24px;height:39px;filter:drop-shadow(0 3px 0 rgba(20,8,16,.45)) drop-shadow(0 0 8px rgba(255,214,150,.5));animation:nudgeR 900ms steps(2) infinite"></div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isInside }}" hint-placeholder-val="{{ false }}">
+      <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px">
+      <canvas ref="{{ winRef }}" width="120" height="120" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated;pointer-events:none"></canvas>
+      <div style="position:absolute;z-index:1;pointer-events:none;left:0;top:0;width:480px;height:32px;background:url(assets/xmas/xmas_lights.png) no-repeat;background-size:960px 32px;image-rendering:pixelated;background-position:{{ lightsPos }};filter:drop-shadow(0 0 6px rgba(255,220,160,.6))"></div>
+      <div onClick="{{ openFire }}" style="position:absolute;left:120px;top:128px;width:144px;height:128px;cursor:pointer;pointer-events:{{ pe }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)">
+        <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:-128px;width:144px;height:256px">
+        <img src="assets/xmas/fireplace_logs.png" style="position:absolute;left:36px;top:44px;width:72px;height:72px;pointer-events:none">
+        <canvas ref="{{ fireRoomRef }}" width="18" height="18" style="position:absolute;left:36px;top:44px;width:72px;height:72px;image-rendering:pixelated;pointer-events:none"></canvas>
+        <div style="position:absolute;left:16px;top:12px;width:32px;height:44px;background:url(assets/xmas/stockings.png) 0 0/64px 44px no-repeat;image-rendering:pixelated"></div>
+        <div style="position:absolute;left:96px;top:12px;width:32px;height:44px;background:url(assets/xmas/stockings.png) -32px 0/64px 44px no-repeat;image-rendering:pixelated"></div>
+      </div>
+      <div onClick="{{ openTree }}" style="position:absolute;z-index:2;left:4px;top:20px;width:128px;height:292px;cursor:pointer;pointer-events:{{ pe }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)">
+        <img src="assets/xmas/tree.png?v=2" style="position:absolute;left:0;top:0;width:128px;height:292px">
+        <sc-for list="{{ ornRoom }}" as="o" hint-placeholder-count="0"><div style="position:absolute;left:{{ o.left }};top:{{ o.top }};width:28px;height:28px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:392px 28px;background-position:{{ o.bp }};image-rendering:pixelated"></div></sc-for>
+      </div>
+      <sc-for list="{{ giftsRoom }}" as="g" hint-placeholder-count="0"><div style="position:absolute;z-index:2;left:{{ g.left }};top:{{ g.top }};width:40px;height:40px;background:url(assets/xmas/gifts.png?v=2) no-repeat;background-size:120px 40px;background-position:{{ g.bp }};image-rendering:pixelated;pointer-events:none;animation:popin 500ms steps(4) both"></div></sc-for>
+      <div onClick="{{ openCocoa }}" style="position:absolute;left:265px;top:262px;width:44px;height:36px;cursor:pointer;pointer-events:{{ pe }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)">
+        <img src="assets/xmas/mug.png" style="width:44px;height:36px">
+        <sc-if value="{{ mugSteam }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:12px;top:-14px;width:4px;height:12px;background:rgba(255,255,255,.7);animation:steam 1600ms steps(6) infinite"></div><div style="position:absolute;left:22px;top:-14px;width:4px;height:12px;background:rgba(255,255,255,.7);animation:steam 1600ms steps(6) 700ms infinite"></div></sc-if>
+      </div>
+      <img src="{{ plantSrc }}" onClick="{{ clickPlant }}" style="pointer-events:{{ pe }};position:absolute;left:296px;top:120px;width:48px;height:72px;cursor:pointer" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)">
+      <div onClick="{{ petCat }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" style="pointer-events:{{ pe }};cursor:pointer;z-index:1;position:absolute;left:378px;top:146px;width:88px;height:52px;background:url(assets/cat.png?v=6) no-repeat;background-size:176px 52px;image-rendering:pixelated;background-position:{{ catPos }}"></div>
+      <sc-if value="{{ catHat }}" hint-placeholder-val="{{ false }}"><img src="assets/xmas/cat_hat.png" style="position:absolute;left:378px;top:128px;width:44px;height:32px;pointer-events:none;z-index:1;animation:popin 400ms steps(4) both"></sc-if>
+      <sc-if value="{{ primIn }}" hint-placeholder-val="{{ false }}"><div style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" onClick="{{ clickPrim }}" style="position:absolute;z-index:2;left:{{ primX }};top:{{ primTop }};width:112px;height:224px;background:url(assets/xmas/prim_xmas.png) no-repeat;background-size:1232px 224px;image-rendering:pixelated;background-position:{{ primPos }};transform:{{ primFlip }};cursor:pointer"></div></sc-if>
+      <div style="position:absolute;z-index:2;left:{{ roomCyX }};top:{{ cyTop }};width:112px;height:224px;background:{{ cyBg }};background-size:{{ cySize }};image-rendering:pixelated;background-position:{{ cyrusPos }};transform:{{ cyFlip }};pointer-events:none"></div>
+      <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="0"><div style="position:absolute;left:{{ s.x }};top:{{ s.y }};width:20px;height:20px;pointer-events:none;z-index:5"><div class="spark" style="position:absolute;left:8px;top:8px;width:4px;height:4px;background:#FFFFFF;color:#FFF1B8;animation-delay:{{ s.d }};box-shadow:0 -4px 0 currentColor,0 -8px 0 currentColor,0 4px 0 currentColor,0 8px 0 currentColor,-4px 0 0 currentColor,-8px 0 0 currentColor,4px 0 0 currentColor,8px 0 0 currentColor,0 0 10px 4px rgba(255,226,150,.55)"></div></div></sc-for>
+      <sc-if value="{{ noPopup }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ outHov }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:48px;bottom:24px;z-index:6;pointer-events:none;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;color:#FFE4B8;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424;animation:fadein 160ms ease-out both">go outside</div></sc-if>
+        <div style="position:absolute;left:6px;bottom:6px;z-index:6;padding:10px;cursor:pointer;user-select:none" style-hover="filter:brightness(1.25)" onClick="{{ goOutside }}" onMouseEnter="{{ outEnter }}" onMouseLeave="{{ outLeave }}"><div style="animation:nudgeL 900ms steps(2) infinite"><img src="assets/arrow.png?v=2" style="width:24px;height:39px;transform:scaleX(-1);filter:drop-shadow(0 3px 0 rgba(20,8,16,.45)) drop-shadow(0 0 8px rgba(255,214,150,.5))"></div></div>
+        <sc-if value="{{ showDone }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;right:16px;bottom:16px;z-index:6"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ prepDone }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0573E;box-shadow:inset 0 3px 0 #E07F68,inset 0 -4px 0 #8E3A2A;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">done!</div></div></div>
+        </sc-if>
+      </sc-if>
+    </sc-if>
+
+    <sc-for list="{{ bubbles }}" as="b" hint-placeholder-count="0"><img class="heart" src="{{ b.src }}" style="position:absolute;z-index:7;left:{{ b.left }};top:{{ b.top }};width:{{ b.s }};height:{{ b.s }};pointer-events:none"></sc-for>
+
+    <sc-if value="{{ showPips }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ pipsClick }}" style="position:absolute;right:12px;bottom:12px;display:flex;gap:6px;padding:4px;z-index:6;cursor:{{ pipsCur }};animation:{{ pipsAnim }}">
+        <sc-for list="{{ pips }}" as="p" hint-placeholder-count="5"><div style="width:28px;height:28px;background:url({{ p.src }}) center/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(20,8,16,.5))"></div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tipOn }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:24px;right:24px;bottom:10px;display:flex;justify-content:center;pointer-events:none;z-index:7;opacity:{{ tipOp }};transition:opacity {{ tipFade }}">
+        <div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;text-wrap:pretty;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ tipTxt }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popCocoa }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div style="position:absolute;inset:0;pointer-events:none;transform-origin:336px 300px;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 700ms both">
+          <div style="position:absolute;inset:0;transform:{{ mugTx }};transition:transform 1300ms cubic-bezier(.45,0,.2,1)">
+            <div style="position:absolute;inset:0;transform-origin:262px 300px;animation:{{ mugTada }}">
+              <canvas ref="{{ cocoaRef }}" width="120" height="120" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated"></canvas>
+              <sc-if value="{{ cocoaSteam }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:240px;top:{{ steamY }};width:8px;height:20px;background:rgba(255,255,255,.6);animation:steam 1600ms steps(6) infinite"></div><div style="position:absolute;left:280px;top:{{ steamY }};width:8px;height:20px;background:rgba(255,255,255,.6);animation:steam 1600ms steps(6) 600ms infinite"></div></sc-if>
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{ cIngOn }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;left:14px;top:26px;width:200px;height:360px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both;pointer-events:none">
+            <div style="position:absolute;inset:0;box-sizing:border-box;padding:12px 14px 10px;display:flex;flex-direction:column;gap:7px;background:#F4D29C;box-shadow:inset 0 0 0 4px #000000,0 8px 0 rgba(10,6,16,.45);transform:rotate(-1.5deg);font-family:'Indie Flower',cursive;color:#3A2418">
+              <div style="font-size:24px;line-height:1;text-align:center">hot cocoa</div>
+              <div style="display:flex;flex-direction:column;gap:1px"><div style="font-size:15px;line-height:1.1;color:#8A5A3A">ingredients</div><div style="font-size:18px;line-height:1.15">milk, chocolate,<br>whipped cream</div></div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <div style="font-size:15px;line-height:1.1;color:#8A5A3A">steps</div>
+                <sc-for list="{{ cSteps }}" as="s" hint-placeholder-count="4"><div style="display:flex;align-items:baseline;gap:4px;font-size:18px;line-height:1.15;color:{{ s.col }}"><div style="width:14px;flex:none;color:#C0392B">{{ s.mark }}</div><div style="text-decoration:{{ s.dec }}">{{ s.t }}</div></div></sc-for>
+              </div>
+              <sc-if value="{{ cNotesOn }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:1px;transform:rotate(1.5deg)"><div style="font-size:15px;line-height:1.1;color:#8A5A3A">prim's notes</div><sc-for list="{{ cNotes }}" as="n" hint-placeholder-count="1"><div style="font-size:17px;line-height:1.1;color:{{ n.col }}">{{ n.t }}</div></sc-for></div>
+              </sc-if>
+              <div style="flex:1"></div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;height:10px;box-shadow:0 0 0 2px #3A2418;background:#E8D8C0"><div style="width:{{ cMilkW }};background:#FFF8EC"></div><div style="width:{{ cChocW }};background:#6A3A26"></div><div style="width:{{ cCreamW }};background:#F7B8C8"></div></div>
+                <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;font-size:15px;line-height:1.05"><div>milk<br>{{ cMilkP }}</div><div style="text-align:center">chocolate<br>{{ cChocP }}</div><div style="text-align:right">cream<br>{{ cCreamP }}</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:220px;top:108px;width:52px;height:68px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1300ms both">
+            <div onPointerDown="{{ pourDown }}" style="position:absolute;inset:0;cursor:pointer;transform-origin:100% 0;transform:{{ cartonRot }};transition:transform 160ms steps(3)" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)"><img src="assets/xmas/milk.png" style="width:52px;height:68px;pointer-events:none"></div>
+          </div>
+          <sc-if value="{{ cChocoOn }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ addChoco }}" style="position:absolute;left:316px;top:112px;width:75px;height:55px;cursor:pointer;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1700ms both" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)"><img src="assets/xmas/choco.png" style="width:75px;height:55px;pointer-events:none"></div>
+          </sc-if>
+          <sc-if value="{{ cCreamOn }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ addCream }}" style="position:absolute;left:408px;top:86px;width:48px;height:80px;cursor:pointer;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 2100ms both" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)"><img src="assets/xmas/cream.png" style="width:48px;height:80px;pointer-events:none"></div>
+          </sc-if>
+          <sc-if value="{{ cSpoonOn }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:456px;top:286px;width:20px;height:88px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 2500ms both">
+              <div onPointerDown="{{ spoonDown }}" style="width:20px;height:88px;cursor:{{ spoonCur }};transform:rotate(14deg)" style-hover="{{ spoonHov }}"><img src="assets/xmas/spoon.png" style="width:20px;height:88px;pointer-events:none;filter:{{ spoonRestFx }};opacity:{{ spoonRestOp }}"></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ spoonHeldOn }}" hint-placeholder-val="{{ false }}"><img src="assets/xmas/spoon.png" style="position:absolute;left:{{ spoonHL }};top:{{ spoonHT }};width:20px;height:88px;pointer-events:none;z-index:4;transform:rotate(14deg)"></sc-if>
+          <div style="position:absolute;left:24px;right:24px;top:418px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ cocoaTip }}</div></div>
+          <div style="position:absolute;left:14px;bottom:14px;z-index:3;animation:popin 300ms steps(3) 1300ms both"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ emptyMug }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">↺ empty</div></div></div>
+          <sc-if value="{{ cDoneOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:14px;bottom:14px;z-index:3;animation:popin 300ms steps(3) both"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ cocoaDone }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0573E;box-shadow:inset 0 3px 0 #E07F68,inset 0 -4px 0 #8E3A2A;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">done ▶</div></div></div></sc-if>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popFire }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ fireBg }}" style="position:absolute;inset:0;z-index:20;cursor:{{ fireBgCur }};background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div onClick="{{ fireClick }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" style="position:absolute;left:{{ fireLeft }};top:144px;width:288px;height:256px;cursor:pointer;transition:left 1100ms cubic-bezier(.34,1.3,.64,1);transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+          <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:-256px;width:288px;height:512px">
+          <img src="assets/xmas/fireplace_logs.png" style="position:absolute;left:72px;top:88px;width:144px;height:144px;pointer-events:none">
+          <canvas ref="{{ firePopRef }}" width="18" height="18" style="position:absolute;left:72px;top:88px;width:144px;height:144px;image-rendering:pixelated;pointer-events:none"></canvas>
+          <div style="position:absolute;left:32px;top:24px;width:64px;height:88px;background:url(assets/xmas/stockings.png) 0 0/128px 88px no-repeat;image-rendering:pixelated;pointer-events:none"></div>
+          <div style="position:absolute;left:192px;top:24px;width:64px;height:88px;background:url(assets/xmas/stockings.png) -64px 0/128px 88px no-repeat;image-rendering:pixelated;pointer-events:none"></div>
+        </div>
+        <sc-if value="{{ matchOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:374px;top:224px;width:60px;height:130px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1300ms both">
+          <div onClick="{{ matchClick }}" style="position:absolute;inset:0;cursor:default;display:flex;justify-content:center"><img src="assets/xmas/match.png" style="width:36px;height:108px;transform:rotate(-12deg);pointer-events:none"></div>
+        </div></sc-if>
+        <sc-for list="{{ tosses }}" as="t" hint-placeholder-count="0"><img src="assets/xmas/match.png" style="position:absolute;left:386px;top:234px;width:36px;height:108px;pointer-events:none;animation:matchToss 480ms cubic-bezier(.4,0,.8,.6) both"></sc-for>
+        <sc-for list="{{ fireFlakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:288px 124px;background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }});transition:opacity 700ms ease-out,transform 700ms ease-out"></div></sc-for>
+        <sc-if value="{{ fireTipOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:24px;right:24px;top:418px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ fireTip }}</div></div></sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popTree }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div style="position:absolute;inset:0;pointer-events:none;transform:{{ treeTx }};transition:transform 1300ms cubic-bezier(.45,0,.2,1)">
+          <div style="position:absolute;inset:0;transform-origin:130px 400px;animation:{{ treeTada }}">
+            <img src="assets/xmas/tree.png?v=2" style="position:absolute;left:50px;top:35px;width:160px;height:365px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+            <sc-for list="{{ ornPlaced }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.click }}" style="position:absolute;left:{{ o.left }};top:{{ o.top }};width:35px;height:35px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:490px 35px;background-position:{{ o.bp }};image-rendering:pixelated;pointer-events:auto;cursor:pointer;transform-origin:50% 0;transform:{{ o.tf }}" style-hover="filter:drop-shadow(3px 0 0 #FFE38A) drop-shadow(-3px 0 0 #FFE38A) drop-shadow(0 3px 0 #FFE38A) drop-shadow(0 -3px 0 #FFE38A)"></div></sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ presOn }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;inset:0;pointer-events:none">
+            <sc-for list="{{ presents }}" as="g" hint-placeholder-count="6"><div onPointerDown="{{ g.down }}" style="position:absolute;left:{{ g.left }};top:{{ g.top }};width:60px;height:60px;transform-origin:50% 100%;animation:{{ g.anim }};background:url(assets/xmas/gifts.png?v=2) no-repeat;background-size:180px 60px;background-position:{{ g.bp }};image-rendering:pixelated;pointer-events:auto;cursor:pointer" style-hover="filter:drop-shadow(3px 0 0 #FFE38A) drop-shadow(-3px 0 0 #FFE38A) drop-shadow(0 3px 0 #FFE38A) drop-shadow(0 -3px 0 #FFE38A)"></div></sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{ aimDots }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.l }};top:{{ d.t }};width:6px;height:6px;background:#FFF2C8;opacity:{{ d.op }};pointer-events:none;z-index:3"></div></sc-for>
+        <sc-if value="{{ aimOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ aimL }};top:{{ aimT }};width:35px;height:35px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:490px 35px;background-position:{{ aimBp }};image-rendering:pixelated;pointer-events:none;z-index:3;transform-origin:50% 0;animation:swing 1400ms ease-in-out infinite"></div></sc-if>
+        <sc-for list="{{ tParts }}" as="p" hint-placeholder-count="0"><div style="position:absolute;left:{{ p.left }};top:{{ p.top }};width:{{ p.w }};height:{{ p.h }};background:{{ p.bg }};background-size:{{ p.bs }};background-position:{{ p.bp }};background-repeat:no-repeat;image-rendering:pixelated;opacity:{{ p.op }};transform:{{ p.tf }};pointer-events:none;z-index:2"></div></sc-for>
+        <sc-for list="{{ ornFly }}" as="f" hint-placeholder-count="0"><div style="position:absolute;left:{{ f.left }};top:{{ f.top }};width:35px;height:35px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:490px 35px;background-position:{{ f.bp }};image-rendering:pixelated;transform:{{ f.tf }};opacity:{{ f.op }};pointer-events:none;z-index:2"></div></sc-for>
+        <sc-if value="{{ treeUiOn }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;left:24px;right:24px;top:418px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ treeTip }}</div></div>
+          <sc-if value="{{ treeAskOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:256px;right:12px;top:296px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3;animation:fadein 500ms ease-out both"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">add more ornaments?</div><div style="display:flex;gap:12px"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ treeMore }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">yes!</div></div><div style="padding:3px;background:#4A1418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ treeDone }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0343E;box-shadow:inset 0 3px 0 #E8606A,inset 0 -4px 0 #8A1E28;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">done!</div></div></div></div></sc-if>
+          <sc-if value="{{ treeDoneOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:14px;bottom:14px;z-index:3;animation:fadein 500ms ease-out both"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ treeDone }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">done!</div></div></div></sc-if>
+          <sc-if value="{{ treeResetOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:14px;bottom:14px;z-index:3"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ resetTree }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">↺ reset</div></div></div></sc-if>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popPlant }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div style="position:absolute;inset:0;pointer-events:none;transform-origin:120px 356px;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+          <div style="position:absolute;left:{{ shadowL }};top:350px;width:140px;height:10px;background:rgba(0,0,0,.35);transition:left 500ms steps(5)"></div>
+          <sc-if value="{{ oldPotOn }}" hint-placeholder-val="{{ true }}"><img src="assets/xmas/pot_old.png" style="position:absolute;left:60px;top:256px;width:120px;height:100px"></sc-if>
+        </div>
+        <div onPointerDown="{{ potDown }}" onMouseEnter="{{ plantEnter }}" onMouseLeave="{{ plantLeave }}" style="position:absolute;left:{{ newPotL }};top:256px;width:120px;height:100px;pointer-events:{{ potPe }};cursor:{{ potCur }};filter:{{ plantFx }};transition:left 500ms steps(5);transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1300ms both"><img src="assets/xmas/pot_xmas.png" style="width:120px;height:100px"></div>
+        <sc-if value="{{ cactusOn }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;left:{{ cactusL }};top:176px;width:120px;height:80px;transition:left 500ms steps(5);transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+            <div onPointerDown="{{ cactusDown }}" onMouseEnter="{{ plantEnter }}" onMouseLeave="{{ plantLeave }}" style="position:relative;width:120px;height:80px;cursor:{{ cactusCur }};filter:{{ cactusFx }}" style-hover="{{ cactusHov }}">
+              <img src="assets/xmas/cactus_top.png" style="position:absolute;left:0;top:0;width:120px;height:80px;pointer-events:none">
+              <img src="assets/xmas/cactus_wilt.png" style="position:absolute;left:0;top:0;width:120px;height:80px;pointer-events:none;opacity:{{ wiltOp }};transition:opacity 120ms linear">
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ canOn }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:{{ canL }};top:{{ canT }};width:96px;height:72px;transition:left 260ms steps(3),top 260ms steps(3)">
+          <div style="width:96px;height:72px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+            <div style="width:96px;height:72px;pointer-events:none"><img src="assets/xmas/can.png" style="width:96px;height:72px;pointer-events:none;transform-origin:0 50%;transform:{{ canRot }};transition:transform 240ms steps(3)"></div>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ watering }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:262px;top:166px;width:8px;height:16px;background:#9CC8F0;pointer-events:none;animation:drip 600ms linear infinite"></div>
+          <div style="position:absolute;left:276px;top:172px;width:8px;height:16px;background:#6FA8DC;pointer-events:none;animation:drip 600ms linear 200ms infinite"></div>
+          <div style="position:absolute;left:290px;top:166px;width:8px;height:16px;background:#9CC8F0;pointer-events:none;animation:drip 600ms linear 400ms infinite"></div>
+        </sc-if>
+        <div style="position:absolute;left:24px;right:24px;top:418px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ plantTip }}</div></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popCat }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div style="position:absolute;inset:0;pointer-events:none;transform-origin:240px 336px;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+          <div style="position:absolute;left:96px;top:330px;width:288px;height:12px;background:rgba(0,0,0,.35)"></div>
+          <div style="position:absolute;left:108px;top:180px;width:264px;height:156px;background:url(assets/cat.png?v=6) no-repeat;background-size:528px 156px;image-rendering:pixelated;background-position:{{ catBigPos }}"></div>
+        </div>
+        <sc-if value="{{ catHatOn }}" hint-placeholder-val="{{ false }}"><img src="assets/xmas/cat_hat.png" onPointerDown="{{ hatDownOn }}" style="position:absolute;left:108px;top:126px;width:132px;height:96px;image-rendering:pixelated;cursor:grab;animation:popin 300ms steps(3) both"></sc-if>
+        <sc-if value="{{ hatTrayOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:352px;top:64px;width:88px;height:64px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1800ms both"><img src="assets/xmas/cat_hat.png" onPointerDown="{{ hatDownTray }}" style="width:88px;height:64px;image-rendering:pixelated;cursor:grab" style-hover="filter:drop-shadow(3px 0 0 #FFE38A) drop-shadow(-3px 0 0 #FFE38A) drop-shadow(0 3px 0 #FFE38A) drop-shadow(0 -3px 0 #FFE38A)"></div></sc-if>
+        <div style="position:absolute;left:24px;right:24px;top:418px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ catTip }}</div></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ popSnow }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;background:rgba(14,9,24,.86);animation:fadein 240ms ease-out both;user-select:none">
+        <div style="position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;pointer-events:none"><div style="font-family:'DotGothic16',sans-serif;font-size:22px;color:#FFE4B8;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424">build a snowman</div></div>
+        <div style="position:absolute;left:24px;top:56px;width:240px;height:340px;overflow:hidden;background:#2A3260;box-shadow:0 0 0 4px #2A1A20;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 0ms both">
+          <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:#EEF3FC;box-shadow:inset 0 6px 0 #FFFFFF,inset 0 -10px 0 #D6E2F4"></div>
+          <div style="position:absolute;left:28px;top:30px;width:4px;height:4px;background:#FFF2C8;box-shadow:120px 40px 0 #FFF2C8,180px 10px 0 #FFF2C8,50px 110px 0 #C8D0F0,196px 150px 0 #C8D0F0,150px 90px 0 #C8D0F0"></div>
+          <sc-for list="{{ smParts }}" as="s" hint-placeholder-count="0"><img src="{{ s.src }}" style="position:absolute;left:{{ s.left }};top:{{ s.top }};width:{{ s.w }};height:{{ s.h }};z-index:{{ s.z }};transition:left 200ms steps(2),top 200ms steps(2);animation:dropin 720ms linear both"></sc-for>
+        </div>
+        <div style="position:absolute;left:280px;top:52px;width:184px;height:356px;box-sizing:border-box;padding:6px 6px;display:flex;flex-direction:column;gap:8px;transform-origin:50% 100%;animation:popup 1000ms cubic-bezier(.34,1.56,.64,1) 1300ms both">
+          <sc-for list="{{ smGroups }}" as="g" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-family:'DotGothic16',sans-serif;font-size:14px;line-height:1;color:#FFE4B8">{{ g.label }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px">
+                <sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.click }}" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;opacity:{{ c.op }};filter:{{ c.fx }};cursor:{{ c.cur }};transition:transform 80ms steps(2)" style-hover="transform:translateY(-3px)" style-active="transform:translateY(1px)"><img src="{{ c.src }}" style="width:{{ c.iw }};height:{{ c.ih }};pointer-events:none"></div></sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="position:absolute;left:14px;bottom:14px;z-index:3">
+          <div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ resetSnow }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">↺ reset</div></div>
+        </div>
+        <div style="position:absolute;right:14px;bottom:14px;z-index:3">
+          <div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ closePop }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0573E;box-shadow:inset 0 3px 0 #E07F68,inset 0 -4px 0 #8E3A2A;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">done ▶</div></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ finOn }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ finClick }}" style="position:absolute;inset:0;z-index:24;cursor:pointer;user-select:none">
+        <sc-for list="{{ finSparks }}" as="k" hint-placeholder-count="0"><div style="position:absolute;left:{{ k.l }};top:{{ k.t }};width:8px;height:8px;background:{{ k.c }};--dx:{{ k.dx }};--dy:{{ k.dy }};animation:spk 900ms cubic-bezier(.2,.7,.4,1) {{ k.dl }} both;pointer-events:none"></div></sc-for>
+        <div style="position:absolute;left:0;right:0;top:{{ finTop }};display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none">
+          <div style="font-family:'DotGothic16',sans-serif;font-size:28px;line-height:1;color:#FFE38A;text-shadow:0 3px 0 #1E1424,3px 0 0 #1E1424,-3px 0 0 #1E1424,0 -3px 0 #1E1424;animation:tadaTxt 600ms cubic-bezier(.34,1.56,.64,1) {{ finDelay }} both">{{ finTxt }}</div>
+          <div style="font-family:'DotGothic16',sans-serif;font-size:19px;line-height:1.05;color:#FFE4B8;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7);animation:bob 900ms steps(2) infinite">{{ finSub }}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ endArrowOn }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ endHov }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:52px;bottom:24px;z-index:6;pointer-events:none;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;color:#FFE4B8;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424;animation:fadein 160ms ease-out both">end the party</div></sc-if>
+      <div style="position:absolute;right:6px;bottom:6px;z-index:6;padding:10px;cursor:pointer;user-select:none" style-hover="filter:brightness(1.25)" onClick="{{ goEnd }}" onMouseEnter="{{ endEnter }}" onMouseLeave="{{ endLeave }}"><img src="assets/arrow.png?v=2" style="width:24px;height:39px;filter:drop-shadow(0 3px 0 rgba(20,8,16,.45)) drop-shadow(0 0 8px rgba(255,214,150,.5));animation:nudgeR 900ms steps(2) infinite"></div>
+    </sc-if>
+
+      <sc-if value="{{ confirmOn }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:45;background:rgba(14,9,24,.6);display:flex;align-items:center;justify-content:center;animation:fadein 400ms ease-out both" onClick="{{ cancelEnd }}">
+          <div style="padding:4px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));animation:popin 600ms cubic-bezier(.34,1.56,.64,1) both" onClick="{{ stop }}">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 28px 20px;background:#FBEFD0;box-shadow:inset 0 4px 0 #FFF8E6,inset 0 -5px 0 #E2C892;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">
+              <div style="font-family:'DotGothic16',sans-serif;font-size:23px;line-height:1;color:#5B3A29">{{ confirmTitle }}</div>
+              <div style="display:flex;gap:12px"><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ cancelEnd }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">{{ confirmNo }}</div></div><div style="padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ confirmEndYes }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:5px 12px 7px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#C0573E;box-shadow:inset 0 3px 0 #E07F68,inset 0 -4px 0 #8E3A2A;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px))">{{ confirmYes }}</div></div></div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    <sc-if value="{{ dragOn }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;z-index:30;pointer-events:none;left:{{ dragL }};top:{{ dragT }};width:{{ dragW }};height:{{ dragH }};background:{{ dragBg }};background-size:{{ dragBs }};background-position:{{ dragBp }};background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))"></div>
+    </sc-if>
+
+    <sc-if value="{{ closeOn }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;right:16px;top:4px;z-index:25;padding:3px;background:#3A2418;clip-path:polygon(0px 10px,2px 10px,2px 6px,4px 6px,4px 4px,6px 4px,6px 2px,10px 2px,10px 0px,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0px calc(100% - 10px));cursor:pointer;user-select:none;transition:transform 80ms steps(2)" style-hover="transform:translateY(-2px);filter:brightness(1.08)" style-active="transform:translateY(1px)" onClick="{{ closePop }}"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DotGothic16',sans-serif;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer;user-select:none;padding:4px 10px 6px;color:#FFF2C8;text-shadow:0 2px 0 #3A2418;background:#7A4E34;box-shadow:inset 0 3px 0 #A2714D,inset 0 -4px 0 #5A3824;clip-path:polygon(0px 8px,2px 8px,2px 4px,4px 4px,4px 2px,8px 2px,8px 0px,calc(100% - 8px) 0px,calc(100% - 8px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 2px) calc(100% - 8px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 8px) calc(100% - 2px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 8px),0px calc(100% - 8px));width:28px;height:28px;box-sizing:border-box;padding:0 0 3px">✕</div></div>
+    </sc-if>
+
+    <div style="position:absolute;inset:0;background:#120C1E;pointer-events:none;z-index:40;opacity:{{ fadeOp }};transition:opacity 800ms steps(8)"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;cyrus&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;forceDecember&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;demo date (december)&quot;}}">
+class Component extends DCLogic {
+  state = this.fresh();
+  fresh() { return { screen: 'boot', bootN: 0, bootPhase: 'menu', now: 0, cx: -112, ox: 28, face: 1, moving: false, goal: null, enterWalk: false, prim: null, pox: 0, popup: null,
+    cocoa: { milk: 0, choco: 0, stir: 0, cream: 0 }, cnotes: [], spoonHeld: null, pouring: false, chunks: [], fire: 0, tosses: [], orns: [], pBatch: 1, pGen: 0, repot: 0, water: 0, aim: null, fin: null, confirm: null, anyOpened: false, fireStruck: false, fireAt: 0, cstep: 1, sm: { balls: 0, ord: [] }, watering: 0, done: {}, judged: {}, fix: {}, bubbles: [], cap: null, fade: false, jumpAt: 0, drag: null, endIn: '', hov: false }; }
+  sqRef = React.createRef(); snowRef = React.createRef(); winRef = React.createRef(); fireRoomRef = React.createRef(); firePopRef = React.createRef(); cocoaRef = React.createRef(); cp = []; swAng = 0;
+  PREP = ['cocoa', 'fire', 'tree', 'cat', 'plant'];
+  SPD = 4; SPD_IN = 5.3; PRIM_RUSH = 7; CX_MAX = 368; PGAP = 100; OGAP = 75;
+  ORN_N = 60; TREE = { l: 50, t: 35, s: 5 }; YARD = { l: 24, t: 56, s: 5, w: 64, h: 68 };
+  PART = { big: [24, 24, 1], mid: [19, 19, 1], small: [15, 15, 1], tophat: [12, 11, 3], scarf: [16, 9, 2], carrot: [8, 5, 2], eyes: [8, 4, 2], buttons: [4, 10, 2], armL: [11, 8, 0], armR: [11, 8, 0], santa: [13, 10, 3], earmuffs: [17, 7, 2], smile: [7, 3, 2], mitL: [6, 5, 2], mitR: [6, 5, 2], broom: [7, 19, 2], holly: [7, 4, 3] };
+  // prim's taste
+  COCOA_MIN = .55; COCOA_MAX = .8; CREAM_VOL = 10; CREAM_MIN = .07; CREAM_MAX = .22; FIRE_MIN = 40; FIRE_STEP = 12.5; ORN_MIN = 5;
+  // snowflakes framing the fire popup: [size 0 huge 31 / 1 large 21 / 2 medium 13 / 3 small 7, x, y (480 space, 4x), melt point (fire fraction)]
+  FLAKES = [[2,84,38,0.125],[1,270,10,0.25],[3,342,86,0.375],[3,114,8,0.5],[3,338,248,0.625],[2,432,426,0.75],[3,248,90,0.875],[1,356,356,1],[3,416,186,0.125],[2,-10,188,0.25],[3,146,118,0.375],[3,224,4,0.5],[3,336,320,0.625],[2,182,92,0.75],[3,104,92,0.875],[3,10,128,1],[3,444,378,0.125],[3,452,238,0.25],[2,354,-4,0.375],[3,432,34,0.5],[3,16,258,0.625],[3,434,156,0.75],[3,332,376,0.875],[0,-10,0,1],[3,78,390,0.125],[2,150,40,0.25],[1,-36,298,0.375],[2,336,148,0.5],[3,4,78,0.625],[3,14,382,0.75],[2,0,420,0.875],[2,430,290,1],[0,358,66,0.125],[3,302,114,0.25],[1,-28,-24,0.125],[2,40,-12,0.5],[3,86,26,0.875],[2,-6,86,0.25],[3,44,90,0.625],[3,78,-2,1],[3,-6,56,0.375],[2,66,70,0.75],[1,420,-28,0.125],[2,394,40,0.5],[3,394,0,0.875],[2,440,72,0.25],[3,372,46,0.625],[3,456,156,1],[3,402,18,0.375],[3,428,78,0.75],[2,-16,378,0.125],[1,-2,424,0.5],[3,42,406,0.875],[2,66,436,0.25],[3,-4,358,0.625],[3,114,456,1],[3,38,368,0.375],[3,0,462,0.75],[2,386,430,0.125],[1,424,362,0.5],[3,362,452,0.875],[2,442,334,0.25],[3,418,358,0.625],[3,330,456,1],[3,406,406,0.375],[3,454,456,0.75]];
+  MILK_MAX = 75; LIQ_MAX = 85;
+
+  componentDidMount() {
+    this.preload = ['assets/xmas/cyrus_xmas.png', 'assets/xmas/cyrus_jump_xmas.png', 'assets/xmas/prim_xmas.png', 'assets/xmas/plant_xmas.png', 'assets/xmas/plant_xmas_wilt.png', 'assets/xmas/plant_wilt.png', 'assets/xmas/tree.png?v=2', 'assets/xmas/gifts.png?v=2', 'assets/xmas/fireplace.png', 'assets/xmas/fireplace_logs.png', 'assets/xmas/stockings.png'].map(src => { const im = new Image(); im.src = src; im.decode && im.decode().catch(() => {}); return im; });
+    this.tick = setInterval(this.step, 60);
+    this.stepT = setInterval(this.stepWatch, 260);
+    window.addEventListener('keydown', this.onKey); window.addEventListener('keyup', this.onKey);
+    window.addEventListener('pointermove', this.onMove); window.addEventListener('pointerup', this.onUp);
+    this.loadMasks(); this.initSnow(); this.initFire(); this.startBoot('menu');
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick); clearInterval(this.stepT); clearTimeout(this.bt); clearInterval(this.pourT); clearInterval(this.cocoaT); cancelAnimationFrame(this.sraf); cancelAnimationFrame(this.fraf);
+    window.removeEventListener('keydown', this.onKey); window.removeEventListener('keyup', this.onKey);
+    window.removeEventListener('pointermove', this.onMove); window.removeEventListener('pointerup', this.onUp);
+  }
+
+  // ---- sound ----
+  sfx = (f, d = .05, type = 'square', vol = .035, slide = 0) => { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; this.sctx = this.sctx || new AC(); const c = this.sctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} };
+  snd = (name, fb) => { try { if (window.bdapSfx && window.bdapSfx(name) !== false) return; } catch (e) {} if (fb) fb(); };
+  pop = () => this.snd('click', () => this.sfx(660, .08, 'triangle', .04, 1.5));
+  chime = () => [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => this.sfx(f, .18, 'triangle', .05), i * 90));
+  stepWatch = () => { const st = this.state, p = st.screen === 'inside' ? st.cx : st.screen === 'outside' ? st.ox : null; if (p != null && this.lastP != null && Math.abs(p - this.lastP) >= 4 && !st.popup) this.snd(st.screen === 'outside' ? 'step_snow' : 'step_wood'); this.lastP = p; };
+
+  // ---- boot / end terminal ----
+  menuLines = () => ['> initializing...', '', '> hello ' + (this.props.name ?? 'cyrus') + '!', '> pick a chapter:'];
+  storyLines = () => {
+    const d = new Date(), dec = (this.props.forceDecember ?? !/[?&]realdate/.test(location.search)) || d.getMonth() === 11;
+    this.bootOk = dec;
+    return dec ? ['> loading chapter 2...', '', '> prim is out of town right now...', '> prepare the cabin before', '  she comes back!']
+      : ['> loading chapter 2...', '', "> it's not december yet...", '> come back in december :)'];
+  };
+  endLines = () => ["> ...and that's the end!", '', '> merry christmas, ' + (this.props.name ?? 'cyrus'), '', '> replay? y/n'];
+  startBoot = (phase) => {
+    clearTimeout(this.bt);
+    this.bootFull = (phase === 'menu' ? this.menuLines() : phase === 'end' ? this.endLines() : this.storyLines()).join('\n');
+    if (phase !== 'story') this.bootOk = phase === 'menu' ? false : this.bootOk;
+    this.setState({ bootN: 0, bootPhase: phase, endIn: '' });
+    const step = () => { const n = this.state.bootN; if (n >= this.bootFull.length) return; const ch = this.bootFull[n];
+      if (ch !== ' ' && ch !== '\n') this.snd('type', () => { if (n % 2 === 0) this.sfx(1200 + Math.random() * 200, .015, 'square', .012); });
+      this.setState({ bootN: n + 1 }); this.bt = setTimeout(step, ch === '\n' ? 420 : ch === '.' ? 160 : 42); };
+    this.bt = setTimeout(step, 500);
+  };
+  bootDone = () => !!this.bootFull && this.state.bootN >= this.bootFull.length;
+  pickCh = (n) => { if (this.state.bootPhase !== 'menu' || !this.bootDone()) return; this.pop();
+    if (n === 1) { location.href = 'bdap Game.dc.html'; return; }
+    this.startBoot('story'); };
+  onKey = (e) => {
+    const st = this.state;
+    if (st.screen === 'boot' && e.type === 'keydown') {
+      if (st.bootPhase === 'menu' && (e.key === '1' || e.key === '2')) return this.pickCh(+e.key);
+      if (st.bootPhase === 'end' && this.bootDone()) {
+        if (/^[a-z]$/i.test(e.key)) { if (!st.endIn) this.setState({ endIn: e.key.toLowerCase() }); }
+        else if (e.key === 'Backspace') { e.preventDefault(); this.setState({ endIn: '' }); }
+        else if (e.key === 'Enter' && st.endIn === 'y') this.replay();
+      }
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    this.keys = this.keys || {}; this.keys[e.key] = e.type === 'keydown'; e.preventDefault();
+  };
+  replay = () => { this.setState({ ...this.fresh(), screen: 'boot' }); this.startBoot('story'); };
+
+  // ---- scenes ----
+  fadeTo = (screen, extra) => {
+    this.setState({ fade: true }); clearTimeout(this.ft);
+    this.ft = setTimeout(() => { const pr = this.state.prim;
+      const base = { screen, popup: null, goal: null, moving: false, face: 1 };
+      if (screen === 'inside') Object.assign(base, { cx: -112, enterWalk: true, prim: pr ? { ...pr, x: -230, phase: 'follow' } : null });
+      if (screen === 'outside') Object.assign(base, { ox: this.state.screen === 'inside' ? (pr ? 158 + this.OGAP : 158) : -84, pox: 158, outGoal: this.state.screen === 'inside' ? null : 28 });
+      this.setState({ ...base, ...(extra || {}) }); setTimeout(() => this.setState({ fade: false }), 250); }, 850);
+  };
+  step = () => {
+    const st = this.state, now = performance.now(), upd = { now };
+    this.keys = this.keys || {};
+    const dir = (this.keys.ArrowRight ? 1 : 0) - (this.keys.ArrowLeft ? 1 : 0);
+    const free = !st.popup && !st.fade && !st.cut;
+    if (st.bubbles.length && st.bubbles.some(b => now - b.at > 2400)) upd.bubbles = st.bubbles.filter(b => now - b.at <= 2400);
+    if (st.screen === 'inside') {
+      if (st.prim && st.prim.phase === 'enter') {
+        const tgt = st.cx - this.PGAP, nx = st.prim.x + this.SPD_IN;
+        if (nx >= tgt) { upd.prim = { ...st.prim, x: tgt, phase: 'jump', mv: false, dir: 1 }; upd.jumpAt = now; upd.face = -1; this.sfx(523, .1, 'triangle', .05); setTimeout(() => this.sfx(659, .1, 'triangle', .05), 110);
+          setTimeout(() => this.bubble(['cy', 'prim'], 'heart'), 1100);
+          setTimeout(() => { this.setState(s => ({ cut: false, prim: { ...s.prim, phase: 'follow' } })); this.say('prim is home'); }, 2600); }
+        else upd.prim = { ...st.prim, x: nx, mv: true, dir: 1 };
+      } else if (st.goal != null && !st.popup) {
+        const d = st.goal - st.cx;
+        if (Math.abs(d) <= this.SPD_IN) { upd.cx = st.goal; upd.goal = null; upd.moving = false; upd.face = st.goalFace; const fn = this.goalFn; this.goalFn = null; setTimeout(() => fn && fn(), 120); }
+        else { upd.cx = st.cx + Math.sign(d) * this.SPD_IN; upd.face = Math.sign(d); upd.moving = true; }
+      } else if (st.enterWalk && !st.fade) {
+        const et = st.prim ? 140 : 40, nx = Math.min(et, st.cx + this.SPD_IN); upd.cx = nx; upd.face = 1; upd.moving = nx < et; if (nx >= et) upd.enterWalk = false;
+      } else if (free && dir && !st.enterWalk) {
+        upd.cx = Math.max(st.prim ? this.PGAP : 0, Math.min(this.CX_MAX, st.cx + dir * this.SPD_IN)); upd.face = dir; upd.moving = true;
+      } else if (st.moving) upd.moving = false;
+      this.follow(st, upd, upd.cx ?? st.cx, 'x', this.PGAP, this.SPD_IN, 0, this.CX_MAX);
+    } else if (st.screen === 'outside') {
+      if (st.walkDoor && !st.fade) {
+        const d = 158 - st.ox;
+        if (Math.abs(d) <= this.SPD) { upd.ox = 158; upd.walkDoor = false; upd.moving = false; this.fadeTo('inside'); }
+        else { upd.ox = st.ox + Math.sign(d) * this.SPD; upd.face = Math.sign(d); upd.moving = true; }
+      } else if (st.outGoal != null && !st.fade) {
+        const d = st.outGoal - st.ox;
+        if (Math.abs(d) <= this.SPD) { upd.ox = st.outGoal; upd.outGoal = null; upd.moving = false; if (st.outFace) upd.face = st.outFace; const fn = this.goalFn; this.goalFn = null; setTimeout(() => fn && fn(), 120); }
+        else { upd.ox = st.ox + Math.sign(d) * this.SPD; upd.face = Math.sign(d); upd.moving = true; }
+      } else if (free && dir) { upd.ox = Math.max(st.prim ? this.OGAP : 0, Math.min(396, st.ox + dir * this.SPD)); upd.face = dir; upd.moving = true; }
+      else if (st.moving) upd.moving = false;
+      if (st.prim) {
+        if (st.walkDoor) { const d = 158 - st.pox; upd.pox = Math.abs(d) <= this.PRIM_RUSH ? 158 : st.pox + Math.sign(d) * this.PRIM_RUSH; upd.prim = { ...st.prim, mv: Math.abs(d) > 1, dir: Math.sign(d) || 1 }; }
+        else this.follow(st, upd, upd.ox ?? st.ox, 'pox', this.OGAP, this.SPD, 0, 396);
+      }
+    }
+    this.setState(upd);
+  };
+  DELAY = 5;
+  follow = (st, upd, lead, key, gap, spd, lo, hi) => {
+    const p = upd.prim || st.prim; if (!p || p.phase !== 'follow' || st.fade) { this.trail = null; return; }
+    const cur = key === 'x' ? p.x : (st.pox ?? lead - gap);
+    // breadcrumb trail (ch.1): record the leader's x every tick, prim walks to where cyrus was DELAY ticks ago
+    if (!this.trail || this.trailScreen !== st.screen) { this.trail = []; this.trailScreen = st.screen; }
+    this.trail.push(lead); if (this.trail.length > this.DELAY + 1) this.trail.shift();
+    let tgt = this.trail[0] - gap; if (tgt > lead - gap) tgt = lead - gap;
+    const d = tgt - cur;
+    let nx = Math.abs(d) <= 1 ? tgt : cur + Math.sign(d) * Math.min(spd, Math.abs(d)); if (nx > lead - gap) nx = lead - gap;
+    const mv = Math.abs(nx - cur) > .5;
+    const np = { ...p, mv, dir: mv ? Math.sign(nx - cur) : (p.dir || 1) };
+    if (key === 'x') np.x = nx; else upd.pox = nx;
+    upd.prim = np;
+  };
+  walkThen = (tx, face, fn) => {
+    const st = this.state; if (st.popup || st.screen !== 'inside' || st.cut || st.enterWalk || st.fade) return;
+    this.goalFn = fn; this.setState({ goal: Math.max(st.prim ? this.PGAP : 0, Math.min(this.CX_MAX, tx)), goalFace: face });
+  };
+  walkOut = (tx, face, fn) => { const st = this.state; if (st.popup || st.fade || st.walkDoor) return; this.goalFn = fn; this.setState({ outGoal: tx, outFace: face }); };
+  say = (t) => { this.setState({ cap: { t, at: performance.now() } }); let i = 0; clearInterval(this.capT); this.capT = setInterval(() => { if (++i > t.length) return clearInterval(this.capT); if (t[i - 1] !== ' ' && i % 2) this.sfx(700 + Math.random() * 120, .025, 'square', .012); }, 45); };
+  bubble = (who, kind) => { const at = performance.now(); this.setState(s => ({ bubbles: s.bubbles.filter(b => !who.includes(b.who)).concat(who.map(w => ({ who: w, kind, at }))) })); if (kind === 'heart') { this.sfx(880, .08, 'triangle', .04, 1.3); setTimeout(() => this.sfx(1175, .1, 'triangle', .035), 90); } else { this.sfx(220, .12, 'square', .03, .8); setTimeout(() => this.sfx(180, .14, 'square', .03, .8), 120); } };
+
+  // ---- quests ----
+  makeOk = { cocoa: (st) => st.cocoa.milk + st.cocoa.choco > 0, fire: (st) => st.fire > 0, tree: (st) => st.orns.length > 0, plant: (st) => !!st.done.plant, cat: (st) => !!st.done.cat, snow: (st) => st.sm.balls > 0 };
+  creamShare = (c) => { const v = (c.cream || 0) * this.CREAM_VOL, t = c.milk + c.choco + v; return t ? v / t : 0; };
+  cocoaPct = (c) => { const v = (c.cream || 0) * this.CREAM_VOL, t = c.milk + c.choco + v; if (!t) return [0, 0, 0]; const m = Math.round(c.milk / t * 100), cr = Math.round(v / t * 100); return [m, 100 - m - cr, cr]; };
+  verdict = (key, st) => {
+    if (key === 'cocoa') { const tot = st.cocoa.milk + st.cocoa.choco; if (!tot) return [false, 'the mug is empty... prim could drink some hot cocoa...']; const r = st.cocoa.choco / tot; if (st.cocoa.choco > 0 && st.cocoa.stir < .6) return [false, "it's all lumpy... go stir the cocoa!"];
+      if (r < this.COCOA_MIN) return [false, "not enough chocolate... go remake the cocoa!"]; if (r > this.COCOA_MAX) return [false, "too bitter... go remake the cocoa!"];
+      const cr = this.creamShare(st.cocoa); return cr < this.CREAM_MIN ? [false, "needs more whipped cream... go add some!"] : cr > this.CREAM_MAX ? [false, "too much cream... go remake the cocoa!"] : [true, 'prim loves the cocoa!']; }
+    if (key === 'fire') return st.fire >= this.FIRE_MIN ? [true, 'prim feels warm!'] : [false, 'prim is cold... go add more fire!'];
+    if (key === 'tree') return st.orns.length >= this.ORN_MIN ? [true, 'prim loves the tree!'] : [false, 'so empty... go hang more ornaments!'];
+    if (key === 'cat') return st.done.cat ? [true, 'catto is festive!'] : [false, 'catto looks cold... go give it a hat!'];
+    if (key === 'plant') return st.done.plant ? [true, 'the succulent looks healthy'] : [false, 'the succulent is dead... go revive it!'];
+    return [true, 'the best snowman ever!'];
+  };
+  judge = (key) => {
+    const st = this.state, [ok, line] = this.verdict(key, st);
+    if (key === 'cocoa') { const c = st.cocoa, tot = c.milk + c.choco, mp = tot ? Math.round(c.milk / tot * 100) : 0; const r = tot ? c.choco / tot : 0; const [pm, pc, pk] = this.cocoaPct(c), cs = this.creamShare(c); const t = !tot ? '' : c.choco > 0 && c.stir < .6 ? 'lumpy' : ok ? 'perfect (' + pm + '/' + pc + '/' + pk + ')' : r < this.COCOA_MIN ? 'not enough chocolate (chocolate ' + pc + '%)' : r > this.COCOA_MAX ? 'too bitter (chocolate ' + pc + '%)' : cs < this.CREAM_MIN ? 'needs more cream (cream ' + pk + '%)' : 'too much cream (cream ' + pk + '%)'; if (t) this.setState(s => ({ cnotes: s.cnotes.concat({ t, col: ok ? '#3F7A4A' : '#B03A48' }) })); }
+    this.bubble(['prim'], ok ? 'heart' : 'squiggle'); this.say(line); if (!this.state.shown) this.setState({ shown: true });
+    this.setState(s => ({ judged: { ...s.judged, [key]: ok }, fix: { ...s.fix, [key]: !ok } }));
+  };
+  openPop = (key) => { this.pop(); this.twM = {}; const st = this.state, c = st.cocoa; clearTimeout(this.c5T); this.setState({ popup: key, cap: null, fin: null, aim: null, anyOpened: true, fixing: !!st.fix[key], ...(key === 'cocoa' ? { cstep: !c.milk ? 1 : !c.choco ? 2 : !c.stir ? 3 : 5 } : {}), ...(key === 'fire' ? { fireAt: performance.now(), fireStruck: st.fire > 0 } : {}), ...(key === 'tree' ? { shots: st.orns.length, pBatch: Math.max(1, Math.ceil(st.orns.length / this.PRES.length)), pGen: (st.pGen || 0) + 1, pDelay: 1300 } : {}), ...(key === 'plant' ? { plantAt: performance.now() } : {}) }); this.treeFinQ = false; if (key === 'tree') this.thuds(1300); if (key === 'fire' && st.fire >= 100) this.finish('fire'); };
+  thuds = (base) => { for (let k = 0; k < this.PRES.length; k++) setTimeout(() => { if (this.state.popup === 'tree') this.sfx(180 + k * 12, .07, 'triangle', .035, .7); }, base + 570 + k * 150); };
+  FIN_WAIT = 2500;
+  finish = (key) => { setTimeout(() => { if (this.state.popup !== key) return; const at = performance.now(); this.twM.fin = null; this.setState({ fin: { key, at } });
+    setTimeout(() => { const f = this.state.fin; if (!f || f.at !== at || this.state.popup !== key) return; this.sfx(523, .1, 'triangle', .05); setTimeout(() => this.sfx(659, .1, 'triangle', .05), 120); setTimeout(() => this.sfx(988, .16, 'triangle', .05), 240); }, this.FIN_WAIT); }, 0); };
+  item = (key) => () => {
+    const st = this.state, at = { cocoa: [170, 1], fire: [250, -1], tree: [120, -1], plant: [200, 1], cat: [296, 1] }[key];
+    this.walkThen(at[0], at[1], () => {
+      const s = this.state;
+      if (!s.prim || s.prim.phase !== 'follow' || s.fix[key]) this.openPop(key);
+      else setTimeout(() => this.judge(key), 250);
+    });
+  };
+  closePop = () => {
+    const st = this.state, key = st.popup; if (!key) return;
+    this.stopPour(); this.pop(); this.fall = null;
+    this.tf = { fly: [], parts: [] }; clearTimeout(this.c5T);
+    const ok = this.makeOk[key](st), done = ok ? { ...st.done, [key]: 1 } : st.done;
+    this.setState({ popup: null, done, chunks: [], tosses: [], drag: null, aim: null, fin: null });
+    if (key === 'snow') { if (ok) { setTimeout(() => this.bubble(['cy', 'prim'], 'heart'), 300); setTimeout(() => this.say('the best snowman ever!'), 300); } return; }
+    if (st.prim && st.prim.phase === 'follow') { setTimeout(() => this.judge(key), 400); return; }
+    if (ok) setTimeout(() => this.bubble(['cy'], 'heart'), 200);
+  };
+  askPrim = () => { const s = this.state; if (s.prim || s.cut || s.popup || s.fade) return; this.pop(); this.setState({ confirm: 'prim' }); };
+  prepDone = () => { const s = this.state; if (s.prim || s.cut || s.popup || s.fade) return; this.pop(); this.setState({ cut: true, goal: null, confirm: null }); setTimeout(() => this.say('...is that the door?'), 1600); setTimeout(this.primArrives, 4200); };
+  primArrives = () => { if (this.state.screen !== 'inside') { this.setState({ cut: false, prim: { x: 0, phase: 'follow' } }); return; } this.setState({ face: -1, moving: false, goal: null, cx: Math.max(this.state.cx, 180), prim: { x: -120, phase: 'enter', dir: 1 } }); this.sfx(392, .08, 'triangle', .04); };
+  waterDown = (e) => { e.preventDefault(); const s = this.state; if (s.done.plant || this.waterT || s.repot !== 2 || s.fin) return;
+    this.setState({ watering: 1 }); this.snd('pour', () => this.sfx(500, .4, 'triangle', .02, .6));
+    const stop = () => { clearInterval(this.waterT); this.waterT = null; window.removeEventListener('pointerup', stop); this.setState({ watering: 0 }); };
+    window.addEventListener('pointerup', stop);
+    this.waterT = setInterval(() => { const w = Math.min(100, (this.state.water || 0) + 2); this.setState({ water: w }); if (w >= 100) { stop(); this.setState(x => ({ done: { ...x.done, plant: 1 } })); this.finish('plant'); } }, 40); };
+
+  // cocoa
+  pourDown = (e) => { e.preventDefault(); if (this.pourT) return; this.setState({ pouring: true }); this.snd('pour');
+    this.pourT = setInterval(() => { const c = this.state.cocoa; if (c.milk >= this.MILK_MAX || c.milk + c.choco >= this.LIQ_MAX) return this.stopPour(); this.setState({ cocoa: { ...c, milk: Math.min(this.MILK_MAX, this.LIQ_MAX - c.choco, c.milk + .8), stir: c.stir * .985 } }); }, 60); };
+  stopPour = () => { clearInterval(this.pourT); this.pourT = null; if (this.state.pouring) this.setState({ pouring: false }); };
+  addChoco = () => { const c = this.state.cocoa; if (this.state.fin) return; if (c.milk + c.choco + this.cp.filter(p => p.k === 'chunk').length * 8 >= this.LIQ_MAX) return; this.sfx(520, .05, 'square', .02);
+    this.cp.push({ k: 'chunk', x: 73 + Math.random() * 3, y: 32, vx: -.26 - Math.random() * .1, vy: -.95 }); };
+  chunkIn = () => { this.snd('drop', () => this.sfx(180, .08, 'triangle', .05, .6)); this.setState(s => ({ cocoa: { ...s.cocoa, choco: Math.min(this.LIQ_MAX - s.cocoa.milk, s.cocoa.choco + 8), stir: s.cocoa.stir * .8 } })); };
+  emptyMug = () => { if (this.state.fin) return; this.sfx(300, .2, 'triangle', .03, .5); this.cp = []; clearTimeout(this.c5T); this.twM = {}; this.setState({ cstep: 1, cocoa: { milk: 0, choco: 0, stir: 0, cream: 0 } }); };
+  addCream = () => { const st = this.state; if (st.fin || this.cp.some(p => p.k === 'cream') || st.cocoa.cream >= 3) return; this.snd('cream', () => this.sfx(300, .25, 'sawtooth', .012, 2.2));
+    this.cp.push({ k: 'cream', x: 90, y: 25, vx: -.45, vy: -1.15 }); };
+  creamIn = () => { this.sfx(220, .1, 'triangle', .04, .7); this.setState(s => ({ cocoa: { ...s.cocoa, cream: Math.min(3, (s.cocoa.cream || 0) + 1) } })); };
+  cocoaDone = () => { const st = this.state; if (st.fin || st.popup !== 'cocoa') return; this.pop(); this.finish('cocoa'); };
+  cAdvance = () => { return; const st = this.state; if (st.popup !== 'cocoa' || st.fin || st.pouring || this.stirring || this.ptrDn || this.cp.some(p => p.k === 'chunk' || p.k === 'cream')) return; const c = st.cocoa, idle = performance.now() - (this.lastAct || 0);
+    const nx = st.cstep === 1 && c.milk > 0 && idle > 2600 ? 2 : st.cstep === 2 && c.choco > 0 && idle > 2600 ? 3 : st.cstep === 3 && c.stir > .05 && idle > 2600 ? 5 : 0;
+    if (nx) { this.pop(); this.lastAct = performance.now(); this.setState({ cstep: nx }); } };
+  cNext = () => { const st = this.state; if (st.cstep === 1 && st.cocoa.milk > 0) { this.stopPour(); this.pop(); this.setState({ cstep: 2 }); } else if (st.cstep === 2 && st.cocoa.choco > 0 && !this.cp.some(p => p.k === 'chunk')) { this.pop(); this.setState({ cstep: 3 }); } };
+  stirClickOld = () => { const c = this.state.cocoa; if (this.state.cstep < 3 || c.stir >= 1 || !(c.milk + c.choco)) return; this.spin = 24; if (this.state.cstep === 3) setTimeout(() => { this.pop(); this.setState({ cstep: 4 }); }, 420); };
+  mixHex = (a, b, k) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join(''); };
+  drawCocoa = () => {
+    this.cAdvance();
+        const cv = this.cocoaRef.current; if (!cv) return; const x = cv.getContext('2d'), st = this.state, c = st.cocoa, M = this.mixHex;
+    const R = (col, a, b, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), w, h); };
+    const OUT = '#2A1A20', GL = '#CFE3FA', MILK = '#F6EEE4', CHOC = '#4A2416';
+    x.clearRect(0, 0, 120, 120); const C = (a, b, w = 1, h = 1) => x.clearRect(Math.round(a), Math.round(b), w, h);
+    x.globalAlpha = .3; R('#000', 42, 96, 50, 2); x.globalAlpha = 1;
+    const L = 46, RR = 85, TOP = 51, BOT = 95, IL = 48, IR = 83, CX = 65.5;
+    R(OUT, 86, 58, 10, 28); R('#BFD6F2', 86, 59, 9, 26); R(OUT, 86, 61, 7, 22); R('#2A2E48', 86, 62, 6, 20);
+    R('#2A2E48', IL - 1, TOP, IR - IL + 3, BOT - TOP); x.globalAlpha = .18; R('#AAC8F0', IL, TOP, IR - IL + 1, 42); x.globalAlpha = 1;
+    const tot = c.milk + c.choco, lvl = Math.round(40 * tot / 100), surf = 93 - lvl, r = tot ? c.choco / tot : 0, mixed = r * 1.35 < .5 ? M(MILK, '#C89068', r * 2.7) : M('#C89068', CHOC, r * 2.7 - 1), fc = tot ? c.choco / tot : 0;
+    this.cSurf = tot ? surf : 92;
+    let topCol = MILK;
+    for (let y = surf; y <= 92; y++) { const f = (92 - y + .5) / Math.max(1, lvl), base = f < fc ? CHOC : MILK, edge = Math.max(0, 1 - Math.abs(f - fc) / .12) * .5; const col = M(M(base, mixed, edge), mixed, c.stir); R(col, IL, y, IR - IL + 1, 1); R(M(col, '#000000', .18), IL, y, 2, 1); R(M(col, '#000000', .22), IR - 2, y, 3, 1); if (y === surf) topCol = col; }
+    if (tot > 0) { const sc = M(topCol, '#FFFFFF', .16); for (let dy = -2; dy <= 1; dy++) { const hw = 17.5 * Math.sqrt(Math.max(0, 1 - (dy / 2.2) ** 2)); R(dy < 0 ? M(sc, '#FFFFFF', .08) : sc, CX - hw, surf + dy, Math.round(hw * 2), 1); }
+      if (c.choco > 0 && (c.stir < 1 || this.stirring)) { const sw = M(c.choco > c.milk ? MILK : CHOC, topCol, .45 + c.stir * .5); for (let arm = 0; arm < 2; arm++) for (let k = 0; k < 9; k++) { const a = this.swAng + arm * Math.PI + k * .55, rr = 2 + k * 1.7; R(sw, CX + Math.cos(a) * rr, surf + Math.sin(a) * rr * .14, 1, 1); } } }
+    if (st.pouring && !st.fin) { const sy = Math.min(surf, 92); R('#FFFFFF', 48, 30, 2, sy - 30); R('#E2D6C8', 50, 30, 1, sy - 30); if (Math.random() < .5) this.cp.push({ k: 'drop', x: 49, y: sy - 1, vx: Math.random() * 1.2 - .4, vy: -.6 - Math.random() * .8, col: '#FFFFFF' }); }
+    if (this.stirring && st.overMug && tot > 0 && !st.fin) { const sx = this.spoonX ?? 65, sy = Math.min(90, surf + 5); for (let i = 0; i < 44; i++) { const px = sx + i * .3, py = sy - i; if (py < surf - 1 || i > 3) { R(OUT, px - 1, py, 3, 1); R('#D8D8E8', px, py, 1, 1); } } R(OUT, sx - 2, sy - 1, 5, 3); R('#C8C8D8', sx - 1, sy, 3, 1); }
+    R(OUT, L, TOP, 1, BOT - TOP - 2); R(OUT, RR, TOP, 1, BOT - TOP - 2); R(OUT, L + 1, BOT - 2, 1, 2); R(OUT, RR - 1, BOT - 2, 1, 2); R(OUT, L + 2, BOT, RR - L - 3, 1); R(GL, L + 1, TOP + 2, 1, BOT - TOP - 4); R(GL, RR - 1, TOP + 2, 1, BOT - TOP - 4);
+    C(L, BOT - 2, 1, 3); C(RR, BOT - 2, 1, 3); C(L + 1, BOT, 1, 1); C(RR - 1, BOT, 1, 1);
+    R('#B8D0EE', L + 2, 93, RR - L - 3, 2);
+    x.globalAlpha = .55; R('#FFFFFF', L + 3, TOP + 6, 1, 32); x.globalAlpha = .35; R('#FFFFFF', L + 5, TOP + 9, 1, 10); R('#FFFFFF', RR - 4, TOP + 12, 1, 22); x.globalAlpha = 1;
+    for (let X = L; X <= RR; X++) { const dx = X - CX, v = 1 - (dx / 20) ** 2; if (v < 0) continue; const h = 2.4 * Math.sqrt(v); R(OUT, X, Math.round(TOP - h), 1, 1); R('#EAF4FF', X, Math.round(TOP + h), 1, 1); }
+    if (c.cream) { const CR = ['#FFFFFF', '#F7F1EA', '#EDE2D6'], base = (c.cream - 1) * 3, rowsC = [...Array(base).fill([16, 1]), [16, 0], [15, 1], [13, 1], [11, 2], [9, 2], [6, 0], [3, 1], [1, 0]]; rowsC.forEach(([hw, sh], i) => { const yy = surf - 1 - i; R(OUT, CX - hw - 1, yy, 1, 1); R(OUT, CX + hw, yy, 1, 1); R(CR[0], CX - hw, yy, hw * 2, 1); R(CR[2], CX + hw - 3, yy, 3, 1); if (sh) R(CR[1], CX - hw + 2, yy, 3, 1); }); const o = base; R(OUT, CX - 1, surf - 9 - o, 2, 1); R('#D8434E', CX - 4, surf - 6 - o, 2, 1); R('#3FA06A', CX + 3, surf - 4 - o, 2, 1); R('#FFD34A', CX - 7, surf - 3 - o, 2, 1); }
+    this.cp = this.cp.filter(p => { p.vy += p.k === 'chunk' || p.k === 'cream' ? .05 : .1; p.x += p.vx; p.y += p.vy;
+      if (p.k === 'cream') { if (p.vy > 0 && p.x > IL && p.x < IR && p.y >= this.cSurf - 4) { this.creamIn(); return false; } R(OUT, p.x - 3, p.y - 2, 7, 5); R('#FFFFFF', p.x - 2, p.y - 1, 5, 3); return p.y < 120; }
+      if (p.k === 'chunk') { if (p.vy > 0 && p.x > IL && p.x < IR && p.y >= this.cSurf - 1) { for (let i = 0; i < 5; i++) this.cp.push({ k: 'drop', x: p.x, y: this.cSurf - 1, vx: Math.random() * 1.4 - .7, vy: -.6 - Math.random(), col: M(topCol, '#FFFFFF', .2) }); this.chunkIn(); return false; } R(OUT, p.x - 2, p.y - 1, 5, 4); R('#7A4430', p.x - 1, p.y, 3, 2); R('#9A5A40', p.x - 1, p.y, 1, 1); return p.y < 120; }
+      if (p.vy > 0 && p.y > this.cSurf) return false; R(p.col, p.x, p.y, 1, 1); return true; });
+  };
+  stirDown = (e) => { e.preventDefault(); e.stopPropagation(); const st = this.state; if (st.fin) return; const p = this.pt(e); this.stirring = true; this.lastSX = p.x; this.sfx(900, .03, 'triangle', .02, 1.2); this.setState({ spoonHeld: { x: p.x, y: p.y } }); };
+  // fire
+  strike = () => { if (!this.state.fireStruck) this.setState({ fireStruck: true }); if (this.state.fire + this.state.tosses.length * this.FIRE_STEP >= 100) return; const id = Math.random(); this.snd('match', () => this.sfx(1800, .06, 'sawtooth', .015, .3));
+    this.setState(s => ({ tosses: s.tosses.concat({ id }) })); setTimeout(() => { this.sfx(140, .2, 'sawtooth', .02, 1.8); this.setState(s => ({ fire: Math.min(100, s.fire + this.FIRE_STEP), tosses: s.tosses.filter(t => t.id !== id) }), () => { if (this.state.fire >= 100 && !this.state.tosses.length && !this.state.fin) this.finish('fire'); }); }, 460); };
+  putOut = () => { if (!this.state.fire) return; this.sfx(600, .3, 'sawtooth', .015, .2); this.setState({ fire: 0 }); };
+
+  // ---- drag (ornaments + snowman) ----
+  pt = (e) => { const el = this.sqRef.current; if (!el) return { x: 0, y: 0 }; const r = el.getBoundingClientRect(), k = r.width / 480; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
+  startDrag = (kind, t, idx) => (e) => { e.preventDefault(); e.stopPropagation(); const p = this.pt(e); this.sfx(700, .04, 'triangle', .03, 1.3); this.setState({ drag: { kind, t, idx, x: p.x, y: p.y } }); };
+  onMove = (e) => {
+    const st = this.state;
+    if (st.drag) { const p = this.pt(e); this.setState({ drag: { ...st.drag, x: p.x, y: p.y } }); return; }
+    if (st.aim) { const p = this.pt(e); this.setState({ aim: { ...st.aim, tx: Math.max(0, Math.min(480, p.x)), ty: Math.max(0, Math.min(470, p.y)) } }); return; }
+    if (st.popup === 'cocoa') { const p = this.pt(e), inMug = p.x > 256 && p.x < 412 && p.y > 190 && p.y < 382;
+      if (this.stirring) this.setState({ spoonHeld: { x: p.x, y: p.y } });
+      if (inMug !== !!st.overMug || (inMug && (Math.abs(p.x - (st.mx || 0)) > 2 || Math.abs(p.y - (st.my || 0)) > 2))) this.setState({ overMug: inMug, mx: p.x, my: p.y });
+      if (this.stirring && inMug) { const dx = p.x - (this.lastSX ?? p.x); this.lastSX = p.x; this.spoonX = Math.max(52, Math.min(79, (p.x - 72) / 4)); this.swAng += dx * .05;
+        const c = st.cocoa; if (c.milk + c.choco > 0 && Math.abs(dx) > 0) { const ns = Math.min(1, c.stir + Math.abs(dx) / 1600); if (ns - c.stir > .002) { this.setState({ cocoa: { ...c, stir: ns } }); if (Math.random() < .15) this.snd('stir', () => this.sfx(900 + Math.random() * 300, .02, 'triangle', .012)); }
+          } } }
+  };
+  PRES = [[284, 340, 0], [344, 340, 1], [404, 340, 2], [314, 290, 2], [374, 290, 0], [344, 240, 1]];
+  RANK = [5, 3, 4, 0, 1, 2];
+  tf = { fly: [], parts: [] }; sw = {}; sq = {};
+  burst = (x, y, n, cols) => { for (let i = 0; i < n; i++) this.tf.parts.push({ k: 'spark', x, y, vx: (Math.random() - .5) * 6, vy: -1.5 - Math.random() * 4, g: .28, life: 26 + Math.random() * 14, age: 0, col: cols[i % cols.length] }); };
+  aimDown = (i) => (e) => { e.preventDefault(); e.stopPropagation(); const st = this.state; const nb = st.pBatch || 1; if (st.fin || (st.shots || 0) >= this.PRES.length * nb) return; const [px, py] = this.PRES[this.RANK[(st.shots || 0) - (nb - 1) * this.PRES.length]], p = this.pt(e);
+    this.sfx(700, .04, 'triangle', .03, 1.3); this.setState({ aim: { sx: px + 30, sy: py + 6, tx: p.x, ty: p.y, t: Math.floor(Math.random() * 14) } }); };
+  arc = (a) => { const N = Math.round(26 + Math.hypot(a.tx - a.sx, a.ty - a.sy) / 9), g = .5; return { N, g, vx: (a.tx - a.sx) / N, vy: (a.ty - a.sy) / N - .5 * g * (N - 1) }; };
+  shoot = () => { const a = this.state.aim; if (!a) return; const { N, g, vx, vy } = this.arc(a);
+    this.tf.fly.push({ t: a.t, x: a.sx, y: a.sy, vx, vy, g, k: 0, N, rot: 0, vr: (Math.random() < .5 ? -1 : 1) * (8 + Math.random() * 6), miss: false, op: 1 });
+    this.snd('shoot', () => { this.sfx(420, .06, 'triangle', .04, 1.6); setTimeout(() => this.sfx(760, .08, 'triangle', .03, 1.4), 60); });
+    this.burst(a.sx, a.sy, 6, ['#FFE38A', '#FFFFFF']); this.setState(s => ({ aim: null, treeTaught: true, shots: (s.shots || 0) + 1 })); };
+  stepTree = () => { const P = this.tf, T = this.TREE;
+    P.fly = P.fly.filter(f => { f.k++; f.x += f.vx; f.y += f.vy; f.vy += f.g; f.rot += f.vr; f.vr *= .97;
+      if (f.miss) { if (f.y > 396) { f.y = 396; if (!f.bounced) { f.bounced = true; f.vy = -Math.abs(f.vy) * .35; f.vx *= .5; this.sfx(200, .1, 'triangle', .04, .6); } else { f.vy = 0; f.vx *= .8; } } if (f.bounced) f.op -= .03; return f.op > 0; }
+      if (f.k < f.N) return true;
+      const ox = (f.x - T.l - T.s / 2) / T.s, oy = (f.y - T.t - T.s / 2) / T.s, orns = this.state.orns;
+      const spot = orns.length < this.ORN_N ? this.findSpot(ox, oy, orns) : null;
+      if (spot && !f.snap) { f.snap = { x0: f.x, y0: f.y, x1: T.l + spot.x * T.s + T.s / 2, y1: T.t + spot.y * T.s + T.s / 2, k: 0 }; f.vx = 0; f.vy = 0; f.g = 0; f.vr = 0; f.rot *= .5; }
+      if (f.snap) { const sn = f.snap; sn.k++; const e = Math.min(1, sn.k / 5), ee = 1 - (1 - e) * (1 - e); f.x = sn.x0 + (sn.x1 - sn.x0) * ee; f.y = sn.y0 + (sn.y1 - sn.y0) * ee; f.rot *= .6; if (e < 1) return true; }
+      const hit = !!f.snap;
+      if (!hit) { f.miss = true; f.vy = Math.max(f.vy, 1); this.sfx(1200, .03, 'triangle', .025); return true; }
+      const t = f.t, id = Math.random(); const px = (f.x - T.l - T.s / 2) / T.s, py = (f.y - T.t - T.s / 2) / T.s; this.sw[id] = { a: Math.max(-34, Math.min(34, f.vx * 9 + (Math.random() - .5) * 10)), v: 0 }; this.sq[id] = 1.35;
+      this.burst(f.x, f.y, 12, ['#FFE38A', '#FFFFFF', '#9CC8F0']);
+      this.sfx(988, .06, 'triangle', .035, 1.2); setTimeout(() => this.sfx(1319, .08, 'triangle', .03, 1.2), 90);
+      this.setState(s => ({ orns: s.orns.concat({ t, x: px, y: py, id }) })); return false; });
+    P.parts = P.parts.filter(p => { p.age++; p.x += p.vx; p.y += p.vy; p.vy += p.g; return p.age < p.life && p.y < 520; });
+    for (const k in this.sw) { const w = this.sw[k]; w.v += -.11 * w.a; w.v *= .9; w.a += w.v; if (Math.abs(w.a) < .08 && Math.abs(w.v) < .08) delete this.sw[k]; }
+    for (const k in this.sq) { this.sq[k] += (1 - this.sq[k]) * .18; if (Math.abs(this.sq[k] - 1) < .01) delete this.sq[k]; }
+  };
+  onUp = (e) => {
+    if (this.stirring && this.state.spoonHeld) this.setState({ spoonHeld: null, overMug: false }); this.stirring = false; this.stopPour(); if (this.state.aim) { this.shoot(); return; }
+    const d = this.state.drag; if (!d) return;
+    const p = this.pt(e);
+    if (d.kind === 'cactus') { const ok = Math.abs(p.x - 280) < 90 && p.y > 130 && p.y < 390; this.setState({ drag: null, ...(ok ? { repot: 1 } : {}) }); if (ok) { this.snd('snow_place', () => this.sfx(240, .1, 'triangle', .05, .7)); setTimeout(() => this.sfx(988, .06, 'triangle', .035, 1.2), 120); setTimeout(() => this.setState({ repot: 2 }), 650); } else this.sfx(300, .06, 'triangle', .02, .7); return; }
+    if (d.kind === 'hat') { const ok = Math.hypot(p.x - 174, p.y - 174) < 90; this.setState(s => ({ drag: null, done: { ...s.done, cat: ok ? 1 : 0 } })); if (ok) { this.finish('cat'); this.sfx(988, .06, 'triangle', .035, 1.2); setTimeout(() => this.sfx(1319, .08, 'triangle', .03, 1.2), 90); } else this.sfx(300, .06, 'triangle', .02, .7); return; }
+    if (d.kind === 'orn') {
+      const T = this.TREE, ax = Math.round((p.x - T.l) / T.s - .5), ay = Math.round((p.y - T.t) / T.s - .5);
+      const ok = this.treeHit(ax, ay) || (d.t === 6 && ay >= -2 && ay < 6 && Math.abs(ax - 14) < 5);
+      this.setState(s => { const o = s.orns.slice(); if (d.idx != null) o.splice(d.idx, 1); if (ok) o.push({ t: d.t, x: ax, y: ay }); return { orns: o, drag: null }; });
+      if (ok) this.sfx(988, .06, 'triangle', .035, 1.2); else this.sfx(300, .06, 'triangle', .02, .7);
+    }
+  };
+  loadMasks = () => {
+    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); this.treeMask = { w: img.width, h: img.height, d: x.getImageData(0, 0, img.width, img.height).data }; }; img.src = 'assets/xmas/tree.png?v=2';
+  };
+  colBot = (X) => { this.cbC = this.cbC || {}; if (this.treeMask && this.cbC[X] != null) return this.cbC[X]; let y = 55; while (y > 0 && !this.treeHit(X, y)) y--; if (this.treeMask) this.cbC[X] = y; return y; };
+  // nearest tree pixel (within 3.5 tree px of the landing point) that is on the tree and not crowded by another ornament
+  // nearest hang spot within 3.5 tree px, same tier as the landing point (or nearest tier if it landed in a notch), ≥5 px from other ornaments
+  findSpot = (ox, oy, orns) => { let tier = this.tierOf(Math.round(oy)); if (tier < 0 && oy > -3 && oy < 59) tier = -1; let best = null, bd = 1e9; for (let dy = -3.5; dy <= 3.5; dy += .5) for (let dx = -3.5; dx <= 3.5; dx += .5) { const d = Math.hypot(dx, dy); if (d > 3.5 || d >= bd) continue; const x = ox + dx, y = oy + dy; if (!this.hangOk(x, y, tier) || !orns.every(o => Math.hypot(x - o.x, y - o.y) >= 5)) continue; best = { x, y }; bd = d; } return best; };
+  // tree.png 32x73: 4 tiers (rows, inclusive). Rows 56+ are the trunk. Gaps between tiers are the notches the art cuts in.
+  TIERS = [[0, 13], [14, 25], [26, 38], [39, 55]];
+  tierOf = (y) => this.TIERS.findIndex(([a, b]) => y >= a && y <= b);
+  treeHit = (x, y) => { const m = this.treeMask; if (!m) return x >= 3 && x < 29 && y >= 3 && y <= 55; if (x < 0 || y < 0 || x >= m.w || y > 55) return false; return m.d[(y * m.w + x) * 4 + 3] > 0; };
+  // a hang spot: center on foliage (not the dark outline), 3x3 around it mostly tree, inside one tier
+  foliage = (x, y) => { const m = this.treeMask; if (!this.treeHit(x, y)) return false; if (!m) return true; const k = (y * m.w + x) * 4; return !(m.d[k] === 36 && m.d[k + 1] === 82); };
+  hangOk = (x, y, tier) => { const X = Math.round(x), Y = Math.round(y), t = this.tierOf(Y); if (t < 0 || (tier >= 0 && t !== tier)) return false; if (!this.foliage(X, Y)) return false; let n = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (this.treeHit(X + i, Y + j)) n++; return n >= 6; };
+
+  // ---- canvases ----
+  initSnow = () => {
+    const mk = (n, x0, x1, y0, y1) => Array.from({ length: n }, () => ({ x: x0 + Math.random() * (x1 - x0), y: y0 + Math.random() * (y1 - y0), v: .08 + Math.random() * .14, ph: Math.random() * 6.28, big: Math.random() < .18 }));
+    this.outFlakes = mk(70, -10, 130, -10, 120); this.winFlakes = mk(22, 70, 114, 14, 44);
+    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 120; c.height = 120; const x = c.getContext('2d'); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, 120, 120);
+      for (let i = 0; i < d.data.length; i += 4) { const g = d.data[i] === 49 && d.data[i + 1] === 43 && d.data[i + 2] === 97; d.data[i + 3] = g ? 255 : 0; } x.putImageData(d, 0, 0); this.winMask = c; }; img.src = 'assets/room.png';
+    const loop = (t) => {
+      const cv = this.snowRef.current;
+      if (cv) { const x = cv.getContext('2d'); x.clearRect(0, 0, 120, 120); x.fillStyle = '#FFFFFF'; for (const f of this.outFlakes) { f.y += f.v * (f.big ? 1.6 : 1); f.x += Math.sin(t / 900 + f.ph) * .06 - .03; if (f.y > 121) { f.y = -2; f.x = -10 + Math.random() * 140; } x.globalAlpha = f.big ? 1 : .8; x.fillRect(Math.round(f.x), Math.round(f.y), f.big ? 2 : 1, f.big ? 2 : 1); } x.globalAlpha = 1; }
+      const wv = this.winRef.current;
+      if (wv && this.winMask) { const x = wv.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, 120, 120); x.fillStyle = '#E8ECFF'; for (const f of this.winFlakes) { f.y += f.v * .8; f.x += Math.sin(t / 900 + f.ph) * .04 - .02; if (f.y > 45) { f.y = 15; f.x = 70 + Math.random() * 44; } x.fillRect(Math.round(f.x), Math.round(f.y), 1, 1); } x.globalCompositeOperation = 'destination-in'; x.drawImage(this.winMask, 0, 0); x.globalCompositeOperation = 'source-over'; }
+      this.sraf = requestAnimationFrame(loop);
+    };
+    this.sraf = requestAnimationFrame(loop);
+    this.cocoaT = setInterval(() => { if (this.state.popup === 'cocoa') this.drawCocoa(); else if (this.state.popup === 'tree') this.stepTree(); }, 16);
+  };
+  smParts = (sm) => {
+    const n = sm.balls || 0; if (!n) return [];
+    const sizes = [24, 19, 15].slice(0, n), names = { 24: 'big', 19: 'mid', 15: 'small' }, balls = []; let bottom = 0;
+    sizes.forEach(D => { const top = bottom - D; balls.push({ D, top, cy: bottom - D / 2 }); bottom = top + 3; });
+    const head = balls[n - 1], body = n > 1 ? balls[n - 2] : head, out = [];
+    if (sm.arms) { out.push({ t: 'armL', x: -body.D / 2 - 2.5, y: body.top + body.D * .4 }); out.push({ t: 'armR', x: body.D / 2 + 2.5, y: body.top + body.D * .4 }); }
+    balls.forEach(b => out.push({ t: names[b.D], x: 0, y: b.cy }));
+    if (sm.buttons) out.push({ t: 'buttons', x: 0, y: n > 1 ? body.cy : head.cy + head.D * .3 });
+    if (sm.scarf) out.push({ t: 'scarf', x: 0, y: n > 1 ? head.top + head.D : head.top + head.D * .72 });
+    if (sm.eyes) out.push({ t: 'eyes', x: 0, y: head.top + head.D * .3 });
+    if (sm.carrot) out.push({ t: 'carrot', x: 3, y: head.top + head.D * .5 });
+    if (sm.smile) out.push({ t: 'smile', x: 0, y: head.top + head.D * .7 });
+    if (sm.earmuffs) out.push({ t: 'earmuffs', x: 0, y: head.top + head.D * .2 });
+    const aY = body.top + body.D * .4, aX = body.D / 2 + 2.5;
+    if (sm.broom) out.push({ t: 'broom', x: aX + 3.5, y: aY + 3.5 });
+    if (sm.mittens) { out.push({ t: 'mitL', x: -aX - 3, y: aY - 1.5 }); out.push({ t: 'mitR', x: aX + 3, y: aY - 1.5 }); }
+    if (sm.hat) { out.push({ t: 'tophat', x: 0, y: head.top - 4 }); if (sm.holly) out.push({ t: 'holly', x: 2, y: head.top - 3 }); }
+    if (sm.santa) { out.push({ t: 'santa', x: 1, y: head.top - 3.5 }); if (sm.holly) out.push({ t: 'holly', x: -2.5, y: head.top - .5 }); }
+    return out;
+  };
+  SMZ = { broom: 0, armL: 1, armR: 1, big: 2, mid: 3, small: 4, buttons: 5, scarf: 6, eyes: 7, smile: 7, carrot: 8, earmuffs: 9, tophat: 10, santa: 10, holly: 11, mitL: 12, mitR: 12 };
+  SMKEY = { big: 'b1', mid: 'b2', small: 'b3', armL: 'arms', armR: 'arms', tophat: 'hat', mitL: 'mittens', mitR: 'mittens' };
+  smPlace = (sm, AX, AY, S) => { const ord = sm.ord || []; return this.smParts(sm).map(p => ({ p, o: ord.indexOf(this.SMKEY[p.t] || p.t) })).sort((a, b) => a.o - b.o).map(({ p }) => { const [w, h] = this.PART[p.t]; return { z: this.SMZ[p.t], src: `assets/xmas/snow_${p.t}.png`, left: Math.round(AX + (p.x - w / 2) * S) + 'px', top: Math.round(AY + (p.y - h / 2) * S) + 'px', w: w * S + 'px', h: h * S + 'px' }; }); };
+  SMK = ['b1', 'b2', 'b3', 'eyes', 'carrot', 'smile', 'hat', 'santa', 'earmuffs', 'holly', 'scarf', 'buttons', 'arms', 'mittens', 'broom'];
+  smHas = (sm, k) => k[0] === 'b' && k.length === 2 ? (sm.balls || 0) >= +k[1] : !!sm[k];
+  smSet = (patch) => { this.snd('snow_place', () => this.sfx(240, .08, 'triangle', .04, .7)); this.setState(s => { const nx = { ...s.sm, ...patch }; let ord = (s.sm.ord || []).filter(k => this.smHas(nx, k)); this.SMK.forEach(k => { if (this.smHas(nx, k) && !ord.includes(k)) ord = ord.concat(k); }); return { sm: { ...nx, ord } }; }); };
+  flakeVals = (fire) => { const SZ = [31, 21, 13, 7], OF = [0, 31, 52, 65]; return this.FLAKES.map(([t, x, y, m]) => { const S = SZ[t], gone = fire / 100 >= m - 1e-6; return { x: x + 'px', y: y + 'px', w: S * 4 + 'px', bp: '-' + OF[t] * 4 + 'px -' + ((31 - S) / 2 | 0) * 4 + 'px', op: gone ? 0 : 1, sc: gone ? .6 : 1 }; }); };
+  noop = () => {
+  };
+  // fire canvas = arch interior of fireplace.png (cols 9–26, rows 39–56 of the 36x62 sheet = 18x18); 1 = inside the arch
+  FMASK = ['000111111111111000', '000111111111111000', '001111111111111100', '001111111111111100', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110', '011111111111111110'];
+  initFire = () => {
+    const W = 18, H = 18, MAX = 12, grid = new Uint8Array(W * H), M = this.FMASK.join(''), pal = [null, '#5A1A14', '#7A2216', '#A02C1A', '#C03A1C', '#D8481E', '#E86222', '#F08A2A', '#F8A832', '#FFC44A', '#FFD86A', '#FFE890', '#FFF4B8'];
+    let last = 0;
+    const loop = (t) => {
+      if (t - last > 85) { last = t; const k = this.state.fire / 100;
+        const half = 2 + k * 6.5; for (let x = 0; x < W; x++) { const dc = Math.abs(x - 8.5), edge = dc > half ? 0 : dc > half - 1.5 ? .55 : 1; grid[(H - 1) * W + x] = k > 0 ? Math.round(Math.min(MAX, (3 + k * 9) * edge * (.85 + Math.random() * .3))) : 0; }
+        for (let y = 0; y < H - 1; y++) for (let x = 0; x < W; x++) { const src = (y + 1) * W + x, v = grid[src], dec = Math.random() < (.7 - k * .34) ? 1 : 0, dx = Math.round(Math.random() * 2 - 1), nx = Math.max(0, Math.min(W - 1, x + dx)); grid[y * W + nx] = Math.max(0, v - dec); }
+        for (const ref of [this.fireRoomRef, this.firePopRef]) { const cv = ref.current; if (!cv) continue; const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); for (let i = 0; i < W * H; i++) { const v = grid[i]; if (!v || M[i] !== '1') continue; c.fillStyle = pal[v]; c.fillRect(i % W, (i / W) | 0, 1, 1); } }
+      }
+      this.fraf = requestAnimationFrame(loop);
+    };
+    this.fraf = requestAnimationFrame(loop);
+  };
+
+  // ---- quest tip ----
+  questText = (st) => {
+    if (st.screen === 'outside') {
+      if (!st.prim) return 'click the cabin to go inside';
+      if (this.allHappy(st)) return !st.celebrated ? 'click the hearts!' : st.done.snow ? 'hang around, or end the party' : 'hang around, build a snowman, or end the party';
+      return st.done.snow ? 'click the cabin to go inside' : 'build a snowman with prim!';
+    }
+    if (st.screen !== 'inside') return '';
+    if (!st.prim) return st.cut ? '' : this.PREP.every(k => this.verdict(k, st)[0]) ? 'click done to welcome prim home' : st.anyOpened ? '' : 'get the cabin ready!';
+    if (st.prim.phase !== 'follow') return '';
+    const nm = { cocoa: 'cocoa', fire: 'fire', tree: 'tree', cat: 'cat', plant: 'succulent' }, fix = this.PREP.find(k => st.fix[k]);
+    const fixTxt = { cocoa: 'remake the cocoa', fire: 'add more fire to the fireplace', tree: 'hang more ornaments on the tree', cat: 'put a hat on the cat', plant: st.repot ? 'water the succulent' : 'put the succulent in a christmas pot' };
+    if (fix) return fixTxt[fix];
+    const left = this.PREP.filter(k => !st.judged[k]).map(k => nm[k]);
+    if (left.length) return st.shown ? '' : 'show prim your christmas spirits!';
+    if (!this.allHappy(st)) return '';
+    return !st.celebrated ? 'click the hearts!' : st.done.snow ? 'hang around, or end the party' : 'hang around, build a snowman, or end the party';
+  };
+  allHappy = (st) => this.PREP.every(k => st.judged[k]);
+  QHOLD = 2200; QFADE = 1800; QGAP = 8000;
+
+  renderVals() {
+    const st = this.state, now = st.now || performance.now(), name = this.props.name ?? 'cyrus';
+    if (!this.actL) { this.lastAct = performance.now(); this.ptrDn = false; this.actL = (e) => { this.lastAct = performance.now(); this.ptrDn = e.type === 'pointerdown'; }; window.addEventListener('pointerdown', this.actL, true); window.addEventListener('pointerup', this.actL, true); }
+    const idle = (ms = 3000) => !this.ptrDn && now - (this.lastAct || 0) > ms;
+    const tw = (slot, txt, delay = 0) => { const m = this.twM || (this.twM = {}); let e = m[slot]; if (!e || e.txt !== txt) e = m[slot] = { txt, at: now + (e ? 0 : delay) }; return txt.slice(0, Math.max(0, Math.floor((now - e.at) / 45))); };
+    const fr = (i, w) => `-${i * w}px 0px`;
+    const walkCyc = Math.floor(now / 240) % 2 ? 5 : 4, idleF = (now % 3120) < 3000 ? 0 : 1;
+    const jt = st.jumpAt ? now - st.jumpAt : -1, jLen = 560, jIn = jt >= 0 && jt < jLen * 2 ? jt % jLen : -1;
+    const jF = jIn < 0 ? -1 : jIn < 120 ? 0 : jIn < 200 ? 1 : jIn < 360 ? 2 : jIn < 440 ? 3 : 4;
+    const jOff = [0, -24, -48, -24, 0][jF] || 0, cyJump = jF >= 0;
+    const inside = st.screen === 'inside', outside = st.screen === 'outside';
+    const p = st.prim, primFollow = p && p.phase === 'follow';
+    const capOn = !!st.cap && now - st.cap.at < st.cap.t.length * 45 + 4200;
+    // quest tip with typewriter loop
+    const qt = this.questText(st);
+    if (qt !== this.qT) { this.qT = qt; this.qAt = now + 500; }
+    if (st.popup || st.fade || st.cut || capOn || st.goal != null || st.enterWalk || st.outGoal != null || st.walkDoor) this.qAt = Math.max(this.qAt || 0, now + 700);
+    const per = qt.length * 45 + this.QHOLD + this.QFADE + this.QGAP, el = now - (this.qAt || now), m = el < 0 ? -1 : el % per, typeT = qt.length * 45;
+    let tipTxt = '', tipOp = 0, tipFade = '0ms';
+    if (capOn && !st.popup) { tipTxt = st.cap.t.slice(0, Math.max(0, Math.floor((now - st.cap.at) / 45))); tipOp = now - st.cap.at > st.cap.t.length * 45 + 2000 ? 0 : 1; tipFade = '1800ms ease-out'; }
+    else if (qt && m >= 0 && !st.popup) { const fading = m > typeT + this.QHOLD; tipTxt = m > typeT + this.QHOLD + this.QFADE ? '' : el < per ? qt.slice(0, Math.floor(m / 45)) : qt; tipOp = fading ? 0 : 1; tipFade = fading ? this.QFADE + 'ms ease-out' : '0ms'; }
+    // cocoa visuals
+    const c = st.cocoa, tot = c.milk + c.choco;
+    // drag ghost
+    const dg = st.drag; let dragV = { dragOn: false };
+    if (dg && dg.kind === 'cactus') dragV = { dragOn: true, dragL: Math.round(dg.x - 60) + 'px', dragT: Math.round(dg.y - 40) + 'px', dragW: '120px', dragH: '80px', dragBg: 'url(assets/xmas/cactus_wilt.png)', dragBs: '120px 80px', dragBp: '0 0' };
+    else if (dg && dg.kind === 'hat') dragV = { dragOn: true, dragL: Math.round(dg.x - 66) + 'px', dragT: Math.round(dg.y - 48) + 'px', dragW: '132px', dragH: '96px', dragBg: 'url(assets/xmas/cat_hat.png)', dragBs: '132px 96px', dragBp: '0 0' };
+    else if (dg) dragV = { dragOn: true, dragL: Math.round(dg.x - 17) + 'px', dragT: Math.round(dg.y - 17) + 'px', dragW: '35px', dragH: '35px', dragBg: 'url(assets/xmas/ornaments.png)', dragBs: '490px 35px', dragBp: fr(dg.t, 35) };
+    const T = this.TREE;
+    const snowOut = st.done.snow ? this.smPlace(st.sm, 52, 430, 4) : [];
+    const giftPos = [[0, 276, 0], [38, 278, 2], [76, 276, 1], [114, 278, 0], [18, 244, 1], [84, 246, 2], [57, 246, 0], [38, 212, 2], [76, 214, 1], [-6, 300, 2], [30, 304, 1], [128, 302, 2], [57, 180, 0]];
+    const nGifts = 6;
+    const sparks = [];
+    if (inside && !st.popup && !st.cut) {
+      const want = (k) => !p ? !st.done[k] : primFollow && (st.fix[k] || !st.judged[k]);
+      if (want('fire')) sparks.push({ x: '244px', y: '118px', d: '0ms' });
+      if (want('tree')) sparks.push({ x: '108px', y: '24px', d: '500ms' });
+      if (want('cocoa')) sparks.push({ x: '300px', y: '248px', d: '1000ms' });
+      if (want('cat')) sparks.push({ x: '420px', y: '128px', d: '250ms' });
+      if (want('plant')) sparks.push({ x: '334px', y: '104px', d: '750ms' });
+    }
+    const bubbles = st.bubbles.filter(b => now - b.at <= 2400 && (inside || outside)).map(b => {
+      const isP = b.who === 'prim', src = b.kind === 'heart' ? 'assets/heart_bubble.png' : 'assets/squiggle_bubble.png';
+      if (inside) return { src, s: '48px', left: Math.round((isP ? (p ? p.x : 0) : st.cx) + 80) + 'px', top: (isP ? 196 : 182) + 'px' };
+      return { src, s: '40px', left: Math.round((isP ? (st.pox ?? 0) : st.ox) + 58) + 'px', top: (isP ? 252 : 240) + 'px' };
+    });
+    const bootDone = this.bootDone();
+    const go = (fn) => () => { clearTimeout(this.bt); clearTimeout(this.ft); this.stopPour(); fn(); };
+    const allSet = { repot: 2, water: 100, done: { cocoa: 1, fire: 1, tree: 1, cat: 1, plant: 1 }, cocoa: { milk: 55, choco: 45, stir: 1, cream: 1 }, fire: 70, orns: [{ t: 6, x: 14, y: 1 }, { t: 0, x: 10, y: 14 }, { t: 1, x: 17, y: 20 }, { t: 2, x: 9, y: 26 }, { t: 3, x: 18, y: 31 }, { t: 4, x: 12, y: 36 }, { t: 5, x: 20, y: 39 }, { t: 0, x: 6, y: 40 }] };
+    return {
+      sqRef: this.sqRef, snowRef: this.snowRef, winRef: this.winRef, fireRoomRef: this.fireRoomRef, firePopRef: this.firePopRef,
+      jumps: [
+        { label: 'boot', go: go(() => { this.setState(this.fresh()); this.startBoot('menu'); }) },
+        { label: 'story', go: go(() => { this.setState(this.fresh()); this.startBoot('story'); }) },
+        { label: 'inside', go: go(() => this.setState({ ...this.fresh(), screen: 'inside', cx: 140 })) },
+        { label: 'prim home', go: go(() => this.setState({ ...this.fresh(), ...allSet, screen: 'inside', cx: 200, prim: { x: 100, phase: 'follow', dir: 1 } })) },
+        { label: 'all happy', go: go(() => this.setState({ ...this.fresh(), ...allSet, judged: { cocoa: true, fire: true, tree: true, cat: true, plant: true }, shown: true, screen: 'inside', cx: 200, prim: { x: 100, phase: 'follow', dir: 1 } })) },
+        { label: 'cocoa', go: go(() => { this.setState({ ...this.fresh(), screen: 'inside', cx: 200 }); setTimeout(() => this.openPop('cocoa'), 60); }) },
+        { label: 'fire', go: go(() => { this.setState({ ...this.fresh(), screen: 'inside', cx: 200 }); setTimeout(() => this.openPop('fire'), 60); }) },
+        { label: 'tree', go: go(() => { this.setState({ ...this.fresh(), screen: 'inside', cx: 200 }); setTimeout(() => this.openPop('tree'), 60); }) },
+        { label: 'cat', go: go(() => { this.setState({ ...this.fresh(), screen: 'inside', cx: 200 }); setTimeout(() => this.openPop('cat'), 60); }) },
+        { label: 'succulent', go: go(() => { this.setState({ ...this.fresh(), screen: 'inside', cx: 200 }); setTimeout(() => this.openPop('plant'), 60); }) },
+        { label: 'snowman', go: go(() => { this.setState({ ...this.fresh(), screen: 'outside', ox: 200, prim: { x: 0, phase: 'follow' } }); setTimeout(() => this.openPop('snow'), 60); }) },
+        { label: 'ending', go: go(() => { this.setState({ ...this.fresh(), screen: 'boot' }); this.startBoot('end'); }) },
+      ],
+      // boot
+      isBoot: st.screen === 'boot',
+      bootText: (this.bootFull || '').slice(0, st.bootN) + (st.bootPhase === 'end' && bootDone ? '\n> ' + (st.endIn || '') : ''),
+      caretOn: !(st.bootPhase === 'menu' && bootDone),
+      menuOn: st.bootPhase === 'menu' && bootDone,
+      pickCh1: (e) => { e.stopPropagation(); this.pickCh(1); }, pickCh2: (e) => { e.stopPropagation(); this.pickCh(2); },
+      bootReadyOn: st.bootPhase === 'story' && bootDone && this.bootOk, bootBtn: 'click to start',
+      bootCursor: st.bootPhase === 'story' && bootDone && this.bootOk ? 'pointer' : 'default',
+      bootClick: () => { if (st.bootPhase === 'menu' || st.bootPhase === 'end') return; if (!bootDone) { clearTimeout(this.bt); this.setState({ bootN: this.bootFull.length }); return; } if (this.bootOk) { this.pop(); this.fadeTo('inside', { cx: 140, enterWalk: false }); } },
+      // outside
+      isOutside: outside, isInside: inside, fadeOp: st.fade ? 1 : 0,
+      outCyX: Math.round(st.ox) + 'px', outCyY: (280 + (cyJump ? jOff * .75 : 0)) + 'px',
+      cyBgOut: cyJump ? 'url(assets/xmas/cyrus_jump_xmas.png) no-repeat' : 'url(assets/xmas/cyrus_xmas.png) no-repeat', cySizeOut: cyJump ? '420px 168px' : '504px 168px',
+      outCyPos: fr(cyJump ? jF : st.moving ? walkCyc : idleF, 84),
+      primOut: outside && !!p, outPrimX: Math.round(st.pox ?? 0) + 'px', outPrimY: '280px', outPrimPos: fr(p && p.mv ? walkCyc : (now + 1500) % 3120 < 3000 ? 0 : 1, 84),
+      houseHover: st.hov && !st.walkDoor, houseIn: () => this.setState({ hov: true }), houseOut: () => this.setState({ hov: false }),
+      goInside: () => { if (st.popup || st.fade || st.walkDoor) return; this.pop(); this.setState({ walkDoor: true, outGoal: null }); },
+      pileOn: outside && !st.done.snow,
+      clickPile: () => { if (st.popup || st.fade) return; if (!p) { this.say("let's wait for prim..."); return; } this.walkOut(190, -1, () => this.openPop('snow')); },
+      snowOut,
+      endArrowOut: false,
+      goEnd: () => { this.pop(); this.setState({ confirm: 'end', endHov: false }); },
+      ...(() => { const on = !!p && p.phase === 'follow' && (inside || outside) && !st.popup && !st.celebrated, nH = this.PREP.filter(k => st.judged[k]).length, full = nH === 5 && !st.fade;
+        return { showPips: on, pips: this.PREP.map((k, i) => ({ src: i < nH ? 'assets/heart_full.png?v=3' : 'assets/heart_empty.png?v=3' })), pipsCur: full ? 'pointer' : 'default', pipsAnim: full && !st.celebrated ? 'pipPulse 750ms steps(4) infinite' : 'none',
+          pipsClick: () => { if (!full) return; this.pop();
+            if (!st.celebrated) { this.setState(s => ({ celebrated: true, jumpAt: performance.now(), prim: { ...s.prim, phase: 'jump' } })); this.sfx(523, .1, 'triangle', .05); setTimeout(() => this.sfx(659, .1, 'triangle', .05), 120); setTimeout(() => this.sfx(784, .14, 'triangle', .05), 240);
+              setTimeout(() => this.bubble(['cy', 'prim'], 'heart'), 500); this.say('prim feels all the christmas spirit!'); setTimeout(() => this.setState(s => ({ prim: s.prim ? { ...s.prim, phase: 'follow' } : s.prim })), 1150); return; } } }; })(),
+      // inside
+      lightsPos: fr(Math.floor(now / 600) % 2, 480),
+      warmOp: (st.fire / 100).toFixed(2),
+      pe: st.cut || st.popup ? 'none' : 'auto',
+      ornRoom: st.orns.map(o => ({ left: Math.round((o.x - 3) * 4) + 'px', top: Math.round((o.y - 3) * 4) + 'px', bp: fr(o.t, 28) })),
+      giftsRoom: giftPos.slice(0, nGifts).map(([l, t, f]) => ({ left: l + 'px', top: t + 'px', bp: fr(f, 40) })),
+      mugSteam: tot > 0,
+      openCocoa: this.item('cocoa'), openFire: this.item('fire'), openTree: this.item('tree'),
+      clickPlant: this.item('plant'), popPlant: st.popup === 'plant', waterPlant: this.waterDown, watering: !!st.watering, canRot: st.watering ? 'rotate(-38deg)' : 'rotate(0deg)', waterPct: (st.done.plant ? 100 : (st.water || 0)) + '%',
+      plantTip: tw('plant', st.done.plant ? '' : !st.repot ? (now - (st.plantAt || 0) < 5200 ? 'revive the succulent' : 'drag the succulent into the christmas pot') : 'click and hold the succulent to add water', 2600), plantBarOn: st.repot === 2 && !st.done.plant,
+      oldPotOn: !st.repot, newPotL: (st.repot === 2 ? 180 : 220) + 'px', shadowL: (st.repot === 2 ? 170 : 50) + 'px', cactusOn: !(dg && dg.kind === 'cactus'), cactusL: (st.repot === 2 ? 180 : st.repot ? 220 : 60) + 'px',
+      cactusDown: st.repot === 2 && !st.done.plant ? this.waterDown : st.repot ? this.noop : this.startDrag('cactus', 0, null), cactusCur: st.repot === 2 && !st.done.plant ? 'pointer' : st.repot ? 'default' : 'grab', cactusHov: !st.repot ? 'filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)' : 'filter:none', canOn: st.repot === 2 && !st.done.plant,
+      ...(() => { const w = st.repot === 2 && !st.done.plant, hv = w && !!st.plantHov; return { potDown: w ? this.waterDown : this.noop, potPe: w ? 'auto' : 'none', potCur: w ? 'pointer' : 'default', plantFx: hv ? 'drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)' : 'none', cactusFx: hv ? 'drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)' : 'none', plantEnter: () => this.setState({ plantHov: true }), plantLeave: () => this.setState({ plantHov: false }) }; })(),
+      wiltOp: (1 - (st.done.plant ? 100 : (st.water || 0)) / 100).toFixed(2),
+      canL: st.watering ? '292px' : '360px', canT: st.watering ? '110px' : '282px', canCur: st.repot === 2 && !st.done.plant ? 'pointer' : 'default', canHov: st.repot === 2 && !st.done.plant ? 'filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)' : 'filter:none',
+      plantSrc: st.done.plant ? 'assets/xmas/plant_xmas.png' : st.repot ? 'assets/xmas/plant_xmas_wilt.png' : 'assets/xmas/plant_wilt.png',
+      petCat: this.item('cat'), catHat: inside && !!st.done.cat,
+      popCat: st.popup === 'cat', catBigPos: fr(Math.floor(now / 1600) % 2, 264),
+      catHatOn: !!st.done.cat && !(dg && dg.kind === 'hat'), hatTrayOn: !st.done.cat && !(dg && dg.kind === 'hat'),
+      hatDownTray: this.startDrag('hat', 0, null), hatDownOn: this.startDrag('hat', 0, 1),
+      catTip: tw('cat', st.done.cat ? '' : 'put the hat on catto', 2600),
+      catPos: fr(Math.floor(now / 1600) % 2, 88),
+      primIn: inside && !!p, primX: Math.round(p ? p.x : 0) + 'px', primTop: (220 + (p && p.phase === 'jump' ? jOff : 0)) + 'px',
+      primPos: fr(p ? (p.mv ? walkCyc : p.phase === 'jump' && jF >= 0 ? 6 + jF : (now + 1500) % 3120 < 3000 ? 0 : 1) : 0, 112),
+      primFlip: p && (p.mv ? p.dir > 0 : true) ? 'scaleX(-1)' : 'none',
+      clickPrim: () => { if (!primFollow || st.popup) return; if (st.screen === 'outside') this.bubble(['prim'], 'squiggle'); else this.bubble(['cy', 'prim'], 'heart'); },
+      roomCyX: Math.round(st.cx) + 'px', cyTop: (220 + (cyJump ? jOff : 0)) + 'px',
+      cyBg: cyJump ? 'url(assets/xmas/cyrus_jump_xmas.png) no-repeat' : 'url(assets/xmas/cyrus_xmas.png) no-repeat', cySize: cyJump ? '560px 224px' : '672px 224px',
+      cyrusPos: fr(cyJump ? jF : st.moving ? walkCyc : idleF, 112), cyFlip: st.face < 0 ? 'scaleX(-1)' : 'none',
+      sparks, noPopup: !st.popup && !st.cut,
+      goOutside: () => { if (st.popup || st.fade || st.cut) return; if (!p) { this.say("not yet... let's wait for prim to get back"); return; } this.pop(); this.setState({ outHov: false }); this.fadeTo('outside'); },
+      outHov: !!st.outHov && inside && !st.popup && !st.cut, outEnter: () => this.setState({ outHov: true }), outLeave: () => this.setState({ outHov: false }),
+      showDone: !p && inside && !st.cut, prepDone: this.askPrim,
+      bubbles, tipOn: (inside || outside) && !!tipTxt, tipTxt, tipOp, tipFade,
+      closeOn: !!st.popup, closePop: this.closePop,
+      finOn: !!st.fin && st.popup === st.fin.key, finClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (now - st.fin.at < this.FIN_WAIT + 600) return; this.closePop(); },
+      finTxt: st.fin ? ({ fire: 'all warmed up!', plant: 'succulent revived!', cat: 'festive catto!', cocoa: 'delicious hot cocoa!', tree: 'spectacular christmas tree!' }[st.fin.key] || '') : '', finTop: '418px', finDelay: this.FIN_WAIT + 'ms',
+      finSub: '',
+      finSparks: [],
+      confirmOn: !!st.confirm, confirmTitle: st.confirm === 'end' ? 'end the party?' : 'ready to welcome prim home?', confirmNo: st.confirm === 'end' ? 'not yet' : 'no', confirmYes: st.confirm === 'end' ? 'END!' : 'yes',
+      cancelEnd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ confirm: null }); }, stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      confirmEndYes: (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (st.confirm === 'prim') { this.prepDone(); return; } this.pop(); this.setState({ confirm: null }); this.fadeTo('boot'); setTimeout(() => this.startBoot('end'), 900); },
+      endArrowOn: !!st.celebrated && !!p && p.phase === 'follow' && (inside || outside) && !st.popup && !st.fade && !st.confirm,
+      endHov: !!st.endHov, endEnter: () => this.setState({ endHov: true }), endLeave: () => this.setState({ endHov: false }),
+      // cocoa
+      popCocoa: st.popup === 'cocoa', cocoaRef: this.cocoaRef,
+      stirDown: this.stirDown, stirCursor: st.cstep >= 3 && tot > 0 ? 'ew-resize' : 'default',
+      cChocoOn: true, cCreamOn: true, cIngOn: !st.fin, addCream: this.addCream, cDoneOn: tot > 0 && !st.fin, cocoaDone: this.cocoaDone,
+      cSteps: (() => { const dn = [c.milk > 0, c.choco > 0, c.stir >= .6, c.cream > 0], cur = dn.indexOf(false); return ['add milk', 'add chocolate', 'stir', 'add whipped cream on top'].map((t, i) => ({ t: (i + 1) + ') ' + t, mark: dn[i] ? '✓' : i === cur ? '→' : '', dec: dn[i] ? 'line-through' : 'none', col: dn[i] ? '#8A6A50' : '#3A2418' })); })(),
+      cNotesOn: (st.cnotes || []).length > 0, cNotes: (st.cnotes || []).slice(-3),
+      ...(() => { const [mp, cp, kp] = this.cocoaPct(c); return { cMilkP: mp + '%', cChocP: cp + '%', cCreamP: kp + '%', cMilkW: mp + '%', cChocW: cp + '%', cCreamW: kp + '%' }; })(),
+      cSpoonOn: !st.fin, spoonDown: this.stirDown, spoonCur: st.spoonHeld ? 'grabbing' : 'grab', spoonHov: st.spoonHeld ? 'filter:none' : 'filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)',
+      spoonRestFx: st.spoonHeld ? 'grayscale(1) brightness(.75)' : 'none', spoonRestOp: st.spoonHeld ? .45 : 1,
+      spoonHeldOn: !!st.spoonHeld && !st.overMug, spoonHL: st.spoonHeld ? Math.round(st.spoonHeld.x - 10) + 'px' : '0px', spoonHT: st.spoonHeld ? Math.round(st.spoonHeld.y - 78) + 'px' : '0px',
+      ...(() => { const cf = st.fin && st.fin.key === 'cocoa' ? now - st.fin.at : -1; return { cTitleOn: cf > 2600, cTitle: tw('cTitle', cf > 2600 ? 'hot cocoa' : ''), cTitleTop: cf > 4000 ? '22px' : '404px', cTitleSize: cf > 4000 ? '22px' : '19px' }; })(),
+      mugTx: st.fin && st.fin.key === 'cocoa' ? 'translateX(-22px)' : 'translateX(72px)', mugTada: st.fin && st.fin.key === 'cocoa' ? 'tada 1200ms 1300ms ease-out both' : 'none',
+      cocoaSteam: tot > 0 && c.stir > .5 && !c.cream, steamY: Math.round((93 - 38 * tot / 100) * 4 - 44) + 'px',
+      cartonRot: st.pouring ? 'rotate(62deg)' : 'rotate(0deg)', pourDown: this.pourDown,
+      addChoco: this.addChoco, emptyMug: this.emptyMug,
+      cocoaTip: tw('cocoa', st.fin ? '' : st.cstep === 1 && c.milk >= this.MILK_MAX ? "that's enough milk!" : 'follow the recipe', 2600),
+      // fire
+      popFire: st.popup === 'fire', strike: this.strike, putOut: this.putOut, tosses: st.tosses, fireTitle: tw('fireTitle', 'warm up the cabin', 900), fireTitleTop: now - (st.fireAt || 0) < 2900 ? '396px' : '22px', fireTitleSize: now - (st.fireAt || 0) < 2900 ? '19px' : '22px',
+      fireTip: now - (st.fireAt || 0) < 2600 ? '' : tw('fire', 'click the fireplace to add more fire'), fireTipOn: st.fire < 100, fireFull: st.fire >= 100, fireLeft: st.fire >= 100 && !st.tosses.length ? '96px' : '46px', fireShift: st.fire >= 100 && !st.tosses.length ? '50px' : '0px', matchOn: !(st.fire >= 100 && !st.tosses.length), fireFlakes: this.flakeVals(st.fire), putOutCur: st.fire > 0 ? 'pointer' : 'default', fireClick: (e) => { e.stopPropagation(); this.strike(); }, matchClick: (e) => { e.stopPropagation(); },
+      fireBg: () => { if (st.fireStruck) this.closePop(); }, fireBgCur: st.fireStruck ? 'pointer' : 'default', fireMoreOn: !!st.fireStruck && idle(), fireMore: tw('fireMore', st.fireStruck && idle() ? 'click anywhere to continue' : ''),
+      // tree
+      popTree: st.popup === 'tree',
+      ornPlaced: st.orns.map(o => { const w = this.sw[o.id], q = this.sq[o.id] || 1; return { left: Math.round(T.l + (o.x - 3) * T.s) + 'px', top: Math.round(T.t + (o.y - 3) * T.s) + 'px', bp: fr(o.t, 35), tf: `rotate(${w ? w.a.toFixed(1) : 0}deg) scale(${q.toFixed(3)})`, click: () => { this.sfx(880, .05, 'triangle', .03, 1.2); this.sw[o.id] = { a: 14, v: 0 }; this.forceUpdate(); } }; }),
+      presOn: !st.fin, presents: this.PRES.map(([l, t, f], i) => ({ i, left: l + 'px', top: t + 'px', bp: fr(f, 60), down: this.aimDown(i) })).map(g => ({ ...g, anim: st.pGen ? `${st.pGen % 2 ? 'presDropA' : 'presDropB'} 1100ms linear ${(st.pDelay || 0) + (this.PRES.length - 1 - this.RANK.indexOf(g.i)) * 150}ms both` : 'none' })).filter(g => this.RANK.indexOf(g.i) >= (st.shots || 0) - ((st.pBatch || 1) - 1) * this.PRES.length + (st.aim ? 1 : 0)),
+      aimOn: !!st.aim, aimL: st.aim ? Math.round(st.aim.sx - 17.5) + 'px' : '0px', aimT: st.aim ? Math.round(st.aim.sy - 29) + 'px' : '0px', aimBp: fr(st.aim ? st.aim.t : 0, 35),
+      aimDots: st.aim ? (() => { const a = st.aim, { N, g, vx, vy } = this.arc(a), out = []; for (let k = 3; k <= N; k += Math.max(2, Math.round(N / 14))) out.push({ l: Math.round(a.sx + vx * k - 3) + 'px', t: Math.round(a.sy + vy * k + g * k * (k - 1) / 2 - 3) + 'px', op: (.35 + .65 * k / N).toFixed(2) }); return out; })() : [],
+      ornFly: this.tf.fly.map(f => ({ left: Math.round(f.x - 17.5) + 'px', top: Math.round(f.y - 17.5) + 'px', bp: fr(f.t, 35), op: Math.max(0, f.op).toFixed(2), tf: `rotate(${f.rot.toFixed(0)}deg)` })),
+      tParts: this.tf.parts.map(p => ({ left: Math.round(p.x) + 'px', top: Math.round(p.y) + 'px', w: '6px', h: '6px', bg: p.col, bs: 'auto', bp: '0 0', op: (1 - p.age / p.life).toFixed(2), tf: 'none' })),
+      treeUiOn: !st.fin, treeAskOn: !st.fin && !st.aim && !this.tf.fly.length && (st.shots || 0) >= this.PRES.length * (st.pBatch || 1), treeDoneOn: !st.fin && (st.shots || 0) >= this.PRES.length && !(!st.aim && !this.tf.fly.length && (st.shots || 0) >= this.PRES.length * (st.pBatch || 1)),
+      treeMore: () => { this.pop(); this.setState({ pBatch: (st.pBatch || 1) + 1, pGen: (st.pGen || 0) + 1, pDelay: 0 }); this.thuds(0); },
+      treeDone: () => { this.pop(); this.finish('tree'); }, treeResetOn: (st.shots || 0) > 0 && !st.aim,
+      treeTip: tw('tree', !st.treeTaught ? (st.aim ? 'release to shoot' : 'hold and drag to aim') : (!st.aim && !this.tf.fly.length && !st.fin && (st.shots || 0) < this.PRES.length * (st.pBatch || 1) && idle(4000) ? 'select another present' : ''), 2600),
+      treeTx: st.fin && st.fin.key === 'tree' ? 'translateX(110px)' : 'translateX(0)', treeTada: st.fin && st.fin.key === 'tree' ? 'tada 1200ms 1300ms ease-out both' : 'none',
+      resetTree: () => { if (this.tf.fly.length || st.fin) return; this.sfx(400, .15, 'triangle', .03, .6); this.sw = {}; this.sq = {}; this.treeFinQ = false; this.setState({ orns: [], shots: 0, pBatch: 1, pGen: (st.pGen || 0) + 1, pDelay: 0 }); this.thuds(0); },
+      // snowman
+      popSnow: st.popup === 'snow',
+      smParts: this.smPlace(st.sm, 120, 300, 4),
+      smGroups: (() => { const sm = st.sm, n = sm.balls || 0, chip = (src, w, h, on, dis, click) => ({ src, iw: w + 'px', ih: h + 'px', fx: on ? 'drop-shadow(3px 0 0 #FFE38A) drop-shadow(-3px 0 0 #FFE38A) drop-shadow(0 3px 0 #FFE38A) drop-shadow(0 -3px 0 #FFE38A)' : 'none', op: dis ? .25 : on ? 1 : .6, cur: dis ? 'default' : 'pointer', click: dis ? this.noop : click });
+        const tog = (k) => () => this.smSet({ [k]: !sm[k] }), P = (k, s) => [`assets/xmas/snow_${k}.png`, this.PART[k][0] * s, this.PART[k][1] * s];
+        return [
+          { label: 'snowballs', chips: [['big', 1.5, 1], ['mid', 1.6, 2], ['small', 1.6, 3]].map(([k, s, i]) => chip(...P(k, s), n >= i, false, () => this.smSet({ balls: n === i ? i - 1 : i }))) },
+          { label: 'face', chips: [['eyes', 3], ['carrot', 3], ['smile', 3]].map(([k, s]) => chip(...P(k, s), !!sm[k], !n, tog(k))) },
+          { label: 'hats', chips: [['tophat', 2.6, 'hat'], ['santa', 2.6, 'santa'], ['earmuffs', 2.2, 'earmuffs'], ['holly', 3.4, 'holly']].map(([k, s, key]) => chip(...P(k, s), !!sm[key], !n || (key === 'holly' && !sm.hat && !sm.santa), key === 'hat' ? () => this.smSet({ hat: !sm.hat, santa: false, ...(sm.hat ? { holly: false } : {}) }) : key === 'santa' ? () => this.smSet({ santa: !sm.santa, hat: false, ...(sm.santa ? { holly: false } : {}) }) : tog(key))) },
+          { label: 'extras', chips: [['scarf', 2.2, 'scarf'], ['buttons', 3, 'buttons'], ['armL', 3, 'arms'], ['mitL', 4, 'mittens'], ['broom', 1.8, 'broom']].map(([k, s, key]) => chip(...P(k, s), !!sm[key], !n, key === 'arms' ? () => this.smSet({ arms: !sm.arms, ...(sm.arms ? { mittens: false, broom: false } : {}) }) : key === 'mittens' || key === 'broom' ? () => this.smSet({ [key]: !sm[key], ...(!sm[key] ? { arms: true } : {}) }) : tog(key))) },
+        ]; })(),
+      resetSnow: () => { this.sfx(400, .15, 'triangle', .03, .6); this.setState({ sm: { balls: 0, ord: [] } }); },
+      ...dragV,
+    };
+  }
+}
+</script>
+</body>
+</html>

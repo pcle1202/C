@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#2A2236}
+a{color:#FFE38A}a:hover{color:#F7A8BC}
+@keyframes fadein{0%{opacity:0}100%{opacity:1}}
+@keyframes tadaTxt{0%{transform:scale(0) translateY(20px);opacity:0}60%{transform:scale(1.2) translateY(-4px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes stamp{0%{transform:scale(1.8);opacity:0}55%{transform:scale(.92);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes ember{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes matchToss{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-196px,84px) rotate(-160deg);opacity:0}}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@keyframes rise{0%{transform:translateY(16px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1);opacity:1}80%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+</style>
+</helmet>
+<section style="padding:48px 48px 0;display:flex;flex-direction:column;gap:20px;font-family:'DotGothic16',sans-serif;color:#FFE4B8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:1100px">
+    <div style="font-size:26px">turn 4: snow levels, cabin + fireplace</div>
+    <div style="font-size:16px;color:#C9B6D6;text-wrap:pretty">static frames at 0 / 2 / 4 / 6 / 8 matches (0–100%). top row: the cabin with the frost frame (3b behaviour). bottom row: the zoomed fireplace at the same level.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(5,480px);gap:24px">
+    <sc-for list="{{ lv }}" as="v" hint-placeholder-count="5">
+      <div id="{{ v.idA }}" style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px"><div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">{{ v.idA }}</div><div style="font-size:18px">cabin · {{ v.label }}</div></div>
+        <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+          <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+          <div style="position:absolute;left:16px;top:120px;width:144px;height:128px">
+            <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:0;width:144px;height:128px;image-rendering:pixelated">
+            <canvas ref="{{ v.refA }}" width="18" height="20" style="position:absolute;left:36px;top:44px;width:72px;height:80px;image-rendering:pixelated"></canvas>
+            <div style="position:absolute;left:20px;top:20px;width:32px;height:44px;background:url(assets/xmas/stockings.png) 0 0/64px 44px no-repeat;image-rendering:pixelated"></div>
+            <div style="position:absolute;left:92px;top:20px;width:32px;height:44px;background:url(assets/xmas/stockings.png) -32px 0/64px 44px no-repeat;image-rendering:pixelated"></div>
+          </div>
+          <div style="position:absolute;left:180px;top:220px;width:112px;height:224px;background:url(assets/xmas/cyrus_xmas.png) no-repeat;background-size:672px 224px;background-position:0 0;image-rendering:pixelated"></div>
+          <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 88px 220px,rgba(255,160,80,.35) 0,rgba(255,120,60,.1) 140px,rgba(0,0,0,0) 260px);opacity:{{ v.warm }}"></div>
+          <sc-for list="{{ v.flakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:288px 124px;background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }})"></div></sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <sc-for list="{{ lv }}" as="v" hint-placeholder-count="5">
+      <div id="{{ v.idB }}" style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px"><div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">{{ v.idB }}</div><div style="font-size:18px">fireplace · {{ v.label }}</div></div>
+        <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+          <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+          <div style="position:absolute;inset:0;background:rgba(14,9,24,.86)">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle at 190px 308px,rgba(255,160,80,.5) 0,rgba(255,120,60,.15) 140px,rgba(0,0,0,0) 260px);opacity:{{ v.warm }}"></div>
+            <sc-for list="{{ v.flakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:288px 124px;background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }})"></div></sc-for>
+            <div style="position:absolute;left:46px;top:124px;width:288px;height:256px">
+              <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:0;width:288px;height:256px;image-rendering:pixelated">
+              <canvas ref="{{ v.refB }}" width="18" height="20" style="position:absolute;left:72px;top:88px;width:144px;height:160px;image-rendering:pixelated"></canvas>
+            </div>
+            <div style="position:absolute;left:374px;top:204px;width:60px;height:130px;display:flex;justify-content:center"><img src="assets/xmas/match.png" style="width:36px;height:108px;transform:rotate(-12deg);image-rendering:pixelated"></div>
+            <sc-if value="{{ v.tipOn }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:24px;right:24px;top:424px;display:flex;justify-content:center"><div style="font-size:19px;line-height:1.1;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">click the fireplace to add more fire</div></div></sc-if>
+            <sc-if value="{{ v.full }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;top:418px;display:flex;justify-content:center"><div style="font-size:28px;line-height:1;color:#FFE38A;text-shadow:0 3px 0 #1E1424,3px 0 0 #1E1424,-3px 0 0 #1E1424,0 -3px 0 #1E1424,0 0 14px rgba(255,180,90,.8)">all warmed up!</div></div></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+<section style="padding:48px 48px 0;display:flex;flex-direction:column;gap:20px;font-family:'DotGothic16',sans-serif;color:#FFE4B8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:1100px">
+    <div style="font-size:26px">turn 3: frost in the cabin</div>
+    <div style="font-size:16px;color:#C9B6D6;text-wrap:pretty">the same snowflake frame sits over the cabin from the start. the buttons stand in for what happens in the fireplace popup.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:40px">
+  <div id="3a" style="display:flex;flex-direction:column;gap:12px;width:480px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">3a</div>
+      <div style="font-size:18px">melts all at once when lit</div>
+    </div>
+    <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+      <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+      <div style="position:absolute;left:150px;top:220px;width:112px;height:224px;background:url(assets/xmas/cyrus_xmas.png) no-repeat;background-size:672px 224px;background-position:0 0;image-rendering:pixelated"></div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 120px 300px,rgba(255,160,80,.35) 0,rgba(255,120,60,.1) 140px,rgba(0,0,0,0) 260px);opacity:{{ r3a.warm }};transition:opacity 900ms ease-out"></div>
+      <sc-for list="{{ r3a.flakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:288px 124px;background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }});transition:opacity 700ms ease-out {{ fk.d }},transform 700ms ease-out {{ fk.d }}"></div></sc-for>
+      <div style="position:absolute;left:24px;right:24px;top:424px;display:flex;justify-content:center;pointer-events:none">
+        <div style="font-size:19px;line-height:1.1;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">get the cabin ready</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+      <sc-for list="{{ r3a.btns }}" as="b" hint-placeholder-count="2"><div onClick="{{ b.go }}" style="cursor:pointer;padding:4px 10px;background:{{ b.bg }};color:#FFE4B8;font-size:14px" style-hover="background:#4A3660">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="font-size:14px;line-height:1.4;color:#C9B6D6;text-wrap:pretty">the cabin stays frosted until the fire is lit (any amount). when cyrus closes the fireplace popup, every flake melts in one wave from the middle out (~1.5s).</div>
+  </div>
+  <div id="3b" style="display:flex;flex-direction:column;gap:12px;width:480px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">3b</div>
+      <div style="font-size:18px">melts with the fire</div>
+    </div>
+    <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+      <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+      <div style="position:absolute;left:150px;top:220px;width:112px;height:224px;background:url(assets/xmas/cyrus_xmas.png) no-repeat;background-size:672px 224px;background-position:0 0;image-rendering:pixelated"></div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 120px 300px,rgba(255,160,80,.35) 0,rgba(255,120,60,.1) 140px,rgba(0,0,0,0) 260px);opacity:{{ r3b.warm }};transition:opacity 900ms ease-out"></div>
+      <sc-for list="{{ r3b.flakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:288px 124px;background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }});transition:opacity 700ms ease-out {{ fk.d }},transform 700ms ease-out {{ fk.d }}"></div></sc-for>
+      <div style="position:absolute;left:24px;right:24px;top:424px;display:flex;justify-content:center;pointer-events:none">
+        <div style="font-size:19px;line-height:1.1;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">get the cabin ready</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+      <sc-for list="{{ r3b.btns }}" as="b" hint-placeholder-count="2"><div onClick="{{ b.go }}" style="cursor:pointer;padding:4px 10px;background:{{ b.bg }};color:#FFE4B8;font-size:14px" style-hover="background:#4A3660">{{ b.label }}</div></sc-for>
+    </div>
+    <div style="font-size:14px;line-height:1.4;color:#C9B6D6;text-wrap:pretty">the cabin frost mirrors the popup: each match click melts the same share of flakes, so after closing the popup the cabin shows exactly as much frost as is left. gone at 100%.</div>
+  </div>
+  </div>
+</section>
+<section style="padding:48px 48px 0;display:flex;flex-direction:column;gap:20px;font-family:'DotGothic16',sans-serif;color:#FFE4B8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:1100px">
+    <div style="font-size:26px">turn 2: 1b revised</div>
+    <div style="font-size:16px;color:#C9B6D6;text-wrap:pretty">no title. stacked pixel snowflakes (<span style="color:#FFE4B8">assets/xmas/snowflakes.png</span>, huge / large / medium / small) frame the screen and melt one by one from the inside out as the fire grows and is gone at 100%. the tip stays "click the fireplace to add more fire" until 100%, then the completion big text "all warmed up!" takes its place at the bottom. every click tosses the match into the fireplace first.</div>
+  </div>
+  <div id="2a" style="display:flex;flex-direction:column;gap:12px;width:480px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">2a</div>
+      <div style="font-size:18px">frost melts, big text at 100%</div>
+    </div>
+    <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+      <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+      <div style="position:absolute;inset:0;background:rgba(14,9,24,.86);user-select:none">
+        <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 190px 308px,rgba(255,160,80,.5) 0,rgba(255,120,60,.15) 140px,rgba(0,0,0,0) 260px);opacity:{{ r2.warm }}"></div>
+        <sc-for list="{{ r2.flakes }}" as="fk" hint-placeholder-count="0"><div style="position:absolute;left:{{ fk.x }};top:{{ fk.y }};width:{{ fk.w }};height:{{ fk.w }};pointer-events:none;background:url(assets/xmas/snowflakes.png) no-repeat;background-size:{{ fk.bs }};background-position:{{ fk.bp }};image-rendering:pixelated;opacity:{{ fk.op }};transform:scale({{ fk.sc }});transition:opacity 700ms ease-out,transform 700ms ease-out"></div></sc-for>
+        <div onClick="{{ r2.add }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" style="position:absolute;left:46px;top:124px;width:288px;height:256px;cursor:pointer">
+          <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:0;width:288px;height:256px;image-rendering:pixelated">
+          <canvas ref="{{ fire2Ref }}" width="18" height="20" style="position:absolute;left:72px;top:88px;width:144px;height:160px;image-rendering:pixelated"></canvas>
+        </div>
+        <div style="position:absolute;left:374px;top:204px;width:60px;height:130px;display:flex;justify-content:center;pointer-events:none"><img src="assets/xmas/match.png" style="width:36px;height:108px;transform:rotate(-12deg);image-rendering:pixelated"></div>
+        <sc-for list="{{ r2.tosses }}" as="t" hint-placeholder-count="0"><img src="assets/xmas/match.png" style="position:absolute;left:386px;top:214px;width:36px;height:108px;pointer-events:none;image-rendering:pixelated;animation:matchToss 480ms cubic-bezier(.4,0,.8,.6) both"></sc-for>
+        <sc-if value="{{ r2.tipOn }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;left:24px;right:24px;top:424px;display:flex;justify-content:center;pointer-events:none">
+            <div style="font-size:19px;line-height:1.1;color:#FFE4B8;text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ r2.tip }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ r2.bigOn }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:418px;display:flex;justify-content:center;pointer-events:none">
+            <div style="font-size:28px;line-height:1;color:#FFE38A;text-shadow:0 3px 0 #1E1424,3px 0 0 #1E1424,-3px 0 0 #1E1424,0 -3px 0 #1E1424,0 0 14px rgba(255,180,90,.8);animation:tadaTxt 600ms cubic-bezier(.34,1.56,.64,1) both">all warmed up!</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div style="font-size:14px;line-height:1.4;color:#C9B6D6;text-wrap:pretty">8 clicks to 100% (+12.5% each, after the match lands). frost pixels farthest from the edge melt first.</div>
+      <div onClick="{{ r2.reset }}" style="flex:none;cursor:pointer;padding:4px 10px;background:#3A2A48;color:#FFE4B8;font-size:14px" style-hover="background:#4A3660">↺ reset ({{ r2.pct }})</div>
+    </div>
+  </div>
+</section>
+<section style="padding:48px;display:flex;flex-direction:column;gap:20px;font-family:'DotGothic16',sans-serif;color:#FFE4B8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:1500px">
+    <div style="font-size:26px">fireplace: "all warmed up!" moment</div>
+    <div style="font-size:16px;color:#C9B6D6;text-wrap:pretty">click the fireplace to add fire (+5% each). at 40% (prim's "warm enough" line) the prompt appears. you can keep adding up to 100%. click outside the fireplace to leave once it's lit.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:40px">
+    <sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+      <div id="{{ o.id }}" style="display:flex;flex-direction:column;gap:12px;width:480px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="background:#FFE38A;color:#2A1A20;font-size:16px;padding:2px 8px">{{ o.id }}</div>
+          <div style="font-size:18px">{{ o.name }}</div>
+        </div>
+        <div style="position:relative;width:480px;height:480px;overflow:hidden;background:#1A1424">
+          <img src="assets/room.png" style="position:absolute;left:0;top:0;width:480px;height:480px;image-rendering:pixelated">
+          <div onClick="{{ o.bg }}" style="position:absolute;inset:0;background:rgba(14,9,24,.86);cursor:{{ o.bgCur }};user-select:none">
+            <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 190px 308px,rgba(255,160,80,.5) 0,rgba(255,120,60,.15) 140px,rgba(0,0,0,0) 260px);opacity:{{ o.warm }}"></div>
+            <sc-if value="{{ o.frostOn }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;pointer-events:none;opacity:{{ o.frost }};transition:opacity 600ms ease-out;background:radial-gradient(circle at 0 0,rgba(214,226,244,.55) 0,rgba(214,226,244,0) 120px),radial-gradient(circle at 480px 0,rgba(214,226,244,.55) 0,rgba(214,226,244,0) 120px),radial-gradient(circle at 0 480px,rgba(214,226,244,.45) 0,rgba(214,226,244,0) 110px),radial-gradient(circle at 480px 480px,rgba(214,226,244,.45) 0,rgba(214,226,244,0) 110px)"></div>
+            </sc-if>
+            <div onClick="{{ o.add }}" style-hover="filter:drop-shadow(4px 0 0 #FFE38A) drop-shadow(-4px 0 0 #FFE38A) drop-shadow(0 4px 0 #FFE38A) drop-shadow(0 -4px 0 #FFE38A)" style="position:absolute;left:46px;top:124px;width:288px;height:256px;cursor:pointer">
+              <img src="assets/xmas/fireplace.png" style="position:absolute;left:0;top:0;width:288px;height:256px;image-rendering:pixelated">
+              <canvas ref="{{ o.ref }}" width="18" height="20" style="position:absolute;left:72px;top:88px;width:144px;height:160px;image-rendering:pixelated"></canvas>
+            </div>
+            <div style="position:absolute;left:374px;top:204px;width:60px;height:130px;display:flex;justify-content:center;pointer-events:none"><img src="assets/xmas/match.png" style="width:36px;height:108px;transform:rotate(-12deg);image-rendering:pixelated"></div>
+            <sc-for list="{{ o.embers }}" as="e" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ e.x }};top:{{ e.y }};width:{{ e.s }};height:{{ e.s }};background:{{ e.c }};pointer-events:none;--dx:{{ e.dx }};--dy:{{ e.dy }};animation:ember 1100ms cubic-bezier(.2,.7,.4,1) {{ e.d }} both"></div>
+            </sc-for>
+            <sc-if value="{{ o.heartOn }}" hint-placeholder-val="{{ false }}">
+              <img src="assets/heart_bubble.png" style="position:absolute;left:166px;top:100px;width:48px;height:48px;image-rendering:pixelated;pointer-events:none;animation:rise 2400ms ease-out both">
+            </sc-if>
+            <div style="position:absolute;left:24px;right:24px;top:28px;display:flex;justify-content:center;pointer-events:none">
+              <div style="font-size:15px;line-height:1.05;color:{{ o.titleCol }};text-align:center;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ o.title }}</div>
+            </div>
+            <sc-if value="{{ o.bigOn }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;left:0;right:0;top:{{ o.bigTop }};display:flex;justify-content:center;pointer-events:none">
+                <div style="font-size:28px;line-height:1;color:#FFE38A;text-shadow:0 3px 0 #1E1424,3px 0 0 #1E1424,-3px 0 0 #1E1424,0 -3px 0 #1E1424,0 0 14px rgba(255,180,90,.8);animation:{{ o.bigAnim }}">all warmed up!</div>
+              </div>
+            </sc-if>
+            <div style="position:absolute;left:24px;right:24px;top:{{ o.tipTop }};display:flex;justify-content:center;pointer-events:none">
+              <div style="font-size:19px;line-height:1.1;color:#FFE4B8;text-align:center;white-space:pre-line;text-shadow:0 2px 0 #1E1424,2px 0 0 #1E1424,-2px 0 0 #1E1424,0 -2px 0 #1E1424,0 0 12px rgba(247,168,188,.7)">{{ o.tip }}</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+          <div style="font-size:14px;line-height:1.4;color:#C9B6D6;text-wrap:pretty">{{ o.desc }}</div>
+          <div onClick="{{ o.reset }}" style="flex:none;cursor:pointer;padding:4px 10px;background:#3A2A48;color:#FFE4B8;font-size:14px" style-hover="background:#4A3660">↺ reset ({{ o.pct }})</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  WARM = 40;
+  FLAKES = [[0,-44,-40,1],[0,392,-50,1],[0,-90,348,1],[0,436,360,1],[0,200,-88,1],[0,-82,160,1],[0,446,176,1],[1,70,-34,0.875],[1,316,-30,0.75],[1,-30,72,0.75],[1,418,74,0.625],[1,-36,262,0.875],[1,430,286,0.875],[1,-50,420,0.625],[1,436,420,0.625],[1,210,-50,0.875],[1,120,-44,1],[1,262,-46,1],[1,-40,190,0.875],[1,436,200,0.875],[2,132,18,0.5],[2,268,14,0.5],[2,54,64,0.25],[2,372,60,0.25],[2,18,200,0.5],[2,418,234,0.5],[2,40,330,0.375],[2,392,336,0.375],[2,-6,424,0.625],[2,438,440,0.75],[2,96,-14,0.75],[2,300,-18,0.875],[2,6,128,0.625],[2,440,110,0.75],[2,-8,300,0.75],[2,444,320,0.875],[2,56,160,0.25],[2,200,24,0.375],[2,236,-10,0.75],[2,40,236,0.375],[2,400,186,0.375],[2,70,300,0.125],[2,360,300,0.125],[2,-14,380,0.875],[2,440,378,0.75],[3,186,46,0.375],[3,112,84,0.125],[3,330,82,0.125],[3,238,10,0.625],[3,70,140,0.125],[3,392,150,0.25],[3,58,266,0.25],[3,380,268,0.125],[3,60,360,0.25],[3,392,362,0.25],[3,28,140,0.5],[3,440,136,0.625],[3,150,70,0.25],[3,300,54,0.25],[3,24,380,0.5],[3,430,392,0.5],[3,98,22,0.5],[3,360,20,0.625],[3,8,330,0.625],[3,448,270,0.75],[3,128,54,0.375],[3,336,34,0.375],[3,90,190,0.125],[3,366,214,0.125],[3,110,120,0.125],[3,352,118,0.125],[3,6,418,0.5],[3,436,416,0.375]];
+  state = { now: performance.now(), f: [0, 0, 0, 0], at: [0, 0, 0, 0], hit: [0, 0, 0, 0], left: [0, 0, 0, 0], tosses: [] };
+  refs = [React.createRef(), React.createRef(), React.createRef(), React.createRef()];
+  frostRef = React.createRef();
+  LV = [0, 25, 50, 75, 100];
+  lvRefs = Array.from({ length: 10 }, () => React.createRef());
+  lvGrids = Array.from({ length: 10 }, () => new Uint8Array(18 * 20));
+  grids = [0, 1, 2, 3].map(() => new Uint8Array(18 * 20));
+  componentDidMount() {
+    this.t = setInterval(() => { this.setState({ now: performance.now() }); }, 60);
+    const W = 18, H = 20, MAX = 12, pal = [null, '#5A1A14', '#7A2216', '#A02C1A', '#C03A1C', '#D8481E', '#E86222', '#F08A2A', '#F8A832', '#FFC44A', '#FFD86A', '#FFE890', '#FFF4B8'];
+    let last = 0;
+    const loop = (t) => {
+      if (t - last > 85) { last = t;
+        const step = (g, k, cv) => {
+          for (let x = 0; x < W; x++) { const edge = x < 2 || x > W - 3 ? .5 : 1; g[(H - 1) * W + x] = k > 0 ? Math.round(Math.min(MAX, (3 + k * 9) * edge * (.85 + Math.random() * .3))) : 0; }
+          for (let y = 0; y < H - 1; y++) for (let x = 0; x < W; x++) { const v = g[(y + 1) * W + x], dec = Math.random() < (.62 - k * .18) ? 1 : 0, nx = Math.max(0, Math.min(W - 1, x + Math.round(Math.random() * 2 - 1))); g[y * W + nx] = Math.max(0, v - dec); }
+          if (!cv) return; const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); for (let j = 0; j < W * H; j++) { const v = g[j]; if (!v) continue; c.fillStyle = pal[v]; c.fillRect(j % W, (j / W) | 0, 1, 1); } };
+        this.grids.forEach((g, i) => step(g, this.state.f[i] / 100, this.refs[i].current));
+        this.lvGrids.forEach((g, i) => step(g, this.LV[i % 5] / 100, this.lvRefs[i].current));
+      }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() { clearInterval(this.t); cancelAnimationFrame(this.raf); }
+  set = (i, patch) => this.setState(s => { const n = {}; for (const k in patch) { n[k] = s[k].slice(); n[k][i] = patch[k]; } return n; });
+  add = (i) => (e) => { e.stopPropagation(); const s = this.state, nf = Math.min(100, s.f[i] + 5), now = performance.now(); const p = { f: nf, at: now }; if (s.f[i] < this.WARM && nf >= this.WARM) p.hit = now; this.set(i, p); };
+  renderVals() {
+    const st = this.state, now = st.now;
+    const tw = (key, txt) => { const m = this.tw || (this.tw = {}); let e = m[key]; if (!e || e.txt !== txt) e = m[key] = { txt, at: now }; return txt.slice(0, Math.max(0, Math.floor((now - e.at) / 60))); };
+    const meta = [
+      { id: '1a', name: 'completion big text', desc: 'at 40% the completion big text "all warmed up!" pops in under the fireplace, same style as "succulent revived!". the bottom line then retypes to tell cyrus he can keep going or leave.' },
+      { id: '1b', name: 'title turns gold + frost melts', desc: 'cold blue frost sits in the screen corners and melts as the fire grows (an invisible meter you can feel). at 40% the frost is gone and the title "warm up the cabin" stamps into a gold "all warmed up!". quietest option.' },
+      { id: '1c', name: 'ember burst + heart', desc: 'at 40% embers burst out of the fireplace, a heart bubble floats up from the flames and "all warmed up!" pops right above the hearth. most celebratory, then calms down so cyrus can keep adding fire.' },
+    ];
+    const opts = meta.map((m, i) => {
+      const f = st.f[i], hit = st.hit[i], since = hit ? now - hit : -1, warmed = f >= this.WARM;
+      const ref = this.refs[i], base = { ...m, ref, pct: f + '%', warm: (f / 100).toFixed(2), add: this.add(i), reset: () => { this.tw = {}; this.set(i, { f: 0, at: 0, hit: 0 }); },
+        bg: () => { if (f > 0) { this.tw = {}; this.set(i, { f: 0, at: 0, hit: 0 }); } }, bgCur: f > 0 ? 'pointer' : 'default', frostOn: false, embers: [], heartOn: false, bigOn: false, titleCol: '#FFE4B8', title: 'warm up the cabin', tipTop: '396px' };
+      const pre = f === 0 ? 'click the fireplace to light it' : 'keep adding more fire';
+      const after = 'add more if you like,\nor click anywhere to continue';
+      if (i === 0) return { ...base, bigOn: warmed, bigTop: '392px', bigAnim: 'tadaTxt 600ms cubic-bezier(.34,1.56,.64,1) both', tipTop: warmed ? '430px' : '396px', tip: warmed ? (since > 1200 || since < 0 ? tw('t0', after.replace('\n', ' ')) : '') : tw('t0', pre) };
+      if (i === 1) return { ...base, frostOn: true, frost: Math.max(0, 1 - f / this.WARM).toFixed(2), title: warmed ? '' : 'warm up the cabin', bigOn: warmed, bigTop: '24px', bigAnim: 'stamp 520ms cubic-bezier(.34,1.56,.64,1) both', tip: warmed ? (since > 900 || since < 0 ? tw('t1', after) : '') : tw('t1', pre) };
+      const burst = since >= 0 && since < 1600;
+      const embers = burst ? Array.from({ length: 14 }, (_, k) => { const a = -Math.PI * (k / 13), r = 90 + (k * 37) % 50; return { x: (186 + (k % 3) * 4) + 'px', y: '320px', s: (k % 3 ? 8 : 12) + 'px', c: ['#FFD86A', '#F08A2A', '#FFF4B8', '#F7A8BC'][k % 4], dx: Math.round(Math.cos(a) * r) + 'px', dy: Math.round(Math.sin(a) * r - 30) + 'px', d: (k % 4) * 60 + 'ms' }; }) : [];
+      return { ...base, embers, heartOn: since >= 0 && since < 2400, bigOn: warmed, bigTop: '82px', bigAnim: 'tadaTxt 600ms cubic-bezier(.34,1.56,.64,1) 200ms both', tip: warmed ? (since > 1600 || since < 0 ? tw('t2', after) : '') : tw('t2', pre) };
+    });
+    const f3 = st.f[3], full = f3 >= 100, SZ = [31, 21, 13, 7], OF = [0, 31, 52, 65];
+    // FLAKES: [size index (0 huge,1 large,2 medium,3 small), x, y (480 space), melt point 0-1]; huge drawn first (back)
+    const flakes = this.FLAKES.map(([t, x, y, m]) => { const S = SZ[t], gone = f3 / 100 >= m - 1e-6; return { x: x + 'px', y: y + 'px', w: S * 4 + 'px', bs: '288px 124px', bp: '-' + OF[t] * 4 + 'px -' + ((31 - S) / 2 | 0) * 4 + 'px', op: gone ? 0 : 1, sc: gone ? .6 : 1 }; });
+    const r2 = { flakes, warm: (f3 / 100).toFixed(2), pct: Math.round(f3) + '%', tosses: st.tosses, tipOn: !full, bigOn: full, tip: tw('t3', 'click the fireplace to add more fire'),
+      add: (e) => { e.stopPropagation(); if (this.state.f[3] + this.state.tosses.length * 12.5 >= 99.9) return; const id = Math.random(); this.setState(s => ({ tosses: s.tosses.concat({ id }) }));
+        setTimeout(() => { this.setState(s => { const f = s.f.slice(); f[3] = Math.min(100, f[3] + 12.5); if (f[3] > 99.9) f[3] = 100; return { f, tosses: s.tosses.filter(t => t.id !== id) }; }); }, 480); },
+      reset: () => { if (this.tw) delete this.tw.t3; this.set(3, { f: 0 }); } };
+    const fv = (melt, wave) => this.FLAKES.map(([t, x, y, m]) => { const S = SZ[t], gone = melt(m); return { x: x + 'px', y: y + 'px', w: S * 4 + 'px', bp: '-' + OF[t] * 4 + 'px -' + ((31 - S) / 2 | 0) * 4 + 'px', op: gone ? 0 : 1, sc: gone ? .6 : 1, d: wave ? Math.round(m * 900) + 'ms' : '0ms' }; });
+    const lit = !!st.lit3a, f3b = st.f3b || 0;
+    const r3a = { warm: lit ? 1 : 0, flakes: fv(() => lit, true), btns: [{ label: lit ? 'fire lit' : 'light the fire + close popup', bg: lit ? '#5A3A2A' : '#3A2A48', go: () => this.setState({ lit3a: !lit }) }, { label: '↺ reset', bg: '#3A2A48', go: () => this.setState({ lit3a: false }) }] };
+    const r3b = { warm: (f3b / 100).toFixed(2), flakes: fv(m => f3b / 100 >= m - 1e-6, false), btns: [{ label: '+1 match (' + Math.round(f3b) + '%)', bg: '#3A2A48', go: () => this.setState({ f3b: Math.min(100, f3b + 12.5) }) }, { label: '↺ reset', bg: '#3A2A48', go: () => this.setState({ f3b: 0 }) }] };
+    const lv = this.LV.map((p, i) => ({ idA: '4' + 'abcde'[i], idB: '4' + 'fghij'[i], label: (p / 12.5) + ' matches · ' + p + '%', warm: (p / 100).toFixed(2), refA: this.lvRefs[i], refB: this.lvRefs[i + 5], tipOn: p < 100, full: p >= 100, flakes: fv(m => p / 100 >= m - 1e-6, false) }));
+    return { lv, r3a, r3b, opts, r2, frostRef: this.frostRef, fire2Ref: this.refs[3] };
+  }
+}
+</script>
+</body>
+</html>

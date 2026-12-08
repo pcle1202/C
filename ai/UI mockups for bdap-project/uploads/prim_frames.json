@@ -1,0 +1,83 @@
+{ "frames": {
+   "prim_frames 0.aseprite": {
+    "frame": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 1.aseprite": {
+    "frame": { "x": 28, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 2.aseprite": {
+    "frame": { "x": 56, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 3.aseprite": {
+    "frame": { "x": 84, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 4.aseprite": {
+    "frame": { "x": 112, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 5.aseprite": {
+    "frame": { "x": 140, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   },
+   "prim_frames 6.aseprite": {
+    "frame": { "x": 168, "y": 0, "w": 28, "h": 48 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 28, "h": 48 },
+    "sourceSize": { "w": 28, "h": 48 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.x-dev",
+  "image": "prim_frames.png",
+  "format": "RGBA8888",
+  "size": { "w": 196, "h": 48 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "blink", "from": 0, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "idle", "from": 2, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "walk", "from": 4, "to": 6, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "stand", "opacity": 255, "blendMode": "normal" },
+   { "name": "blink", "opacity": 255, "blendMode": "normal" },
+   { "name": "stand", "opacity": 255, "blendMode": "normal" },
+   { "name": "stand down", "opacity": 255, "blendMode": "normal" },
+   { "name": "stand", "opacity": 255, "blendMode": "normal" },
+   { "name": "walk", "opacity": 255, "blendMode": "normal" },
+   { "name": "walk2", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

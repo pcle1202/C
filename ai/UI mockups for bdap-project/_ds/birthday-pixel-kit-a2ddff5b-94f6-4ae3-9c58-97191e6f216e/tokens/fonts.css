@@ -1,0 +1,6 @@
+/* Press Start 2P — the app's only typeface.
+   Loaded the same way the shipped app loads it (bdap/src/index.html):
+   the Google Fonts CSS2 stylesheet, which serves the real @font-face rules.
+   For offline Electron builds, vendor a PressStart2P-Regular.woff2 into
+   assets/fonts/ and replace this @import with a local @font-face. */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');

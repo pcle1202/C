@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Indie+Flower&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A1E36}
+a{color:#FFE38A}a:hover{color:#FFF2C8}
+img{image-rendering:pixelated;display:block}
+</style>
+</helmet>
+<section style="padding:40px;display:flex;flex-direction:column;gap:24px;font-family:'DotGothic16',sans-serif;color:#FFF2C8">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:980px">
+    <div style="font-size:28px;color:#FFE4B8">cocoa: recipe note idea</div>
+    <div style="font-size:15px;line-height:1.5;color:#E8D8C8;text-wrap:pretty">the recipe paper (ch.1 letter paper, indie flower) replaces the step-by-step tips. done steps get ticked, the current one has an arrow, the live milk / chocolate ratio sits at the bottom. prim's secret ratio stays hidden; after she tastes it, her verdict is written onto the note for next time. static drafts, not wired up yet.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+    <sc-for list="{{ frames }}" as="f" hint-placeholder-count="3">
+      <div id="{{ f.id }}" style="display:flex;flex-direction:column;gap:12px;width:480px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="padding:2px 8px 4px;background:#FFE38A;color:#3A2418;font-size:15px;line-height:1">{{ f.id }}</div>
+          <div style="font-size:20px;color:#FFE4B8">{{ f.name }}</div>
+        </div>
+        <div style="position:relative;width:480px;height:480px;overflow:hidden;background:url(assets/room.png) 0 0/480px 480px;box-shadow:0 0 0 4px #4A3426">
+          <div style="position:absolute;inset:0;background:rgba(14,9,24,.86)"></div>
+          <div style="position:absolute;left:16px;top:28px;width:196px;height:388px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;background:#F4D29C;box-shadow:inset 0 0 0 4px #000000,0 8px 0 rgba(10,6,16,.45);transform:rotate(-1.5deg);font-family:'Indie Flower',cursive;color:#3A2418">
+            <div style="font-size:24px;line-height:1;text-align:center">hot cocoa</div>
+            <div style="display:flex;flex-direction:column;gap:1px">
+              <div style="font-size:15px;line-height:1.1;color:#8A5A3A">ingredients</div>
+              <div style="font-size:18px;line-height:1.15">milk, chocolate,<br>whipped cream</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <div style="font-size:15px;line-height:1.1;color:#8A5A3A">steps</div>
+              <sc-for list="{{ f.steps }}" as="s" hint-placeholder-count="4">
+                <div style="display:flex;align-items:baseline;gap:4px;font-size:18px;line-height:1.15;color:{{ s.col }}">
+                  <div style="width:14px;flex:none;color:#C0392B">{{ s.mark }}</div>
+                  <div style="text-decoration:{{ s.dec }}">{{ s.t }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ f.noteOn }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:1px;transform:rotate(1.5deg)">
+                <div style="font-size:15px;line-height:1.1;color:#8A5A3A">prim's notes</div>
+                <sc-for list="{{ f.notes }}" as="n" hint-placeholder-count="1"><div style="font-size:17px;line-height:1.1;color:#B03A48">{{ n }}</div></sc-for>
+              </div>
+            </sc-if>
+            <div style="flex:1"></div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="display:flex;height:10px;box-shadow:0 0 0 2px #3A2418;background:#E8D8C0">
+                <div style="width:{{ f.milkW }};background:#FFF8EC"></div>
+                <div style="width:{{ f.chocW }};background:#6A3A26"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:16px;line-height:1">
+                <div>milk {{ f.milk }}</div>
+                <div>chocolate {{ f.choc }}</div>
+              </div>
+            </div>
+          </div>
+          <img src="{{ f.mug }}" style="position:absolute;left:236px;top:168px;width:216px;height:216px">
+          <img src="assets/xmas/milk.png" style="position:absolute;left:240px;top:92px;width:52px;height:68px;opacity:{{ f.milkOp }}">
+          <sc-if value="{{ f.chocoOn }}" hint-placeholder-val="{{ false }}"><img src="assets/xmas/choco.png" style="position:absolute;left:388px;top:104px;width:75px;height:55px"></sc-if>
+          <sc-if value="{{ f.creamOn }}" hint-placeholder-val="{{ false }}"><img src="assets/xmas/cream.png" style="position:absolute;left:318px;top:80px;width:48px;height:80px"></sc-if>
+          <div style="position:absolute;right:16px;top:4px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#7A4E34;box-shadow:inset 0 0 0 3px #3A2418;font-size:14px;color:#FFF2C8">✕</div>
+          <div style="position:absolute;left:14px;bottom:14px;padding:5px 12px 7px;background:#7A4E34;box-shadow:inset 0 0 0 3px #3A2418;font-size:15px;line-height:1;color:#FFF2C8">↺ empty</div>
+          <sc-if value="{{ f.doneOn }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:14px;bottom:14px;padding:5px 12px 7px;background:#D8434E;box-shadow:inset 0 0 0 3px #4A1A22;font-size:15px;line-height:1;color:#FFF2C8">done ▶</div></sc-if>
+        </div>
+        <div style="font-size:15px;line-height:1.5;color:#E8D8C8;text-wrap:pretty">{{ f.how }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const T = ['pour the milk', 'add chocolate', 'stir it in', 'whipped cream on top'];
+    const steps = (done, cur) => T.map((t, i) => ({ t: (i + 1) + ') ' + t, mark: i < done ? '✓' : i === cur ? '→' : '', dec: i < done ? 'line-through' : 'none', col: i < done ? '#8A6A50' : '#3A2418' }));
+    const r = (m, c) => ({ milk: m + '%', choc: c + '%', milkW: m + '%', chocW: c + '%' });
+    return {
+      frames: [
+        { id: 'a', name: 'first open', mug: 'assets/xmas/mock_mug_empty.png', steps: steps(0, 0), ...r(0, 0), noteOn: false, notes: [], milkOp: 1, chocoOn: false, creamOn: false, doneOn: false,
+          how: 'the note is the only instruction. the arrow says "pour the milk"; the milk is the only thing out. nothing at the bottom of the screen.' },
+        { id: 'b', name: 'mid-make', mug: 'assets/xmas/mock_mug_mid.png', steps: steps(3, 3), ...r(63, 37), noteOn: false, notes: [], milkOp: 1, chocoOn: true, creamOn: true, doneOn: true,
+          how: 'steps tick off as cyrus does them (each one unlocks after a short pause, like now). the ratio updates live while pouring and adding chocolate. done ▶ shows once the cream is out.' },
+        { id: 'c', name: 'after prim tasted it', mug: 'assets/xmas/mock_mug_empty.png', steps: steps(0, 0), ...r(0, 0), noteOn: true, notes: ['too milky! (milk 63%)'], milkOp: 1, chocoOn: false, creamOn: false, doneOn: false,
+          how: 'prim says "ugh, too milky...". reopening the cocoa starts a fresh mug, and her verdict is now written on the note with the ratio he used, so he can aim the other way. each try adds a line (too milky / too sweet) until she loves it.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

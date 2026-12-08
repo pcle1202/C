@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#2A2236}a{color:#FFE38A}a:hover{color:#F7A8BC}</style>
+</helmet>
+<section style="padding:48px;display:flex;flex-direction:column;gap:28px;font-family:'DotGothic16',sans-serif;color:#FFE4B8;max-width:1100px">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:26px">christmas tree ornaments</div>
+    <div style="font-size:16px;color:#C9B6D6;text-wrap:pretty">placeholder pixel art at 4x. the current set is 7x7 per frame; the ideas are drawn at 9x9 so they can carry a little more detail (the tree code would need the new frame size).</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:18px">current (ornaments.png, 7 frames)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <sc-for list="{{ cur }}" as="c" hint-placeholder-count="7">
+        <div style="width:72px;height:72px;background:#3A2A48;display:flex;align-items:center;justify-content:center"><div style="width:49px;height:49px;background:url(assets/xmas/ornaments.png) no-repeat;background-size:343px 49px;background-position:{{ c.bp }};image-rendering:pixelated"></div></div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:18px">new ideas (ornament_ideas.png, 16 frames, 9x9)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+      <sc-for list="{{ ideas }}" as="o" hint-placeholder-count="16">
+        <div style="display:flex;gap:14px;align-items:center;background:#3A2A48;padding:12px">
+          <div style="flex:none;width:72px;height:72px;background:#2A2236;display:flex;align-items:center;justify-content:center"><div style="width:54px;height:54px;background:url(assets/xmas/ornament_ideas.png) no-repeat;background-size:864px 54px;background-position:{{ o.bp }};image-rendering:pixelated"></div></div>
+          <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+            <div style="font-size:17px;color:#FFE38A">{{ o.n }}</div>
+            <div style="font-size:13px;line-height:1.35;color:#C9B6D6;text-wrap:pretty">{{ o.d }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const D = [
+      ['candy cane', 'red and white hook, hangs off a branch tip'],
+      ['gingerbread', 'little cookie person'],
+      ['snowflake', 'white, sparkles when it lands'],
+      ['pinecone', 'cozy cabin-in-the-woods feel'],
+      ['pickle', 'the hidden pickle tradition. prim could spot it'],
+      ['heart', "for prim and cyrus"],
+      ['catto', "catto's face as an ornament"],
+      ['cocoa mug', 'ties back to the cocoa quest'],
+      ['mini stocking', 'matches the fireplace stockings'],
+      ['tiny present', 'a present inside the present'],
+      ['light bulb', 'big retro c9 bulb, could glow'],
+      ['icicle', 'long and thin, dangles lower'],
+      ['photo', 'a tiny polaroid of the two of them'],
+      ['succulent', 'the revived succulent in its christmas pot'],
+      ['mitten', 'matches the snowman mittens'],
+      ['wreath', 'mini wreath with red berries'],
+    ];
+    return {
+      cur: Array.from({ length: 7 }, (_, i) => ({ bp: -i * 49 + 'px 0' })),
+      ideas: D.map(([n, d], i) => ({ n, d, bp: -i * 54 + 'px 0' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

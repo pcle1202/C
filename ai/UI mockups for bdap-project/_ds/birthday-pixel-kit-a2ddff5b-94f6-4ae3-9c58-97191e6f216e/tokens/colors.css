@@ -1,0 +1,97 @@
+:root{
+/* ── base ramp: cream → pink → dusty rose ── */
+--cream-50:#FFFAF3;   /* frosting white, warmest paper */
+--cream-100:#FFF8F2;  /* letter tile / polaroid back */
+--photo-white:#FFFFFF;/* polaroid front board */
+--pink-25:#FFF8FC;    /* thought bubble fill */
+--pink-50:#FDF0F5;    /* app background (screens 1, 5, nav) */
+--pink-75:#FFF0F8;    /* cake screen background top */
+--pink-100:#FDE8F0;   /* button rest fill */
+--pink-150:#F8F0F4;   /* disabled button fill */
+--pink-200:#F8C8DC;   /* button hover fill */
+--pink-250:#F2DCE8;   /* cake screen gradient bottom */
+--warm-50:#FFF5F0;    /* letter screen background */
+--cool-50:#F3EEFF;    /* photos screen background (pastel lilac) */
+--lilac-100:#F3EAFB;  /* window chrome fill */
+--lilac-200:#E4D2F0;  /* chrome pinstripe */
+--lilac-400:#C9A6DE;  /* chrome stroke */
+--mint-100:#E4F6EE;   /* address bar inset */
+
+/* ── dusty rose ink + line ramp ── */
+--rose-300:#E8C8D4;
+--rose-350:#E8D8E0;
+--rose-400:#E8B4C8;
+--rose-500:#D4789A;
+--rose-600:#C06080;
+--rose-700:#9A5070;
+--rose-750:#9A6070;
+--rose-800:#7A4040;
+--dusty-400:#D0A8B8;
+--clay-500:#D4907A;
+--taupe-600:#907070;
+--taupe-650:#907060;
+--hot-pink:#E03060;
+
+/* ── soft gold ── */
+--gold-300:#FFD166;
+--gold-400:#F5C842;
+--gold-500:#E8C860;
+--gold-600:#E8B84B;
+
+/* ── sprite palette (pixel art assets) ── */
+--sprite-skin:#E8A87C;
+--sprite-ink:#3D2008;
+--sprite-blush:rgba(220,100,120,0.35);
+--hat-red:#E8481A;
+--hat-brim:#FFD166;
+--flame-outer:#FF8C42;
+--flame-inner:#FFD166;
+--cake-plate:#8B6040;
+--cake-body:#F5DFC0;
+--cake-frosting:#FFFAF3;
+--smoke:rgba(180,160,170,0.5);
+
+/* ── confetti (6 fixed hues, only place saturated color is allowed) ── */
+--confetti-1:#FF6B6B;--confetti-2:#FFD93D;--confetti-3:#6BCB77;
+--confetti-4:#4D96FF;--confetti-5:#FF6FC8;--confetti-6:#FF8C42;
+
+/* ── photo tints (polaroid image placeholders, one per photo) ── */
+--photo-tint-1:#FFD4B8;--photo-tint-2:#B8D4FF;--photo-tint-3:#B8FFD4;
+--photo-tint-4:#FFB8E8;--photo-tint-5:#FFFAB8;
+
+/* ── sticker decor ── */
+--star-1:#E8B84B;--star-2:#F5C842;--star-3:#E8C860;
+--heart-1:#F48FB1;--heart-2:#E87090;--heart-3:#F4A0B8;
+
+/* ── semantic surfaces ── */
+--surface-app:var(--pink-50);
+--surface-panel:var(--pink-25);
+--surface-panel-warm:var(--cream-100);
+--surface-photo:var(--photo-white);
+--surface-btn:var(--pink-100);
+--surface-btn-hover:var(--pink-200);
+--surface-btn-disabled:var(--pink-150);
+--surface-nav:var(--pink-50);
+--surface-titlebar:var(--lilac-100);
+--surface-urlbar:var(--pink-25);
+--border-chrome:var(--lilac-400);
+
+/* ── semantic borders ── */
+--border-strong:var(--rose-500);
+--border-default:var(--rose-400);
+--border-soft:var(--rose-300);
+--border-disabled:var(--rose-350);
+--border-warm:var(--clay-500);
+
+/* ── semantic text ── */
+--text-body:var(--rose-750);
+--text-strong:var(--rose-800);
+--text-accent:var(--rose-600);
+--text-emphasis:var(--hot-pink);
+--text-muted:var(--taupe-600);
+--text-note:var(--taupe-650);
+--text-disabled:var(--dusty-400);
+--text-on-gold:var(--rose-800);
+--link:var(--rose-600);
+--link-hover:var(--hot-pink);
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="06dcbd38-8852-4e95-b3fe-5b2676eea089"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Caveat:wght@600&amp;family=Patrick+Hand&amp;family=Shadows+Into+Light&amp;family=Indie+Flower&amp;family=Gochi+Hand&amp;family=Nanum+Pen+Script&amp;family=Itim&amp;family=Delicious+Handrawn&amp;family=DotGothic16&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#2A2236}a{color:#FFE38A}a:hover{color:#FFF2C8}img{image-rendering:pixelated}</style>
+</helmet>
+<section style="padding:40px;display:flex;flex-direction:column;gap:20px;background:#2A2236;min-height:100vh;box-sizing:border-box">
+  <div style="font:400 15px 'DotGothic16',sans-serif;color:#CBB8D8">handwriting options for the letter. each one is your paper with the letter text</div>
+  <div style="display:flex;flex-wrap:wrap;gap:28px">
+    <sc-for list="{{ fonts }}" as="f" hint-placeholder-count="9">
+      <div id="{{ f.id }}" style="width:280px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font:700 12px 'Space Mono',monospace;color:#2A2236;background:#FFE38A;padding:3px 8px;border-radius:4px">{{ f.id }}</div>
+          <div style="font:400 15px 'DotGothic16',sans-serif;color:#FFF2C8;white-space:nowrap">{{ f.name }}</div>
+        </div>
+        <div style="position:relative;width:280px;height:368px">
+          <img src="assets/paper.png" style="position:absolute;inset:0;width:280px;height:368px">
+          <div style="position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;font-family:{{ f.fam }};font-size:{{ f.size }};line-height:{{ f.lh }};color:#4A3426;text-align:center">
+            <div>happy birthday</div><div>cyrus!</div><div style="height:12px"></div>
+            <div>you mean so much</div><div>to me</div><div style="height:12px"></div>
+            <div>i am so lucky</div><div>to have you</div><div style="height:12px"></div>
+            <div>love, me ♥</div>
+          </div>
+        </div>
+        <div style="font:400 13px 'DotGothic16',sans-serif;color:#CBB8D8;text-wrap:pretty">{{ f.note }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const F = (id, name, fam, size, lh, note) => ({ id, name, fam, size, lh, note });
+    return { fonts: [
+      F('1a', 'Gaegu (current)', "'Gaegu',cursive", '22px', '26px', 'round, soft, a little childlike. the current letter font.'),
+      F('1b', 'Caveat', "'Caveat',cursive", '24px', '26px', 'quick, natural pen handwriting. feels like a real note.'),
+      F('1c', 'Patrick Hand', "'Patrick Hand',cursive", '21px', '26px', 'neat print handwriting. very readable, calm.'),
+      F('1d', 'Shadows Into Light', "'Shadows Into Light',cursive", '21px', '26px', 'thin, airy marker. light and delicate.'),
+      F('1e', 'Indie Flower', "'Indie Flower',cursive", '20px', '26px', 'bubbly and loose, a doodle-in-the-margin feel.'),
+      F('1f', 'Gochi Hand', "'Gochi Hand',cursive", '21px', '26px', 'thick felt-tip, bold and friendly.'),
+      F('1g', 'Nanum Pen Script', "'Nanum Pen Script',cursive", '27px', '26px', 'narrow ballpoint scribble. very personal, diary-like.'),
+      F('1h', 'Itim', "'Itim',cursive", '19px', '26px', 'rounded handwritten print. clean and cute, close to DotGothic16 in mood.'),
+      F('1i', 'Delicious Handrawn', "'Delicious Handrawn',cursive", '24px', '26px', 'chunky marker with wobble. playful, the most hand-drawn.')
+    ] };
+  }
+}
+</script>
+</body>
+</html>

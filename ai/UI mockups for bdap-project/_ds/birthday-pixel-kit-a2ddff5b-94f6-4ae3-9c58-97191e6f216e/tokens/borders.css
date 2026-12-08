@@ -1,0 +1,32 @@
+:root{
+/* ── pixel border system ──
+   No border-radius on chrome. Chunky 4px strokes with NOTCHED corners,
+   built from four hard box-shadows (the cross trick) so the corner pixel is
+   cut away — that is what reads as "drawn on a grid" rather than "CSS box". */
+--stroke:4px;
+--stroke-thin:2px;
+--radius-none:0;
+--radius-photo:2px;  /* the ONLY radius in the system: polaroid board corners */
+
+--pixel-frame:0 calc(-1 * var(--stroke)) 0 0 var(--border-default),
+              0 var(--stroke) 0 0 var(--border-default),
+              calc(-1 * var(--stroke)) 0 0 0 var(--border-default),
+              var(--stroke) 0 0 0 var(--border-default);
+--pixel-frame-strong:0 calc(-1 * var(--stroke)) 0 0 var(--border-strong),
+              0 var(--stroke) 0 0 var(--border-strong),
+              calc(-1 * var(--stroke)) 0 0 0 var(--border-strong),
+              var(--stroke) 0 0 0 var(--border-strong);
+--pixel-frame-soft:0 -2px 0 0 var(--border-soft),0 2px 0 0 var(--border-soft),
+              -2px 0 0 0 var(--border-soft),2px 0 0 0 var(--border-soft);
+
+/* hard offset shadows — never blurred, always on the 4px grid */
+--drop-1:4px 4px 0 0 var(--rose-300);
+--drop-2:8px 8px 0 0 var(--rose-300);
+--inset-highlight:inset 0 4px 0 0 var(--cream-50);
+--inset-shade:inset 0 -4px 0 0 var(--pink-250);
+
+/* the one soft shadow in the system: physical photographs only */
+--shadow-photo:3px 6px 18px rgba(0,0,0,0.22);
+
+--nav-rule:2px solid var(--border-soft);
+}
